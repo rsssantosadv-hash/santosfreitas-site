@@ -27,7 +27,7 @@ export const voo = {
   <p><a class="btn" href="${ZAP_VOO}" target="_blank" rel="noopener">${iconeZap}Orientação pelo WhatsApp</a></p>
 </div></section>
 <section class="corpo"><div class="wrap"><div class="texto">
-  <h2>Passo a passo no aeroporto</h2>
+  <h2 id="passo-a-passo">Passo a passo no aeroporto</h2>
   <ol class="passos-voo">
     <li><h3>Peça a informação por escrito</h3><p>A companhia deve informar o motivo do atraso ou do cancelamento e a nova previsão. Peça no balcão a <strong>declaração de contingência</strong> (o documento em que a companhia atesta o atraso ou o cancelamento e o motivo) e tire foto do painel e das mensagens no aplicativo.</p></li>
     <li><h3>Exija a assistência durante a espera</h3><p>A partir de 1 hora de atraso, meios de comunicação; a partir de 2 horas, alimentação; a partir de 4 horas, hospedagem quando houver pernoite, com o transporte até o hotel (Resolução ANAC 400/2016, art. 27).</p></li>
@@ -37,7 +37,7 @@ export const voo = {
     <li><h3>Registre a reclamação</h3><p>Abra reclamação no consumidor.gov.br. O protocolo mostra que você tentou resolver e ajuda numa eventual ação.</p></li>
   </ol>
 
-  <div class="checklist">
+  <div class="checklist" id="documentos">
     <h2>Documentos para guardar</h2>
     <p>Esta é a lista que sustenta o pedido. Tire foto de tudo ainda no aeroporto e guarde num mesmo álbum do celular.</p>
     <ul>
@@ -54,8 +54,8 @@ export const voo = {
   </div>
 
   <div class="destaque">
-    <h2>Precisa de orientação sobre o seu caso?</h2>
-    <p>Envie pelo WhatsApp uma foto do cartão de embarque e um resumo do que aconteceu. O atendimento é online, com sigilo profissional, para passageiros de qualquer cidade.</p>
+    <h2>Este conteúdo foi útil para você?</h2>
+    <p>Se a sua situação é parecida, entre em contato. Envie pelo WhatsApp uma foto do cartão de embarque e um resumo do que aconteceu. O atendimento é online, com sigilo profissional, para passageiros de qualquer cidade.</p>
     <a class="btn" href="${ZAP_VOO}" target="_blank" rel="noopener">${iconeZap}Falar pelo WhatsApp</a>
   </div>
 

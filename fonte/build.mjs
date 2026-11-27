@@ -81,8 +81,8 @@ ${p.schema ? `<script type="application/ld+json">${JSON.stringify(p.schema)}</sc
 ${p.corpo({ ZAP, iconeZap })}
 <section class="chamada"><div class="wrap">
   <div>
-  <h2>Atendimento pelo WhatsApp</h2>
-  <p>Para falar com o advogado, envie uma mensagem com um breve relato da situação. O atendimento é feito com sigilo profissional.</p>
+  <h2>Este conteúdo fez sentido para você?</h2>
+  <p>Se a sua situação é parecida com o que leu aqui, entre em contato pelo WhatsApp com um breve relato. O atendimento é online, com sigilo profissional.</p>
   <a class="btn" href="${ZAP}" target="_blank" rel="noopener">${iconeZap}Conversar pelo WhatsApp</a>
   </div>
   <picture><source srcset="img/renan-contato.webp" type="image/webp"><img src="img/renan-contato.jpg" alt="" width="640" height="800" loading="lazy"></picture>
