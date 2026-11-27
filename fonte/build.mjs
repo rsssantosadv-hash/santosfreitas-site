@@ -21,17 +21,31 @@ const iconeZap = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor
 
 const menu = [
   ["consumidor.html", "Consumidor"],
+  ["trabalhista.html", "Trabalhista"],
   ["familia.html", "Família"],
-  ["index.html#areas", "Todas as áreas"],
-  ["index.html#como-funciona", "Como funciona"],
+];
+const todasAreas = [
+  ["consumidor.html", "Consumidor"],
+  ["bancario.html", "Bancos e consignados"],
+  ["plano-de-saude.html", "Plano de saúde"],
+  ["familia.html", "Família"],
+  ["violencia-domestica.html", "Violência doméstica"],
+  ["penal.html", "Penal"],
+  ["trabalhista.html", "Trabalhista"],
+  ["transito.html", "Multas de trânsito"],
+  ["cumprimento-de-sentenca.html", "Cumprimento de sentença"],
+  ["imobiliario-e-condominio.html", "Imobiliário e condomínio"],
 ];
 
 const paginas = [...base.slice(0, -1), privacidade(EMAIL), base[base.length - 1]];
 
 function layout(p) {
   const url = p.arquivo === "index.html" ? DOMINIO + "/" : `${DOMINIO}/${p.arquivo}`;
-  const nav = menu.map(([h, t]) =>
-    `<a href="${h}"${h === p.arquivo ? ' aria-current="page"' : ""}>${t}</a>`).join("");
+  const cur = (h) => (h === p.arquivo ? ' aria-current="page"' : "");
+  const lista = todasAreas.map(([h, t]) => `<a href="${h}"${cur(h)}>${t}</a>`).join("");
+  const nav = menu.map(([h, t]) => `<a href="${h}"${cur(h)}>${t}</a>`).join("") +
+    `<details class="sub"><summary>Todas as áreas</summary><div class="sub-lista">${lista}</div></details>` +
+    `<a href="index.html#como-funciona">Como funciona</a>`;
   const linhaEmail = EMAIL ? `<br>E-mail: <a href="mailto:${EMAIL}">${EMAIL}</a>` : "";
   return `<!doctype html>
 <html lang="pt-BR"${GA_ID ? ` data-ga="${GA_ID}"` : ""}>
@@ -58,6 +72,7 @@ ${p.schema ? `<script type="application/ld+json">${JSON.stringify(p.schema)}</sc
 <header class="topo"><div class="wrap">
   <a class="marca" href="index.html"><img src="img/marca.png" alt="" width="50" height="42"><div><b>Santos Freitas</b><span>Advocacia e Consultoria</span></div></a>
   <nav class="menu" aria-label="Principal">${nav}</nav>
+  <details class="menu-cel"><summary aria-label="Abrir menu"><span></span><span></span><span></span></summary><nav aria-label="Menu do celular">${lista}<a href="index.html#como-funciona">Como funciona</a><a href="privacidade.html">Privacidade</a></nav></details>
   <a class="btn" href="${ZAP}" target="_blank" rel="noopener">${iconeZap}WhatsApp</a>
 </div></header>
 <main>

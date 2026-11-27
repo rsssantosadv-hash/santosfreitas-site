@@ -192,3 +192,25 @@ details p{margin-top:.7rem;color:var(--tinta-2)}
 .cookies div{display:flex;gap:.5rem}
 .cookies .btn{padding:.55rem 1rem;font-size:.88rem;border:0;cursor:pointer;font-family:inherit}
 @media (max-width:860px){.cookies{bottom:80px}}
+
+/* submenu "Todas as áreas" */
+.menu{align-items:center}
+.sub{position:relative}
+.sub summary{list-style:none;cursor:pointer;color:#E6EAF2;padding:.3rem 0;border-bottom:2px solid transparent;display:flex;align-items:center;gap:.35rem}
+.sub summary::-webkit-details-marker{display:none}
+.sub summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s ease}
+.sub[open] summary::after{transform:rotate(-135deg) translateY(-1px)}
+.sub summary:hover{border-bottom-color:var(--acento)}
+.sub-lista{position:absolute;top:calc(100% + 14px);left:50%;transform:translateX(-50%);background:#fff;min-width:260px;padding:.5rem 0;box-shadow:0 14px 34px rgba(10,20,40,.25);display:grid;z-index:10}
+.sub-lista a{color:var(--marinho);padding:.55rem 1.2rem;border:0;font-weight:600}
+.sub-lista a:hover,.sub-lista a[aria-current]{background:var(--cinza);color:var(--marinho)}
+
+/* menu do celular */
+.menu-cel{display:none;position:relative}
+.menu-cel summary{list-style:none;cursor:pointer;width:44px;height:44px;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:0 10px}
+.menu-cel summary::-webkit-details-marker{display:none}
+.menu-cel summary span{display:block;height:2px;background:#fff;border-radius:2px}
+.menu-cel nav{position:fixed;left:0;right:0;top:76px;background:var(--marinho);padding:.5rem 16px 1.5rem;display:grid;box-shadow:0 14px 24px rgba(0,0,0,.25);max-height:calc(100vh - 76px);overflow:auto}
+.menu-cel nav a{color:#E6EAF2;text-decoration:none;padding:.8rem 0;border-bottom:1px solid rgba(255,255,255,.1);font-weight:600}
+.menu-cel nav a[aria-current]{color:var(--acento)}
+@media (max-width:860px){.menu-cel{display:block}.topo .btn{display:none}}
