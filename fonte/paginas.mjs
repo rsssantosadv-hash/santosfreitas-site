@@ -187,7 +187,7 @@ const inicio = {
   <a class="tile t3" href="familia.html"><h3>Família</h3><p>Divórcio, guarda, convivência e pensão alimentícia.</p></a>
   <a class="tile t5" href="violencia-domestica.html"><h3>Violência doméstica</h3><p>Medidas protetivas da Lei Maria da Penha e acompanhamento sigiloso.</p></a>
   <a class="tile t2" href="penal.html"><h3>Penal</h3><p>Defesa em inquérito e processo, Juizado Especial Criminal, crimes contra a honra e assistência à vítima.</p></a>
-  <a class="tile t3" href="trabalhista.html"><h3>Trabalhista</h3><p>Rescisão indireta, reversão de justa causa, verbas rescisórias, horas extras e FGTS.</p></a>
+  <a class="tile t3" href="trabalhista.html"><h3>Trabalhista</h3><p>Rescisão indireta, reversão de justa causa, assédio moral e sexual, verbas rescisórias e FGTS.</p></a>
   <a class="tile t5" href="transito.html"><h3>Multas de trânsito</h3><p>Defesa prévia, recursos à JARI e ao CETRAN, suspensão e cassação da CNH.</p></a>
   <a class="tile t1" href="cumprimento-de-sentenca.html"><h3>Cumprimento de sentença</h3><p>Ganhou e não recebeu: penhora de contas e veículos e cobrança de multa diária.</p></a>
   <a class="tile t4" href="imobiliario-e-condominio.html"><h3>Imobiliário e condomínio</h3><p>Contratos de compra, venda e locação, distrato e auditoria das contas do condomínio.</p></a>

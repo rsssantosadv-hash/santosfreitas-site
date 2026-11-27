@@ -96,15 +96,19 @@ export const imobiliario = pagina({
 
 export const trabalhista = pagina({
   arquivo: "trabalhista.html",
-  titulo: "Rescisão indireta e reversão de justa causa | Advogado trabalhista online",
-  descricao: "Rescisão indireta (art. 483 da CLT), como reverter justa causa, verbas rescisórias, FGTS e horas extras. Atendimento online em todo o Brasil.",
+  titulo: "Rescisão indireta, justa causa e assédio no trabalho | Advogado trabalhista online",
+  descricao: "Rescisão indireta (art. 483 da CLT), reversão de justa causa, assédio moral e sexual no trabalho, verbas rescisórias e FGTS. Atendimento online em todo o Brasil.",
   trilha: "Trabalhista", h1: "Direito do trabalho",
-  lead: "Rescisão indireta quando a empresa descumpre o contrato, reversão de justa causa aplicada sem motivo e cobrança das verbas devidas.",
+  lead: "Rescisão indireta quando a empresa descumpre o contrato, reversão de justa causa aplicada sem motivo, assédio no ambiente de trabalho e cobrança das verbas devidas.",
   miolo: `<h2>Rescisão indireta</h2>
 <p>É a "justa causa do empregador": quando a empresa comete uma falta grave, o empregado pode encerrar o contrato e receber tudo como se tivesse sido dispensado sem justa causa (CLT, art. 483). Os casos mais comuns são atraso de salário, FGTS não depositado, assédio, exigência de serviço além do contratado e rigor excessivo.</p>
 <p>Nas hipóteses de descumprimento do contrato e de redução do trabalho por peça ou tarefa, o empregado pode escolher continuar trabalhando até a decisão do juiz (art. 483, § 3º). Nas demais, a orientação deve ser dada caso a caso, antes de deixar o emprego.</p>
 <h2>Reverter a justa causa</h2>
 <p>A justa causa é a punição mais grave e só vale nas hipóteses do art. 482 da CLT, com prova da falta, proporcionalidade e punição imediata. Quando aplicada sem esses requisitos, a Justiça pode convertê-la em dispensa sem justa causa, com pagamento de aviso prévio, 13º e férias proporcionais, multa de 40% do FGTS e liberação das guias do seguro-desemprego.</p>
+<h2>Assédio moral e sexual</h2>
+<p><strong>Assédio moral</strong> é a exposição repetida do trabalhador a humilhações, cobranças abusivas, isolamento, apelidos ou ameaças, que atinge a sua dignidade e a sua saúde. <strong>Assédio sexual</strong> é o constrangimento com intenção sexual, em geral por quem se vale da posição de chefia, e também é crime (Código Penal, art. 216-A).</p>
+<p>Nos dois casos, o trabalhador pode pedir indenização por dano moral (CLT, arts. 223-A a 223-G) e, conforme a gravidade, a rescisão indireta do contrato. As empresas com CIPA são obrigadas a adotar medidas de prevenção e canais de denúncia (Lei 14.457/2022).</p>
+<p>O que ajuda na prova: mensagens, e-mails e áudios, nomes de colegas que presenciaram, registros no canal de denúncia ou no RH e atestados e laudos médicos ou psicológicos.</p>
 <h2>Outros pedidos</h2>
 <ul>
 <li>Verbas rescisórias não pagas ou pagas a menor.</li>
@@ -120,6 +124,7 @@ export const trabalhista = pagina({
     ["Na rescisão indireta eu recebo seguro-desemprego?", "Sim. Reconhecida a rescisão indireta, o empregado recebe as mesmas verbas da dispensa sem justa causa, inclusive as guias do seguro-desemprego e a multa de 40% do FGTS."],
     ["FGTS não depositado dá rescisão indireta?", "A falta de depósito do FGTS é descumprimento do contrato e costuma ser aceita como motivo de rescisão indireta (art. 483, d, da CLT). Puxe o extrato pelo aplicativo FGTS para conferir os meses em aberto."],
     ["Demitido por justa causa tem direito a quê?", "Ao saldo de salário e às férias vencidas com o terço constitucional. Não recebe aviso prévio, 13º proporcional, férias proporcionais nem a multa do FGTS, e não saca o FGTS. Por isso vale avaliar se a justa causa pode ser revertida."],
+    ["Como provar assédio moral no trabalho?", "Guarde mensagens, e-mails e áudios, anote datas e nomes de quem presenciou, registre a queixa no RH ou no canal de denúncia e, se a saúde foi afetada, procure atendimento médico ou psicológico. Esse conjunto costuma ser a base da prova."],
     ["Quanto tempo tenho para reverter a justa causa?", "Até dois anos depois da saída. Quanto antes, mais fácil reunir provas e testemunhas."],
   ],
 });
