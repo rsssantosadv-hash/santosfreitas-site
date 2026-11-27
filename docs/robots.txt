@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://santosfreitas.adv.br/sitemap.xml

@@ -1,0 +1,105 @@
+// Gera o site estático em ../docs (servido pelo GitHub Pages).
+// Uso: node build.mjs
+// E-mail de contato público: arquivo fonte/email.txt (uma linha) ou variável SITE_EMAIL.
+import { mkdirSync, writeFileSync, copyFileSync, readdirSync, existsSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { paginas as base } from "./paginas.mjs";
+import { privacidade } from "./privacidade.mjs";
+
+const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..");
+const SAIDA = join(RAIZ, "docs");
+const DOMINIO = "https://santosfreitas.adv.br";
+// ID do Google Analytics 4 (G-XXXXXXX). Vazio = sem Analytics e sem aviso de cookies.
+const GA_ID = "G-2WJN9183TT";
+const ARQ_EMAIL = join(dirname(fileURLToPath(import.meta.url)), "email.txt");
+const EMAIL = (process.env.SITE_EMAIL || (existsSync(ARQ_EMAIL) ? readFileSync(ARQ_EMAIL, "utf8") : "")).trim();
+const ZAP = "https://wa.me/5571983387354?text=" +
+  encodeURIComponent("Olá, Dr. Renan. Vim pelo site e gostaria de falar sobre um caso.");
+
+const iconeZap = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3Z"/></svg>`;
+
+const menu = [
+  ["consumidor.html", "Consumidor"],
+  ["familia.html", "Família"],
+  ["index.html#areas", "Todas as áreas"],
+  ["index.html#como-funciona", "Como funciona"],
+];
+
+const paginas = [...base.slice(0, -1), privacidade(EMAIL), base[base.length - 1]];
+
+function layout(p) {
+  const url = p.arquivo === "index.html" ? DOMINIO + "/" : `${DOMINIO}/${p.arquivo}`;
+  const nav = menu.map(([h, t]) =>
+    `<a href="${h}"${h === p.arquivo ? ' aria-current="page"' : ""}>${t}</a>`).join("");
+  const linhaEmail = EMAIL ? `<br>E-mail: <a href="mailto:${EMAIL}">${EMAIL}</a>` : "";
+  return `<!doctype html>
+<html lang="pt-BR"${GA_ID ? ` data-ga="${GA_ID}"` : ""}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${p.titulo}</title>
+<meta name="description" content="${p.descricao}">
+<link rel="canonical" href="${url}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${p.titulo}">
+<meta property="og:description" content="${p.descricao}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${DOMINIO}/img/logo-santos-freitas.png">
+<meta name="theme-color" content="#FBFAF6">
+<link rel="icon" href="img/marca.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+${p.schema ? `<script type="application/ld+json">${JSON.stringify(p.schema)}</script>` : ""}
+</head>
+<body>
+<header class="topo"><div class="wrap">
+  <a class="marca" href="index.html"><img src="img/marca.png" alt="" width="50" height="42"><div><b>Santos Freitas</b><span>Advocacia e Consultoria</span></div></a>
+  <nav class="menu" aria-label="Principal">${nav}</nav>
+  <a class="btn" href="${ZAP}" target="_blank" rel="noopener">${iconeZap}WhatsApp</a>
+</div></header>
+<main>
+${p.corpo({ ZAP, iconeZap })}
+<section class="chamada"><div class="wrap">
+  <div>
+  <h2>Atendimento pelo WhatsApp</h2>
+  <p>Para falar com o advogado, envie uma mensagem com um breve relato da situação. O atendimento é feito com sigilo profissional.</p>
+  <a class="btn" href="${ZAP}" target="_blank" rel="noopener">${iconeZap}Conversar pelo WhatsApp</a>
+  </div>
+  <picture><source srcset="img/renan-contato.webp" type="image/webp"><img src="img/renan-contato.jpg" alt="" width="640" height="800" loading="lazy"></picture>
+</div></section>
+</main>
+<footer class="rodape"><div class="wrap">
+  <div><strong>Renan da Silva Santos Freitas</strong><br>Advogado, OAB/BA 77.567<br>Atendimento online em todo o Brasil. Presencial com hora marcada em Salvador e Região Metropolitana.</div>
+  <div>WhatsApp: <a href="${ZAP}" target="_blank" rel="noopener">(71) 98338-7354</a>${linhaEmail}<br>Instagram: <a href="https://www.instagram.com/renansfreitas.adv/" target="_blank" rel="noopener">@renansfreitas.adv</a></div>
+  <p class="aviso"><a href="privacidade.html">Política de Privacidade</a>. Conteúdo de caráter informativo, conforme o Provimento 205/2021 do Conselho Federal da OAB. Cada caso depende de análise individual dos fatos e documentos.</p>
+</div></footer>
+<script src="js/site.js" defer></script>
+<script src="js/consentimento.js" defer></script>
+<a class="zap-flutuante" href="${ZAP}" target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp">${iconeZap}WhatsApp</a>
+</body>
+</html>
+`;
+}
+
+mkdirSync(join(SAIDA, "css"), { recursive: true });
+mkdirSync(join(SAIDA, "img"), { recursive: true });
+copyFileSync(join(RAIZ, "css", "site.css"), join(SAIDA, "css", "site.css"));
+mkdirSync(join(SAIDA, "js"), { recursive: true });
+for (const f of readdirSync(join(RAIZ, "js"))) copyFileSync(join(RAIZ, "js", f), join(SAIDA, "js", f));
+for (const f of readdirSync(join(RAIZ, "img"))) copyFileSync(join(RAIZ, "img", f), join(SAIDA, "img", f));
+
+for (const p of paginas) writeFileSync(join(SAIDA, p.arquivo), layout(p));
+
+const hoje = new Date().toISOString().slice(0, 10);
+writeFileSync(join(SAIDA, "sitemap.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+  paginas.filter(p => p.arquivo !== "404.html").map(p =>
+    `  <url><loc>${p.arquivo === "index.html" ? DOMINIO + "/" : DOMINIO + "/" + p.arquivo}</loc><lastmod>${hoje}</lastmod></url>`).join("\n") +
+  `\n</urlset>\n`);
+writeFileSync(join(SAIDA, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${DOMINIO}/sitemap.xml\n`);
+writeFileSync(join(SAIDA, "CNAME"), "santosfreitas.adv.br\n");
+writeFileSync(join(SAIDA, ".nojekyll"), "");
+console.log("ok:", paginas.map(p => p.arquivo).join(", "));
