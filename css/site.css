@@ -253,3 +253,64 @@ details p{margin-top:.7rem;color:var(--tinta-2)}
 .prazos tr:nth-child(even) td{background:var(--cinza)}
 .prazos td:last-child{color:var(--tinta-2);font-size:.88rem;white-space:nowrap}
 @media (max-width:640px){.prazos thead{display:none}.prazos tr{display:block;border-bottom:1px solid var(--linha);padding:.5rem 0}.prazos td{display:block;border:0;padding:.15rem .2rem;background:none!important}.prazos td:first-child{font-weight:700;color:var(--marinho)}}
+
+/* ===== menos quadrado, menos simétrico (27/11) ===== */
+:root{--raio:14px}
+/* nome maior no topo */
+.topo .wrap{min-height:84px}
+.marca img{width:58px;border-radius:10px}
+.marca b{font-size:1.45rem;letter-spacing:-.01em}
+.marca span{font-size:.78rem;letter-spacing:.16em;margin-top:.35rem}
+@media (max-width:860px){.marca b{font-size:1.2rem}.marca img{width:48px}.menu-cel nav{top:84px}}
+/* botões e caixas arredondados */
+.btn{border-radius:999px;padding:.9rem 1.6rem}
+.topo .btn{padding:.6rem 1.2rem}
+.passos li,.lei,.checklist,.destaque,.sub-lista,.cookies{border-radius:var(--raio)}
+.passos li::before{border-radius:50%}
+.cab-pagina::after{border-radius:18px}
+.retrato img{border-radius:28px 28px 28px 4px}
+.retrato .azul{border-radius:24px}
+.retrato .creme{border-radius:24px}
+.retrato figcaption{border-radius:0 14px 0 14px}
+.sobre img{border-radius:24px 4px 24px 24px}
+.chamada img{border-radius:24px 24px 0 0}
+/* abertura assimétrica: texto maior à esquerda, foto deslocada */
+.abertura .wrap{grid-template-columns:1.35fr .65fr}
+.retrato{transform:translateY(28px) rotate(-1.5deg)}
+.retrato .creme{transform:rotate(4deg)}
+@media (max-width:860px){.retrato{transform:none}}
+/* mosaico em blocos de tamanhos diferentes */
+.mosaico{grid-template-columns:repeat(4,1fr);grid-auto-rows:170px;gap:12px}
+.tile{aspect-ratio:auto;border-radius:var(--raio);align-items:flex-start;justify-content:flex-end;text-align:left;padding:1.4rem}
+.tile h3{font-size:1rem}
+.tile h3::after{margin:.7rem 0 0}
+.tile:nth-child(1){grid-column:span 2;grid-row:span 2}
+.tile:nth-child(1) h3{font-size:1.5rem;letter-spacing:.04em}
+.tile:nth-child(1) p{opacity:1;max-height:none;font-size:.95rem}
+.tile:nth-child(4){grid-column:span 2}
+.tile:nth-child(7){grid-row:span 2}
+.tile:nth-child(10){grid-column:span 2}
+@media (max-width:1000px){.mosaico{grid-template-columns:repeat(2,1fr)}.tile:nth-child(7){grid-row:auto}}
+@media (max-width:640px){.mosaico{grid-template-columns:1fr;grid-auto-rows:auto}.tile,.tile:nth-child(n){grid-column:auto;grid-row:auto;min-height:120px}}
+/* faixa e páginas internas com respiro irregular */
+.faixa li{border-left:3px solid var(--acento);border-radius:2px}
+.prazos{border-radius:var(--raio);overflow:hidden}
+/* fonte maior e mosaico sem buracos */
+html{font-size:106.25%}
+body{font-size:1.125rem;line-height:1.72}
+.mosaico{grid-auto-flow:dense}
+.tile h3{font-size:1.12rem}
+.tile:nth-child(1) h3{font-size:1.7rem}
+.tile p{font-size:.95rem}
+.menu{font-size:1rem}
+.abertura p.lead{font-size:1.3rem}
+.cab-pagina p{font-size:1.22rem}
+.faixa li{font-size:1.05rem}
+.faixa strong{font-size:1.15rem}
+.passos p,.passos-voo p{font-size:1.05rem}
+.lei{font-size:.98rem}
+.rodape{font-size:.98rem}
+.mapa-rodape{font-size:.85rem}
+.tile:nth-child(10){grid-column:auto}
+.tile:nth-child(8){grid-row:span 2}
+@media (max-width:1000px){.tile:nth-child(8){grid-row:auto}}
