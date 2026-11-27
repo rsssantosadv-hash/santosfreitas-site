@@ -6,6 +6,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { paginas as base } from "./paginas.mjs";
 import { privacidade } from "./privacidade.mjs";
+import { voo } from "./voo.mjs";
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SAIDA = join(RAIZ, "docs");
@@ -26,6 +27,7 @@ const menu = [
 ];
 const todasAreas = [
   ["consumidor.html", "Consumidor"],
+  ["voo-cancelado.html", "Voo cancelado ou atrasado"],
   ["bancario.html", "Bancos e consignados"],
   ["plano-de-saude.html", "Plano de saúde"],
   ["familia.html", "Família"],
@@ -37,7 +39,7 @@ const todasAreas = [
   ["imobiliario-e-condominio.html", "Imobiliário e condomínio"],
 ];
 
-const paginas = [...base.slice(0, -1), privacidade(EMAIL), base[base.length - 1]];
+const paginas = [...base.slice(0, -1), voo, privacidade(EMAIL), base[base.length - 1]];
 
 function layout(p) {
   const url = p.arquivo === "index.html" ? DOMINIO + "/" : `${DOMINIO}/${p.arquivo}`;

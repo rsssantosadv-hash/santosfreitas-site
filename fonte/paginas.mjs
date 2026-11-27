@@ -58,6 +58,7 @@ const consumidor = {
   <h2>Problemas mais comuns</h2>
 
   <h3>Voo cancelado, atrasado ou bagagem extraviada</h3>
+  <p><strong>Está no aeroporto agora?</strong> Veja o <a href="voo-cancelado.html">passo a passo do que fazer com voo cancelado ou atrasado</a>.</p>
   <p>A companhia aérea responde pelos prejuízos do passageiro. Além disso, a Resolução 400/2016 da ANAC obriga a assistência material durante a espera: meios de comunicação a partir de uma hora de atraso, alimentação a partir de duas horas e hospedagem a partir de quatro horas, quando houver pernoite.</p>
 
   <h3>Cobrança indevida e serviço não contratado</h3>
