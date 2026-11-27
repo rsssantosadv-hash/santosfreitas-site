@@ -41,7 +41,7 @@
       if (pendente) return; pendente = true;
       requestAnimationFrame(function () {
         var y = Math.min(window.scrollY, 600);
-        foto.style.transform = "translateY(" + (y * -0.06).toFixed(1) + "px)";
+        foto.style.transform = "translateY(" + (20 - y * 0.06).toFixed(1) + "px) rotate(-1.5deg)";
         pendente = false;
       });
     }, { passive: true });
