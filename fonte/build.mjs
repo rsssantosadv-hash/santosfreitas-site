@@ -106,7 +106,8 @@ ${p.corpo({ ZAP, iconeZap })}
 <footer class="rodape"><div class="wrap">
   <div><strong>Renan da Silva Santos Freitas</strong><br>Advogado, OAB/BA 77.567<br>Atendimento online em todo o Brasil. Presencial com hora marcada em Salvador e Região Metropolitana.</div>
   <div>WhatsApp: <a href="${ZAP}" target="_blank" rel="noopener">(71) 98338-7354</a>${linhaEmail}<br>Instagram: <a href="https://www.instagram.com/renansfreitas.adv/" target="_blank" rel="noopener">@renansfreitas.adv</a></div>
-  <p class="aviso"><a href="privacidade.html">Política de Privacidade</a> · <a href="mapa-do-site.html">Mapa do site</a>. Conteúdo de caráter informativo, conforme o Provimento 205/2021 do Conselho Federal da OAB. Cada caso depende de análise individual dos fatos e documentos.</p>
+  <nav class="mapa-rodape" aria-label="Mapa do site"><a href="index.html">Início</a>${todasAreas.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}<a href="index.html#como-funciona">Como funciona</a><a href="privacidade.html">Política de Privacidade</a><a href="mapa-do-site.html">Mapa do site</a></nav>
+  <p class="aviso"> Conteúdo de caráter informativo, conforme o Provimento 205/2021 do Conselho Federal da OAB. Cada caso depende de análise individual dos fatos e documentos.</p>
 </div></footer>
 <script src="js/site.js" defer></script>
 <script src="js/consentimento.js" defer></script>

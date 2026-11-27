@@ -239,3 +239,10 @@ details p{margin-top:.7rem;color:var(--tinta-2)}
 .mapa a{font-weight:700;font-size:1.1rem;color:var(--marinho);text-decoration:none}
 .mapa a:hover{text-decoration:underline}
 .mapa span{display:block;color:var(--tinta-2);font-size:.95rem;margin-top:.2rem}
+
+/* mapa do site discreto no rodapé */
+.mapa-rodape{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.35rem 0;font-size:.78rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.12)}
+.rodape .mapa-rodape a{color:#8E9AB3;text-decoration:none}
+.rodape .mapa-rodape a:hover{color:#E6EAF2;text-decoration:underline}
+.mapa-rodape a:not(:last-child)::after{content:"·";color:#5F6B85;margin:0 .55rem}
+.rodape .aviso{border-top:0;padding-top:.4rem}
