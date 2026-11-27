@@ -354,3 +354,9 @@ details.menu-cel{border:0;padding:0}
 .chamada .btn-claro{background:transparent;color:#fff;margin-left:.6rem}
 .chamada .btn-claro:hover{background:rgba(255,255,255,.08)}
 @media (max-width:640px){.chamada .btn-claro{margin:.7rem 0 0}}
+/* fotos de "Sobre" e da chamada: sem recorte (o recorte impedia a foto de carregar) */
+.anima .sobre picture.revela,.anima .chamada picture.revela{clip-path:none;opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.anima .sobre picture.revela.visivel,.anima .chamada picture.revela.visivel{opacity:1;transform:none}
+.sobre picture{display:block}
+.sobre img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+@media (max-width:860px){.sobre picture{max-width:260px}.sobre img{max-width:none}}
