@@ -246,3 +246,10 @@ details p{margin-top:.7rem;color:var(--tinta-2)}
 .rodape .mapa-rodape a:hover{color:#E6EAF2;text-decoration:underline}
 .mapa-rodape a:not(:last-child)::after{content:"·";color:#5F6B85;margin:0 .55rem}
 .rodape .aviso{border-top:0;padding-top:.4rem}
+
+.prazos{width:100%;border-collapse:collapse;margin:1rem 0 1.2rem;font-size:.95rem}
+.prazos th{background:var(--marinho);color:#fff;text-align:left;padding:.6rem .8rem;font-weight:700}
+.prazos td{padding:.6rem .8rem;border-bottom:1px solid var(--linha);vertical-align:top}
+.prazos tr:nth-child(even) td{background:var(--cinza)}
+.prazos td:last-child{color:var(--tinta-2);font-size:.88rem;white-space:nowrap}
+@media (max-width:640px){.prazos thead{display:none}.prazos tr{display:block;border-bottom:1px solid var(--linha);padding:.5rem 0}.prazos td{display:block;border:0;padding:.15rem .2rem;background:none!important}.prazos td:first-child{font-weight:700;color:var(--marinho)}}
