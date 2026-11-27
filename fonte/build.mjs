@@ -39,7 +39,22 @@ const todasAreas = [
   ["imobiliario-e-condominio.html", "Imobiliário e condomínio"],
 ];
 
-const paginas = [...base.slice(0, -1), voo, privacidade(EMAIL), base[base.length - 1]];
+const _pags = [...base.slice(0, -1), voo, privacidade(EMAIL)];
+const mapa = {
+  arquivo: "mapa-do-site.html",
+  titulo: "Mapa do site | Santos Freitas",
+  descricao: "Todas as páginas do site do advogado Renan Freitas: áreas de atuação, orientações e informações.",
+  corpo: () => `
+<section class="cab-pagina"><div class="wrap">
+  <p class="trilha"><a href="index.html">Início</a> / Mapa do site</p>
+  <h1>Mapa do site</h1>
+  <p>Todas as páginas, em um só lugar.</p>
+</div></section>
+<section class="corpo"><div class="wrap"><div class="texto">
+  <ul class="mapa">${_pags.map(q => `<li><a href="${q.arquivo}">${q.titulo.split(" | ")[0]}</a><span>${q.descricao}</span></li>`).join("")}</ul>
+</div></div></section>`,
+};
+const paginas = [..._pags, mapa, base[base.length - 1]];
 
 function layout(p) {
   const url = p.arquivo === "index.html" ? DOMINIO + "/" : `${DOMINIO}/${p.arquivo}`;
@@ -91,7 +106,7 @@ ${p.corpo({ ZAP, iconeZap })}
 <footer class="rodape"><div class="wrap">
   <div><strong>Renan da Silva Santos Freitas</strong><br>Advogado, OAB/BA 77.567<br>Atendimento online em todo o Brasil. Presencial com hora marcada em Salvador e Região Metropolitana.</div>
   <div>WhatsApp: <a href="${ZAP}" target="_blank" rel="noopener">(71) 98338-7354</a>${linhaEmail}<br>Instagram: <a href="https://www.instagram.com/renansfreitas.adv/" target="_blank" rel="noopener">@renansfreitas.adv</a></div>
-  <p class="aviso"><a href="privacidade.html">Política de Privacidade</a>. Conteúdo de caráter informativo, conforme o Provimento 205/2021 do Conselho Federal da OAB. Cada caso depende de análise individual dos fatos e documentos.</p>
+  <p class="aviso"><a href="privacidade.html">Política de Privacidade</a> · <a href="mapa-do-site.html">Mapa do site</a>. Conteúdo de caráter informativo, conforme o Provimento 205/2021 do Conselho Federal da OAB. Cada caso depende de análise individual dos fatos e documentos.</p>
 </div></footer>
 <script src="js/site.js" defer></script>
 <script src="js/consentimento.js" defer></script>
