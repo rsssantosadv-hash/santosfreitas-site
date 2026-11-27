@@ -322,3 +322,31 @@ body{font-size:1.125rem;line-height:1.72}
 @media (max-width:860px){.retrato picture{transform:none}.retrato figcaption{margin-top:1rem}}
 .retrato figcaption{z-index:3;background:var(--marinho-2);box-shadow:0 8px 20px -10px rgba(0,0,0,.5)}
 .retrato .creme{height:62%}
+
+/* ===== celular: correções finais (precisam vir por último) ===== */
+html,body{overflow-x:hidden}
+@media (max-width:860px){
+  .abertura .wrap{grid-template-columns:1fr;gap:1.5rem;padding-top:2.5rem}
+  .abertura .acoes{margin-bottom:.5rem}
+  .retrato{justify-self:center;max-width:300px;width:100%;padding:0}
+  .retrato .azul{left:-14px;top:24px}
+  .retrato .creme{right:-14px}
+  .retrato figcaption{display:block;margin:1.4rem 0 2rem}
+  .faixa ul{grid-template-columns:1fr}
+  .sobre .wrap{grid-template-columns:1fr}
+  .chamada .wrap{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  h1{font-size:2.1rem}
+  .abertura p.lead{font-size:1.12rem}
+  .mosaico{grid-template-columns:1fr;grid-auto-rows:auto}
+  .tile,.tile:nth-child(n){grid-column:auto;grid-row:auto;min-height:0;padding:1.2rem}
+  .tile:nth-child(1) h3{font-size:1.35rem}
+  .cookies{left:12px;right:12px;bottom:84px}
+}
+/* botão de menu do celular sem herdar o estilo das perguntas */
+details.menu-cel{border:0;padding:0}
+.menu-cel summary::after{content:none}
+/* logo completo no rodapé */
+.logo-rodape{background:#fff;border-radius:16px;padding:12px 18px;display:inline-block;margin-bottom:1rem}
+.logo-rodape img{height:120px;width:auto}
