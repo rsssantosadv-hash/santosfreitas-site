@@ -101,7 +101,6 @@ ${p.corpo({ ZAP, iconeZap })}
   <a class="btn" href="${ZAP}" target="_blank" rel="noopener">${iconeZap}Conversar pelo WhatsApp</a>
   <a class="btn btn-claro" href="https://www.instagram.com/renansfreitas.adv/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Siga no Instagram</a>
   </div>
-  <picture><source srcset="img/renan-contato.webp" type="image/webp"><img src="img/renan-contato.jpg" alt="" width="640" height="800" loading="lazy"></picture>
 </div></section>
 </main>
 <footer class="rodape"><div class="wrap">

@@ -360,3 +360,5 @@ details.menu-cel{border:0;padding:0}
 .sobre picture{display:block}
 .sobre img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 @media (max-width:860px){.sobre picture{max-width:260px}.sobre img{max-width:none}}
+
+.chamada .wrap{grid-template-columns:1fr}
