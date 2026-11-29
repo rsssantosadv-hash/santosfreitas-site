@@ -371,19 +371,22 @@ details.menu-cel{border:0;padding:0}
 .zap-flutuante svg{width:30px;height:30px}
 
 /* ===== topo: a marca e o nome como um bloco só (30/11) =====
-   A logo sai da caixinha branca e vai direto sobre o azul, na versão clara,
-   com o nome na mesma relação de peso do logotipo oficial: nome forte e
-   assinatura miúda embaixo. Sem fio separando, que era o que partia o conjunto. */
+   O que separava o nome da logo não era o tamanho: era o nome flutuar solto
+   ao lado de um quadrado. Agora o texto ocupa exatamente a altura da marca,
+   com o nome no alto e a assinatura embaixo, emoldurando o desenho.
+   O quadro passou de branco para o creme da própria marca. */
 .topo .wrap{min-height:96px}
-.marca{gap:.85rem;align-items:center}
-.marca img{width:84px;height:auto;background:none;padding:0;border-radius:0}
-.marca>div{padding-left:0;border-left:0}
-.marca b{font-size:1.2rem;font-weight:700;letter-spacing:.005em;text-transform:none;line-height:1.05}
-.marca span{font-size:.64rem;letter-spacing:.2em;color:#AFBBD0;font-weight:600;margin-top:.3rem}
+.marca{gap:.75rem;align-items:center}
+.marca img{width:76px;height:auto;background:var(--creme);padding:7px;border-radius:8px}
+.marca>div{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;
+  padding:4px 0;border-left:0;padding-left:0}
+.marca b{font-size:1.12rem;font-weight:700;letter-spacing:.01em;text-transform:none;line-height:1}
+.marca span{font-size:.6rem;letter-spacing:.2em;color:#B9C3D6;font-weight:600;margin-top:0;white-space:nowrap}
 @media (max-width:860px){
   .topo .wrap{min-height:84px}
   .marca{gap:.6rem}
-  .marca img{width:62px}
-  .marca b{font-size:1rem}
-  .marca span{font-size:.56rem;letter-spacing:.16em;margin-top:.22rem}
+  .marca img{width:60px;padding:5px;border-radius:7px}
+  .marca>div{padding:2px 0}
+  .marca b{font-size:.98rem}
+  .marca span{font-size:.52rem;letter-spacing:.14em}
 }
