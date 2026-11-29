@@ -131,6 +131,14 @@ h2::after{background:var(--acento)}
 html{scrollbar-color:#B9AA99 #EFE8DF}
 ::selection{background:var(--acento);color:#FBF8F4}
 .marca img{background:#FBF8F4}
+
+/* cartões que avançam sobre o topo, como no tema jurídico da segunda referência */
+.faixa{background:transparent;border-top:0;margin-top:-58px;position:relative;z-index:2}
+.faixa ul{gap:1rem;padding:0 0 2.5rem}
+.faixa li{background:var(--papel);border:0;border-radius:14px;padding:1.5rem 1.4rem;
+  box-shadow:0 26px 44px -30px rgba(43,37,32,.6);border-top:3px solid var(--acento)}
+.faixa strong{font-family:var(--serif);font-size:1.32rem;margin-bottom:.4rem}
+@media (max-width:860px){.faixa{margin-top:-26px}.faixa ul{padding-bottom:1.5rem}}
 </style>
 </head>
 <body>
