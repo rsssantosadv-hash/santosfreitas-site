@@ -74,10 +74,10 @@ const cenas = `
   <line class="t" x1="136" y1="120" x2="144" y2="100"/>
   <path class="t" d="M166 202h46l-23-40z"/>
   <line class="t2" x1="176" y1="184" x2="202" y2="184"/>
-  <rect class="ch" x="48" y="134" width="52" height="30" rx="4"/>
-  <text class="forte" x="56" y="153">LANCHE</text>
-  <circle class="viz" cx="48" cy="149" r="5"/>
-  <circle class="viz" cx="100" cy="149" r="5"/>
+  <rect class="ch" x="38" y="134" width="72" height="30" rx="4"/>
+  <text class="forte" x="51" y="153">LANCHE</text>
+  <circle class="viz" cx="38" cy="149" r="5"/>
+  <circle class="viz" cx="110" cy="149" r="5"/>
   <path class="t" d="M226 104h40v62l-8-6-6 6-6-6-6 6-6-6-8 6z"/>
   <line class="t2" x1="234" y1="122" x2="258" y2="122"/>
   <line class="t2" x1="234" y1="138" x2="250" y2="138"/>
