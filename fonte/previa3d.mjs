@@ -1,7 +1,7 @@
 // Gera a prévia 3D em ../previa-3d a partir de ../docs, sem alterar o site publicado.
 // Uso: node build.mjs && node previa3d.mjs   (abrir previa-3d/index.html no navegador)
 import { cpSync, readFileSync, writeFileSync } from "node:fs";
-import { cenaVoo } from "./3d/voo-cena.mjs";
+
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -52,15 +52,4 @@ pagina("index.html", (troca) => {
   troca(/<\/body>/, `<script>${inclinar}</script>\n</body>`);
 });
 
-pagina("voo-cancelado.html", (troca) => {
-  troca(/(<section class="cab-pagina">[\s\S]*?<\/section>)/, `$1\n${cenaVoo}`);
-  troca(/<\/head>/, `<style>${ler("voo.css")}</style>\n</head>`);
-  troca(/<\/body>/, `<script src="js/voo-cena.js" defer></script>\n</body>`);
-});
-
-// Página de conferência publicada no site (fora do sitemap e sem indexação).
-// Apagar de docs assim que a cena for aprovada e entrar na página de verdade.
-const conferir = join(AQUI, "..", "docs", "previa-voo.html");
-writeFileSync(conferir, readFileSync(join(SAIDA, "voo-cancelado.html"), "utf8")
-  .replace("<meta name=\"viewport\"", "<meta name=\"robots\" content=\"noindex,nofollow\">\n<meta name=\"viewport\""));
-console.log("conferência:", conferir);
+// A cena do aeroporto saiu daqui em 29/11: agora é parte da página de verdade (fonte/voo.mjs).

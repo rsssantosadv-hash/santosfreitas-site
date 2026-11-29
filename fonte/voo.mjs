@@ -1,4 +1,5 @@
 // Página de destino para quem está no aeroporto (voo cancelado, atrasado, bagagem).
+import { cenaVoo } from "./3d/voo-cena.mjs";
 const ZAP_VOO = "https://wa.me/5571983387354?text=" +
   encodeURIComponent("Olá, Dr. Renan. Vim pela página de voos: estou com problema no meu voo e gostaria de orientação.");
 
@@ -13,6 +14,7 @@ const faqVoo = [
 
 export const voo = {
   arquivo: "voo-cancelado.html",
+  js: ["js/voo-cena.js"],
   titulo: "Voo cancelado ou atrasado: o que fazer no aeroporto | Santos Freitas",
   descricao: "Passo a passo para quem está no aeroporto com voo cancelado, atrasado ou bagagem extraviada: assistência, reacomodação, reembolso e provas. Atendimento online.",
   schema: {
@@ -26,6 +28,7 @@ export const voo = {
   <p>Os seus direitos começam a contar no balcão da companhia. O que você pede e guarda agora define o que poderá ser cobrado depois.</p>
   <p><a class="btn" href="${ZAP_VOO}" target="_blank" rel="noopener">${iconeZap}Orientação pelo WhatsApp</a></p>
 </div></section>
+${cenaVoo}
 <section class="corpo"><div class="wrap"><div class="texto">
   <h2 id="passo-a-passo">Passo a passo no aeroporto</h2>
   <ol class="passos-voo">

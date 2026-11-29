@@ -24,11 +24,15 @@ const iconeZap = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor
 // Marca de versão pelo conteúdo: quem já visitou o site recebe o arquivo novo
 // em vez do que ficou guardado no navegador.
 const RAIZ_ = join(dirname(fileURLToPath(import.meta.url)), "..");
+const marca = (conteudo) => "?v=" + createHash("sha1").update(conteudo).digest("hex").slice(0, 8);
 const versao = (rel) => {
   const arq = join(RAIZ_, rel);
-  return existsSync(arq) ? "?v=" + createHash("sha1").update(readFileSync(arq)).digest("hex").slice(0, 8) : "";
+  return existsSync(arq) ? marca(readFileSync(arq)) : "";
 };
-const V_CSS = versao("css/site.css");
+// uma folha de estilo só: a do site mais a da cena do aeroporto
+const CSS = readFileSync(join(RAIZ_, "css", "site.css"), "utf8") +
+  "\n" + readFileSync(join(RAIZ_, "fonte", "3d", "voo.css"), "utf8");
+const V_CSS = marca(CSS);
 const V_JS = versao("js/site.js");
 const V_COOKIES = versao("js/consentimento.js");
 
@@ -123,6 +127,7 @@ ${p.corpo({ ZAP, iconeZap })}
 </div></footer>
 <script src="js/site.js${V_JS}" defer></script>
 <script src="js/consentimento.js${V_COOKIES}" defer></script>
+${(p.js || []).map((s) => `<script src="${s}${versao(s)}" defer></script>`).join("\n")}
 <a class="zap-flutuante" href="${ZAP}" target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp">${iconeZap}</a>
 </body>
 </html>
@@ -131,7 +136,7 @@ ${p.corpo({ ZAP, iconeZap })}
 
 mkdirSync(join(SAIDA, "css"), { recursive: true });
 mkdirSync(join(SAIDA, "img"), { recursive: true });
-copyFileSync(join(RAIZ, "css", "site.css"), join(SAIDA, "css", "site.css"));
+writeFileSync(join(SAIDA, "css", "site.css"), CSS);
 mkdirSync(join(SAIDA, "js"), { recursive: true });
 for (const f of readdirSync(join(RAIZ, "js"))) copyFileSync(join(RAIZ, "js", f), join(SAIDA, "js", f));
 for (const f of readdirSync(join(RAIZ, "img"))) copyFileSync(join(RAIZ, "img", f), join(SAIDA, "img", f));
