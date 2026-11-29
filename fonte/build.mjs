@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import { paginas as base } from "./paginas.mjs";
 import { privacidade } from "./privacidade.mjs";
 import { voo } from "./voo.mjs";
+import { agendar } from "./agendar.mjs";
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SAIDA = join(RAIZ, "docs");
@@ -55,7 +56,7 @@ const todasAreas = [
   ["imobiliario-e-condominio.html", "Imobiliário e condomínio"],
 ];
 
-const _pags = [...base.slice(0, -1), voo, privacidade(EMAIL)];
+const _pags = [...base.slice(0, -1), voo, agendar, privacidade(EMAIL)];
 const mapa = {
   arquivo: "mapa-do-site.html",
   titulo: "Mapa do site | Santos Freitas",
@@ -78,7 +79,7 @@ function layout(p) {
   const lista = todasAreas.map(([h, t]) => `<a href="${h}"${cur(h)}>${t}</a>`).join("");
   const nav = menu.map(([h, t]) => `<a href="${h}"${cur(h)}>${t}</a>`).join("") +
     `<details class="sub"><summary>Todas as áreas</summary><div class="sub-lista">${lista}</div></details>` +
-    `<a href="./#como-funciona">Como funciona</a>`;
+    `<a href="./#como-funciona">Como funciona</a><a href="agendar.html"${cur("agendar.html")}>Agendar</a>`;
   const linhaEmail = EMAIL ? `<br>E-mail: <a href="mailto:${EMAIL}">${EMAIL}</a>` : "";
   return `<!doctype html>
 <html lang="pt-BR"${GA_ID ? ` data-ga="${GA_ID}"` : ""}>
@@ -105,7 +106,7 @@ ${p.schema ? `<script type="application/ld+json">${JSON.stringify(p.schema)}</sc
 <header class="topo"><div class="wrap">
   <a class="marca" href="./"><img src="img/marca.png" alt="" width="50" height="42"><div><b>Santos Freitas</b><span>Advocacia e Consultoria</span></div></a>
   <nav class="menu" aria-label="Principal">${nav}</nav>
-  <details class="menu-cel"><summary aria-label="Abrir menu"><span></span><span></span><span></span></summary><nav aria-label="Menu do celular">${lista}<a href="./#como-funciona">Como funciona</a><a href="privacidade.html">Privacidade</a></nav></details>
+  <details class="menu-cel"><summary aria-label="Abrir menu"><span></span><span></span><span></span></summary><nav aria-label="Menu do celular">${lista}<a href="./#como-funciona">Como funciona</a><a href="agendar.html">Agendar</a><a href="privacidade.html">Privacidade</a></nav></details>
   <a class="btn" href="${ZAP}" target="_blank" rel="noopener">${iconeZap}WhatsApp</a>
 </div></header>
 <main>
@@ -122,7 +123,7 @@ ${p.corpo({ ZAP, iconeZap })}
 <footer class="rodape"><div class="wrap">
   <div><a class="logo-rodape" href="./"><img src="img/logo-completo.png" alt="Santos Freitas Advocacia e Consultoria" width="419" height="460" loading="lazy"></a><br><strong>Renan da Silva Santos Freitas</strong><br>Advogado, OAB/BA 77.567<br>Atendimento online em todo o Brasil. Presencial com hora marcada em Salvador e Região Metropolitana.</div>
   <div>WhatsApp: <a href="${ZAP}" target="_blank" rel="noopener">(71) 98338-7354</a>${linhaEmail}<br>Instagram: <a href="https://www.instagram.com/renansfreitas.adv/" target="_blank" rel="noopener">@renansfreitas.adv</a></div>
-  <nav class="mapa-rodape" aria-label="Mapa do site"><a href="./">Início</a>${todasAreas.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}<a href="./#como-funciona">Como funciona</a><a href="privacidade.html">Política de Privacidade</a><a href="mapa-do-site.html">Mapa do site</a></nav>
+  <nav class="mapa-rodape" aria-label="Mapa do site"><a href="./">Início</a>${todasAreas.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}<a href="./#como-funciona">Como funciona</a><a href="agendar.html">Agendar uma conversa</a><a href="privacidade.html">Política de Privacidade</a><a href="mapa-do-site.html">Mapa do site</a></nav>
   <p class="aviso"> Conteúdo de caráter informativo, conforme o Provimento 205/2021 do Conselho Federal da OAB. Cada caso depende de análise individual dos fatos e documentos.</p>
 </div></footer>
 <script src="js/site.js${V_JS}" defer></script>

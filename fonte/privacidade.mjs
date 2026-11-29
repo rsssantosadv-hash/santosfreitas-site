@@ -14,7 +14,13 @@ export const privacidade = (email) => ({
   <p>O responsável pelo tratamento dos dados é Renan da Silva Santos Freitas, advogado inscrito na OAB/BA sob o nº 77.567, com atuação em Salvador/BA.</p>
 
   <h2>O que o site coleta</h2>
-  <p>Este site não tem formulários, não exige cadastro e não usa cookies de publicidade. O serviço de hospedagem registra, por segurança, dados técnicos de acesso, como o endereço IP e o navegador utilizado.</p>
+  <p>A navegação no site não exige cadastro e não usa cookies de publicidade. O serviço de hospedagem registra, por segurança, dados técnicos de acesso, como o endereço IP e o navegador utilizado.</p>
+
+  <h2>Agendamento de conversa</h2>
+  <p>Na página <a href="agendar.html">Agendar uma conversa</a>, a marcação é feita na agenda do escritório, pela ferramenta de agendamento do Google Agenda. Para reservar um horário são pedidos <strong>nome, e-mail, telefone e o assunto</strong>, e é oferecido um campo opcional para um resumo breve do que aconteceu.</p>
+  <p>Esses dados são usados apenas para confirmar o horário, enviar o link da videochamada e preparar o atendimento. Ficam registrados na agenda e na caixa de e-mail do escritório, protegidos pelo sigilo profissional do advogado (Lei 8.906/94, art. 7º, II e XIX), e não são usados para publicidade nem repassados a terceiros.</p>
+  <p>O formulário não pede e não deve receber senha, dado bancário, número de documento ou informação de saúde. Se você enviar um desses dados por engano, avise pelo WhatsApp do escritório para que seja apagado.</p>
+  <p>Marcações que não resultem em contratação são descartadas depois de concluído o atendimento, salvo quando houver obrigação legal de manter o registro.</p>
   <h2>Cookies de estatística</h2>
   <p>Somente se você clicar em Aceitar no aviso de cookies, o site usa o Google Analytics para medir visitas de forma agregada: quantas pessoas acessaram, de qual cidade ou estado, por qual página e de qual origem (busca, Instagram, link direto). Esses dados não são usados para anúncios. Se você recusar, nada é registrado. Para mudar a escolha, apague os dados deste site no seu navegador.</p>
 
