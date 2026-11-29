@@ -1,0 +1,28 @@
+{
+  "name": "site",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rsssantosadv-hash/santosfreitas-site.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/rsssantosadv-hash/santosfreitas-site/issues"
+  },
+  "homepage": "https://github.com/rsssantosadv-hash/santosfreitas-site#readme",
+  "dependencies": {
+    "motion": "^14.14.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

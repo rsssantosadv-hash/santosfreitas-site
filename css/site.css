@@ -362,3 +362,7 @@ details.menu-cel{border:0;padding:0}
 @media (max-width:860px){.sobre picture{max-width:260px}.sobre img{max-width:none}}
 
 .chamada .wrap{grid-template-columns:1fr}
+
+/* bolha do WhatsApp: só a logo, sem o nome (29/11) */
+.zap-flutuante{padding:0;width:58px;height:58px;justify-content:center;gap:0;font-size:0}
+.zap-flutuante svg{width:30px;height:30px}

@@ -111,7 +111,7 @@ ${p.corpo({ ZAP, iconeZap })}
 </div></footer>
 <script src="js/site.js" defer></script>
 <script src="js/consentimento.js" defer></script>
-<a class="zap-flutuante" href="${ZAP}" target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp">${iconeZap}WhatsApp</a>
+<a class="zap-flutuante" href="${ZAP}" target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp">${iconeZap}</a>
 </body>
 </html>
 `;
