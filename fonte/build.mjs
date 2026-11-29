@@ -2,6 +2,7 @@
 // Uso: node build.mjs
 // E-mail de contato público: arquivo fonte/email.txt (uma linha) ou variável SITE_EMAIL.
 import { mkdirSync, writeFileSync, copyFileSync, readdirSync, existsSync, readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { paginas as base } from "./paginas.mjs";
@@ -19,6 +20,17 @@ const ZAP = "https://wa.me/5571983387354?text=" +
   encodeURIComponent("Olá, Dr. Renan. Vim pelo site e gostaria de falar sobre um caso.");
 
 const iconeZap = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3Z"/></svg>`;
+
+// Marca de versão pelo conteúdo: quem já visitou o site recebe o arquivo novo
+// em vez do que ficou guardado no navegador.
+const RAIZ_ = join(dirname(fileURLToPath(import.meta.url)), "..");
+const versao = (rel) => {
+  const arq = join(RAIZ_, rel);
+  return existsSync(arq) ? "?v=" + createHash("sha1").update(readFileSync(arq)).digest("hex").slice(0, 8) : "";
+};
+const V_CSS = versao("css/site.css");
+const V_JS = versao("js/site.js");
+const V_COOKIES = versao("js/consentimento.js");
 
 const menu = [
   ["consumidor.html", "Consumidor"],
@@ -82,7 +94,7 @@ function layout(p) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css${V_CSS}">
 ${p.schema ? `<script type="application/ld+json">${JSON.stringify(p.schema)}</script>` : ""}
 </head>
 <body>
@@ -109,8 +121,8 @@ ${p.corpo({ ZAP, iconeZap })}
   <nav class="mapa-rodape" aria-label="Mapa do site"><a href="./">Início</a>${todasAreas.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}<a href="./#como-funciona">Como funciona</a><a href="privacidade.html">Política de Privacidade</a><a href="mapa-do-site.html">Mapa do site</a></nav>
   <p class="aviso"> Conteúdo de caráter informativo, conforme o Provimento 205/2021 do Conselho Federal da OAB. Cada caso depende de análise individual dos fatos e documentos.</p>
 </div></footer>
-<script src="js/site.js" defer></script>
-<script src="js/consentimento.js" defer></script>
+<script src="js/site.js${V_JS}" defer></script>
+<script src="js/consentimento.js${V_COOKIES}" defer></script>
 <a class="zap-flutuante" href="${ZAP}" target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp">${iconeZap}</a>
 </body>
 </html>
