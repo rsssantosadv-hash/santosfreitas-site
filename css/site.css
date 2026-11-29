@@ -390,3 +390,7 @@ details.menu-cel{border:0;padding:0}
   .marca b{font-size:.86rem}
   .marca span{font-size:.48rem;letter-spacing:.12em}
 }
+
+/* fio dourado fechando o topo, como o fio do quadro de autuação das razões.
+   Deitado, no pé do cabeçalho: emoldura sem partir a marca ao meio. */
+.topo{box-shadow:inset 0 -1px 0 rgba(227,184,119,.55)}
