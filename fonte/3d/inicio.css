@@ -1,0 +1,54 @@
+/* Página inicial, versão com acabamento (prévia). O estado escondido só vale
+   com a classe .mot, posta antes da pintura; sem JavaScript, tudo aparece normal. */
+
+/* profundidade no topo: luz vinda de trás da foto */
+.abertura{background:
+  radial-gradient(90% 70% at 72% 18%, rgba(227,184,119,.16) 0%, rgba(227,184,119,0) 55%),
+  radial-gradient(120% 110% at 78% 60%, #24395F 0%, var(--marinho) 58%)}
+.abertura .wrap{padding-bottom:1rem}
+h1{letter-spacing:-.03em}
+.abertura h1{font-size:clamp(2.3rem,5.1vw,4.1rem);line-height:1.04}
+.abertura p.lead{color:#CFD8E6}
+
+/* título em linhas, cada uma saindo de dentro de uma faixa */
+.abertura h1 .lin{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.abertura h1 .lin-i{display:block;will-change:transform}
+.mot .abertura h1 .lin-i{transform:translateY(105%)}
+.mot .abertura .linha{width:0}
+.mot .abertura .lead,.mot .abertura .acoes,.mot .retrato figcaption{opacity:0}
+.mot .retrato picture{clip-path:inset(100% 0 0 0)}
+
+/* botões: peso e reação */
+.btn{transition:background .25s ease,transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s ease;box-shadow:0 10px 24px -16px rgba(0,0,0,.9)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 30px -16px rgba(0,0,0,.95)}
+.btn:active{transform:translateY(0)}
+.btn-claro:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.9)}
+
+/* faixa de fatos: separador fino no lugar da barra dourada */
+.faixa{background:var(--cinza);border-top:1px solid var(--linha)}
+.faixa li{border-left:1px solid #C7CDD8;border-radius:0;padding-left:1.2rem}
+.mot .faixa li,.mot .secao .intro,.mot h2,.mot .mosaico .tile,.mot .passos li,
+.mot .sobre picture,.mot .sobre .texto p,.mot .chamada .wrap>div>*{opacity:0}
+.mot h2::after{width:0;transition:width .9s cubic-bezier(.16,1,.3,1)}
+.mot h2.risca::after{width:44px}
+
+/* áreas: o bloco sobe um pouco e a sombra acompanha */
+.mosaico .tile{transition:transform .4s cubic-bezier(.16,1,.3,1),box-shadow .4s ease,background .3s ease;box-shadow:0 1px 2px rgba(20,32,58,.06)}
+.mosaico .tile:hover{transform:translateY(-6px);box-shadow:0 26px 40px -28px rgba(20,32,58,.75)}
+.t2:hover{box-shadow:inset 0 0 0 1px var(--linha),0 26px 40px -28px rgba(20,32,58,.75)}
+
+/* superfícies do navegador: barra de rolagem e seleção com a cor da casa */
+html{scrollbar-color:#9AA6BD #EDEFF3;scrollbar-width:thin}
+::selection{background:var(--acento);color:var(--marinho)}
+.retrato figcaption{backdrop-filter:blur(2px)}
+
+@media (prefers-reduced-motion:reduce){
+  .mot .abertura h1 .lin-i{transform:none}
+  .mot .abertura .linha{width:56px}
+  .mot .abertura .lead,.mot .abertura .acoes,.mot .retrato figcaption,
+  .mot .faixa li,.mot .secao .intro,.mot h2,.mot .mosaico .tile,.mot .passos li,
+  .mot .sobre picture,.mot .sobre .texto p,.mot .chamada .wrap>div>*{opacity:1}
+  .mot .retrato picture{clip-path:none}
+  .mot h2::after{width:44px}
+  .mosaico .tile:hover{transform:none}
+}

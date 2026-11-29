@@ -53,3 +53,14 @@ pagina("index.html", (troca) => {
 });
 
 // A cena do aeroporto saiu daqui em 29/11: agora é parte da página de verdade (fonte/voo.mjs).
+
+// Prévia da nova página inicial, publicada no site para conferência (sem indexação).
+// Apagar de docs depois que o Dr. Renan aprovar ou descartar.
+const inicio = join(AQUI, "..", "docs", "previa-inicio.html");
+let h = readFileSync(join(AQUI, "..", "docs", "index.html"), "utf8");
+const troca = (de, para) => { if (!de.test(h)) throw new Error("prévia do início: não achei " + de); h = h.replace(de, para); };
+troca(/<meta name="viewport"/, '<meta name="robots" content="noindex,nofollow">\n<meta name="viewport"');
+troca(/<\/head>/, `<style>${ler("inicio.css")}</style>\n<script>document.documentElement.className+=" mot"</script>\n</head>`);
+troca(/<script src="js\/site\.js[^"]*" defer><\/script>/, '<script src="js/inicio.js" defer></script>');
+writeFileSync(inicio, h);
+console.log("prévia do início:", inicio);

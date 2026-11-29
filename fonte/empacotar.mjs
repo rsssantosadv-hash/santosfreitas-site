@@ -10,7 +10,7 @@ const RAIZ = join(AQUI, "..");
 // o esbuild é chamado direto no executável: o atalho do npx não foi criado nesta máquina
 const ESBUILD = join(RAIZ, "node_modules", "@esbuild", "win32-x64", "esbuild.exe");
 
-const pacotes = [["3d/voo-motion.mjs", "voo-cena.js"]];
+const pacotes = [["3d/voo-motion.mjs", "voo-cena.js"], ["3d/inicio-motion.mjs", "inicio.js"]];
 
 for (const [entrada, saida] of pacotes) {
   const destino = join(RAIZ, "js", saida);
