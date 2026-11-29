@@ -29,7 +29,8 @@
 .voo-cena .lei-cena{grid-column:1/-1;grid-row:4}
 .voo-cena .intro{color:#C9D1E0;max-width:46ch;margin-bottom:1.5rem}
 
-.palco{grid-column:1;grid-row:2;align-self:start;position:sticky;top:96px;background:linear-gradient(160deg,#1E2D4F,#101A30);border-radius:20px;padding:1rem;box-shadow:0 26px 50px -34px rgba(0,0,0,.8)}
+/* z-index: as paradas têm opacidade própria e, sem isto, passam por cima do palco */
+.palco{grid-column:1;grid-row:2;align-self:start;position:sticky;top:96px;z-index:1;background:linear-gradient(160deg,#1E2D4F,#101A30);border-radius:20px;padding:1rem;box-shadow:0 26px 50px -34px rgba(0,0,0,.8)}
 .palco svg{width:100%;height:auto;display:block}
 /* estado inicial; daqui em diante quem anima é o Motion */
 .palco .q{opacity:0;transform:translateY(18px) scale(.97);transform-origin:50% 60%}
