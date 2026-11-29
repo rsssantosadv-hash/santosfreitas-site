@@ -17,7 +17,7 @@ const escritorio = {
 
 const cab = (trilha, h1, lead) => `
 <section class="cab-pagina"><div class="wrap">
-  <p class="trilha"><a href="index.html">Início</a> / ${trilha}</p>
+  <p class="trilha"><a href="./">Início</a> / ${trilha}</p>
   <h1>${h1}</h1>
   <p>${lead}</p>
 </div></section>`;
@@ -216,7 +216,7 @@ const erro = {
   arquivo: "404.html",
   titulo: "Página não encontrada | Santos Freitas",
   descricao: "A página procurada não existe.",
-  corpo: () => `${cab("Página não encontrada", "Página não encontrada", "O endereço pode ter mudado. <a href=\"index.html\">Voltar ao início</a>.")}`,
+  corpo: () => `${cab("Página não encontrada", "Página não encontrada", "O endereço pode ter mudado. <a href=\"./\">Voltar ao início</a>.")}`,
 };
 
 export const paginas = [inicio, consumidor, bancario, saude, familia, violencia, penal, trabalhista, transito, execucao, imobiliario, erro];

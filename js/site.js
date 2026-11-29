@@ -1,3 +1,6 @@
+// Endereço único da página inicial: /index.html vira / antes de qualquer medição.
+if (/^https?:$/.test(location.protocol) && /\/index\.html$/.test(location.pathname)) history.replaceState(null, "", location.pathname.slice(0, -10) + location.search + location.hash);
+
 // Animações ao rolar. Sem JavaScript, ou com "reduzir movimento", tudo aparece normalmente.
 (function () {
   var reduz = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;

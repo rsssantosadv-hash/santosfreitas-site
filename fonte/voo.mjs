@@ -21,7 +21,7 @@ export const voo = {
   },
   corpo: ({ iconeZap }) => `
 <section class="cab-pagina"><div class="wrap">
-  <p class="trilha"><a href="index.html">Início</a> / <a href="consumidor.html">Consumidor</a> / Voo cancelado</p>
+  <p class="trilha"><a href="./">Início</a> / <a href="consumidor.html">Consumidor</a> / Voo cancelado</p>
   <h1>Voo cancelado ou atrasado? Veja o que fazer ainda no aeroporto</h1>
   <p>Os seus direitos começam a contar no balcão da companhia. O que você pede e guarda agora define o que poderá ser cobrado depois.</p>
   <p><a class="btn" href="${ZAP_VOO}" target="_blank" rel="noopener">${iconeZap}Orientação pelo WhatsApp</a></p>

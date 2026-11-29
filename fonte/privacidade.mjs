@@ -5,7 +5,7 @@ export const privacidade = (email) => ({
   descricao: "Como os dados de quem entra em contato são tratados, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018).",
   corpo: () => `
 <section class="cab-pagina"><div class="wrap">
-  <p class="trilha"><a href="index.html">Início</a> / Privacidade</p>
+  <p class="trilha"><a href="./">Início</a> / Privacidade</p>
   <h1>Política de Privacidade</h1>
   <p>Como tratamos os dados de quem visita o site e de quem entra em contato.</p>
 </div></section>

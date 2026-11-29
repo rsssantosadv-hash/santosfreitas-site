@@ -46,7 +46,7 @@ const mapa = {
   descricao: "Todas as páginas do site do advogado Renan Freitas: áreas de atuação, orientações e informações.",
   corpo: () => `
 <section class="cab-pagina"><div class="wrap">
-  <p class="trilha"><a href="index.html">Início</a> / Mapa do site</p>
+  <p class="trilha"><a href="./">Início</a> / Mapa do site</p>
   <h1>Mapa do site</h1>
   <p>Todas as páginas, em um só lugar.</p>
 </div></section>
@@ -62,7 +62,7 @@ function layout(p) {
   const lista = todasAreas.map(([h, t]) => `<a href="${h}"${cur(h)}>${t}</a>`).join("");
   const nav = menu.map(([h, t]) => `<a href="${h}"${cur(h)}>${t}</a>`).join("") +
     `<details class="sub"><summary>Todas as áreas</summary><div class="sub-lista">${lista}</div></details>` +
-    `<a href="index.html#como-funciona">Como funciona</a>`;
+    `<a href="./#como-funciona">Como funciona</a>`;
   const linhaEmail = EMAIL ? `<br>E-mail: <a href="mailto:${EMAIL}">${EMAIL}</a>` : "";
   return `<!doctype html>
 <html lang="pt-BR"${GA_ID ? ` data-ga="${GA_ID}"` : ""}>
@@ -87,9 +87,9 @@ ${p.schema ? `<script type="application/ld+json">${JSON.stringify(p.schema)}</sc
 </head>
 <body>
 <header class="topo"><div class="wrap">
-  <a class="marca" href="index.html"><img src="img/marca.png" alt="" width="50" height="42"><div><b>Santos Freitas</b><span>Advocacia e Consultoria</span></div></a>
+  <a class="marca" href="./"><img src="img/marca.png" alt="" width="50" height="42"><div><b>Santos Freitas</b><span>Advocacia e Consultoria</span></div></a>
   <nav class="menu" aria-label="Principal">${nav}</nav>
-  <details class="menu-cel"><summary aria-label="Abrir menu"><span></span><span></span><span></span></summary><nav aria-label="Menu do celular">${lista}<a href="index.html#como-funciona">Como funciona</a><a href="privacidade.html">Privacidade</a></nav></details>
+  <details class="menu-cel"><summary aria-label="Abrir menu"><span></span><span></span><span></span></summary><nav aria-label="Menu do celular">${lista}<a href="./#como-funciona">Como funciona</a><a href="privacidade.html">Privacidade</a></nav></details>
   <a class="btn" href="${ZAP}" target="_blank" rel="noopener">${iconeZap}WhatsApp</a>
 </div></header>
 <main>
@@ -104,9 +104,9 @@ ${p.corpo({ ZAP, iconeZap })}
 </div></section>
 </main>
 <footer class="rodape"><div class="wrap">
-  <div><a class="logo-rodape" href="index.html"><img src="img/logo-completo.png" alt="Santos Freitas Advocacia e Consultoria" width="419" height="460" loading="lazy"></a><br><strong>Renan da Silva Santos Freitas</strong><br>Advogado, OAB/BA 77.567<br>Atendimento online em todo o Brasil. Presencial com hora marcada em Salvador e Região Metropolitana.</div>
+  <div><a class="logo-rodape" href="./"><img src="img/logo-completo.png" alt="Santos Freitas Advocacia e Consultoria" width="419" height="460" loading="lazy"></a><br><strong>Renan da Silva Santos Freitas</strong><br>Advogado, OAB/BA 77.567<br>Atendimento online em todo o Brasil. Presencial com hora marcada em Salvador e Região Metropolitana.</div>
   <div>WhatsApp: <a href="${ZAP}" target="_blank" rel="noopener">(71) 98338-7354</a>${linhaEmail}<br>Instagram: <a href="https://www.instagram.com/renansfreitas.adv/" target="_blank" rel="noopener">@renansfreitas.adv</a></div>
-  <nav class="mapa-rodape" aria-label="Mapa do site"><a href="index.html">Início</a>${todasAreas.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}<a href="index.html#como-funciona">Como funciona</a><a href="privacidade.html">Política de Privacidade</a><a href="mapa-do-site.html">Mapa do site</a></nav>
+  <nav class="mapa-rodape" aria-label="Mapa do site"><a href="./">Início</a>${todasAreas.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}<a href="./#como-funciona">Como funciona</a><a href="privacidade.html">Política de Privacidade</a><a href="mapa-do-site.html">Mapa do site</a></nav>
   <p class="aviso"> Conteúdo de caráter informativo, conforme o Provimento 205/2021 do Conselho Federal da OAB. Cada caso depende de análise individual dos fatos e documentos.</p>
 </div></footer>
 <script src="js/site.js" defer></script>

@@ -1,7 +1,7 @@
 // Áreas adicionais (27/11/2026). Mesmo padrão informativo das demais.
 const cab = (trilha, h1, lead) => `
 <section class="cab-pagina"><div class="wrap">
-  <p class="trilha"><a href="index.html">Início</a> / ${trilha}</p>
+  <p class="trilha"><a href="./">Início</a> / ${trilha}</p>
   <h1>${h1}</h1>
   <p>${lead}</p>
 </div></section>`;
