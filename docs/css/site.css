@@ -370,6 +370,24 @@ details.menu-cel{border:0;padding:0}
 .zap-flutuante{padding:0;width:58px;height:58px;justify-content:center;gap:0;font-size:0}
 .zap-flutuante svg{width:30px;height:30px}
 
+/* ===== topo: marca no padrão do cabeçalho das razões (30/11) =====
+   Versalete espaçado, fio dourado separando a logo do nome e logo maior,
+   como no cabeçalho que abre as razões do agravo e da apelação. */
+.topo .wrap{min-height:92px}
+.marca{gap:1rem}
+.marca img{width:74px;padding:6px;border-radius:12px}
+.marca>div{padding-left:1rem;border-left:1px solid rgba(227,184,119,.5)}
+.marca b{font-size:1.02rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;line-height:1.15}
+.marca span{font-size:.6rem;letter-spacing:.26em;color:var(--acento);margin-top:.5rem;font-weight:600}
+@media (max-width:860px){
+  .topo .wrap{min-height:84px}
+  .marca{gap:.7rem}
+  .marca img{width:56px;padding:5px}
+  .marca>div{padding-left:.7rem}
+  .marca b{font-size:.82rem;letter-spacing:.16em}
+  .marca span{font-size:.54rem;letter-spacing:.2em;margin-top:.35rem}
+}
+
 /* A espera no aeroporto: palco fixo + paradas que rolam (prévia) */
 .voo-cena{background:var(--marinho);color:#fff;padding:3rem 0 1rem;display:none}
 .voo-cena.viva{display:block}
