@@ -374,21 +374,21 @@ details.menu-cel{border:0;padding:0}
    O que separava o nome da logo não era o tamanho: era o nome flutuar solto
    ao lado de um quadrado. Agora o texto ocupa exatamente a altura da marca,
    com o nome no alto e a assinatura embaixo, emoldurando o desenho.
-   O quadro passou de branco para o creme da própria marca. */
+   O quadro segue branco, agora reto, sem cantos arredondados. */
 .topo .wrap{min-height:96px}
 .marca{gap:.75rem;align-items:center}
-.marca img{width:76px;height:auto;background:var(--creme);padding:7px;border-radius:8px}
+.marca img{width:76px;height:auto;background:#fff;padding:7px;border-radius:0}
 .marca>div{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;
   padding:4px 0;border-left:0;padding-left:0}
-.marca b{font-size:1.12rem;font-weight:700;letter-spacing:.01em;text-transform:none;line-height:1}
-.marca span{font-size:.6rem;letter-spacing:.2em;color:#B9C3D6;font-weight:600;margin-top:0;white-space:nowrap}
+.marca b{font-size:.98rem;font-weight:700;letter-spacing:.02em;text-transform:none;line-height:1}
+.marca span{font-size:.55rem;letter-spacing:.18em;color:#B9C3D6;font-weight:600;margin-top:0;white-space:nowrap}
 @media (max-width:860px){
   .topo .wrap{min-height:84px}
   .marca{gap:.6rem}
-  .marca img{width:60px;padding:5px;border-radius:7px}
+  .marca img{width:60px;padding:5px;border-radius:0}
   .marca>div{padding:2px 0}
-  .marca b{font-size:.98rem}
-  .marca span{font-size:.52rem;letter-spacing:.14em}
+  .marca b{font-size:.86rem}
+  .marca span{font-size:.48rem;letter-spacing:.12em}
 }
 
 /* A espera no aeroporto: palco fixo + paradas que rolam (prévia) */

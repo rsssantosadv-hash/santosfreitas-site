@@ -11,7 +11,7 @@ export const agendar = {
 <section class="cab-pagina"><div class="wrap">
   <p class="trilha"><a href="./">Início</a> / Agendar uma conversa</p>
   <h1>Agendar uma conversa</h1>
-  <p>Escolha um horário livre na agenda e receba o link da videochamada por e-mail. São 45 minutos, às terças e quintas, das 14h às 17h (horário de Brasília).</p>
+  <p>Escolha um horário livre na agenda e receba o link da videochamada por e-mail. São 45 minutos, às terças e quintas, das 14h às 17h (horário de Brasília). A primeira conversa com um novo cliente não é cobrada.</p>
   <p><a class="btn" href="${AGENDA}" target="_blank" rel="noopener">Escolher um horário</a></p>
 </div></section>
 <section class="corpo"><div class="wrap"><div class="texto">
