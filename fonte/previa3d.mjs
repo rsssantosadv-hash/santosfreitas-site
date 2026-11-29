@@ -64,3 +64,10 @@ troca(/<\/head>/, `<style>${ler("inicio.css")}</style>\n<script>document.documen
 troca(/<script src="js\/site\.js[^"]*" defer><\/script>/, '<script src="js/inicio.js" defer></script>');
 writeFileSync(inicio, h);
 console.log("prévia do início:", inicio);
+
+// Versão B: a mesma página com a paleta quente e o título serifado.
+const inicioB = join(AQUI, "..", "docs", "previa-inicio-b.html");
+writeFileSync(inicioB, h.replace("</head>",
+  `<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">\n` +
+  `<style>${ler("calor.css")}</style>\n</head>`));
+console.log("prévia do início (B):", inicioB);

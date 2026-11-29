@@ -1,0 +1,55 @@
+/* Versão B: paleta quente e título serifado, a partir da referência do Pinterest
+   (carvão, terracota e creme, serifada de traço fino com espaçamento largo).
+   Só troca cor e tipografia; a estrutura e o movimento são os mesmos da versão A. */
+:root{
+  --papel:#FBF8F4;
+  --cinza:#F3EDE5;
+  --tinta:#2B2520;
+  --tinta-2:#6B5F55;
+  --marinho:#2E2823;      /* carvão quente no lugar do azul-marinho */
+  --marinho-2:#3D332B;
+  --azul:#E8DDCF;         /* blocos atrás da foto */
+  --creme:#F1E4D3;
+  --acento:#B5744A;       /* terracota, para traços e detalhes */
+  --acento-forte:#95573A; /* terracota escura, para botão e link (contraste) */
+  --link:#8A5533;
+  --linha:#E6DCD1;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+}
+
+/* tipografia: serifada no nome e nos títulos, sem serifa no texto corrido */
+.marca b,h1,h2,.chamada h2,.sobre h2{font-family:var(--serif);font-weight:600}
+.marca b{font-size:1.65rem;letter-spacing:.06em;text-transform:uppercase}
+.marca span{letter-spacing:.24em;font-size:.68rem;color:#C9BCAC}
+h1{letter-spacing:.005em}
+.abertura h1{font-size:clamp(2.5rem,5.6vw,4.6rem);line-height:1.08;font-weight:600}
+h2{letter-spacing:.01em}
+.tile h3{letter-spacing:.14em;font-size:1rem}
+.tile:nth-child(1) h3{font-family:var(--serif);font-size:1.9rem;letter-spacing:.06em;text-transform:none}
+
+/* luz quente no topo */
+.abertura{background:
+  radial-gradient(90% 70% at 72% 18%, rgba(181,116,74,.28) 0%, rgba(181,116,74,0) 58%),
+  radial-gradient(120% 110% at 78% 60%, #3D332B 0%, var(--marinho) 60%)}
+
+/* botões e links com a terracota escura, para o texto continuar legível */
+.btn{background:var(--acento-forte);color:#FBF8F4}
+.btn:hover{background:#A9653F}
+.btn-claro{background:transparent;color:#FBF8F4;box-shadow:inset 0 0 0 1px rgba(251,248,244,.55)}
+.topo .btn{background:var(--acento-forte)}
+a{color:var(--link)}
+
+/* textos claros sobre fundo escuro, agora em tom quente */
+.abertura p.lead,.cab-pagina p,.chamada p,.retrato figcaption{color:#DBD0C3}
+.rodape,.trilha,.trilha a{color:#C9BCAC}
+.menu a,.rodape a,.rodape strong{color:#F0E8DE}
+.faixa li{border-left-color:#D8CCBE}
+.retrato figcaption b{color:#FBF8F4}
+
+/* detalhes */
+h2::after{background:var(--acento)}
+.abertura .linha{background:var(--acento)}
+.tile h3::after{background:var(--acento)}
+html{scrollbar-color:#B9AA99 #EFE8DF}
+::selection{background:var(--acento);color:#FBF8F4}
+.marca img{background:#FBF8F4}
