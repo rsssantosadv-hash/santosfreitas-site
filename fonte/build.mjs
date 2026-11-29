@@ -104,7 +104,7 @@ ${p.schema ? `<script type="application/ld+json">${JSON.stringify(p.schema)}</sc
 </head>
 <body>
 <header class="topo"><div class="wrap">
-  <a class="marca" href="./"><img src="img/marca.png" alt="" width="50" height="42"><div><b>Santos Freitas</b><span>Advocacia e Consultoria</span></div></a>
+  <a class="marca" href="./"><img src="img/marca-clara.png" alt="" width="84" height="70"><div><b>Santos Freitas</b><span>Advocacia e Consultoria</span></div></a>
   <nav class="menu" aria-label="Principal">${nav}</nav>
   <details class="menu-cel"><summary aria-label="Abrir menu"><span></span><span></span><span></span></summary><nav aria-label="Menu do celular">${lista}<a href="./#como-funciona">Como funciona</a><a href="agendar.html">Agendar</a><a href="privacidade.html">Privacidade</a></nav></details>
   <a class="btn" href="${ZAP}" target="_blank" rel="noopener">${iconeZap}WhatsApp</a>

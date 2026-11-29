@@ -370,20 +370,20 @@ details.menu-cel{border:0;padding:0}
 .zap-flutuante{padding:0;width:58px;height:58px;justify-content:center;gap:0;font-size:0}
 .zap-flutuante svg{width:30px;height:30px}
 
-/* ===== topo: marca no padrão do cabeçalho das razões (30/11) =====
-   Versalete espaçado, fio dourado separando a logo do nome e logo maior,
-   como no cabeçalho que abre as razões do agravo e da apelação. */
-.topo .wrap{min-height:92px}
-.marca{gap:1rem}
-.marca img{width:74px;padding:6px;border-radius:12px}
-.marca>div{padding-left:1rem;border-left:1px solid rgba(227,184,119,.5)}
-.marca b{font-size:1.02rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;line-height:1.15}
-.marca span{font-size:.6rem;letter-spacing:.26em;color:var(--acento);margin-top:.5rem;font-weight:600}
+/* ===== topo: a marca e o nome como um bloco só (30/11) =====
+   A logo sai da caixinha branca e vai direto sobre o azul, na versão clara,
+   com o nome na mesma relação de peso do logotipo oficial: nome forte e
+   assinatura miúda embaixo. Sem fio separando, que era o que partia o conjunto. */
+.topo .wrap{min-height:96px}
+.marca{gap:.85rem;align-items:center}
+.marca img{width:84px;height:auto;background:none;padding:0;border-radius:0}
+.marca>div{padding-left:0;border-left:0}
+.marca b{font-size:1.2rem;font-weight:700;letter-spacing:.005em;text-transform:none;line-height:1.05}
+.marca span{font-size:.64rem;letter-spacing:.2em;color:#AFBBD0;font-weight:600;margin-top:.3rem}
 @media (max-width:860px){
   .topo .wrap{min-height:84px}
-  .marca{gap:.7rem}
-  .marca img{width:56px;padding:5px}
-  .marca>div{padding-left:.7rem}
-  .marca b{font-size:.82rem;letter-spacing:.16em}
-  .marca span{font-size:.54rem;letter-spacing:.2em;margin-top:.35rem}
+  .marca{gap:.6rem}
+  .marca img{width:62px}
+  .marca b{font-size:1rem}
+  .marca span{font-size:.56rem;letter-spacing:.16em;margin-top:.22rem}
 }
