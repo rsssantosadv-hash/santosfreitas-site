@@ -39,6 +39,7 @@ const V_COOKIES = versao("js/consentimento.js");
 
 const menu = [
   ["consumidor.html", "Consumidor"],
+  ["voo-cancelado.html", "Voo cancelado"],
   ["trabalhista.html", "Trabalhista"],
   ["familia.html", "Família"],
 ];
