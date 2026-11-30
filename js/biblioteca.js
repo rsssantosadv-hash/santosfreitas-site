@@ -19,13 +19,13 @@
   }
   var alvo = 0, atual = -1, rodando = false, entrando = false;
   // tela estreita: o corredor e a estante ficam presos (sticky) durante a caminhada; depois a página rola pela estante
-  function caminho() { return titulo.offsetHeight * 0.75; }
+  function caminho() { return titulo.offsetHeight; }
   function arruma() { lente.style.height = larga.matches ? "" : c2.offsetHeight + Math.round(caminho()) + 84 + "px"; }
   function solta() { [c1, c2, titulo].forEach(function (e) { e.removeAttribute("style"); }); atual = -1; arruma(); }
   if (larga.addEventListener) larga.addEventListener("change", function () { solta(); toca(); });
   function pintaEstreita(p) {
     var a = faixa(p, 0, 0.82), t = suave(faixa(p, 0.6, 0.86));
-    poe(c1, p > 0.9 ? 0 : 1, 1.02 * Math.pow(2.4, a * a * 0.4 + a * 0.6), 50 - 30 * suave(a), 54, 0);
+    poe(c1, p > 0.9 ? 0 : 1, 1.02 * Math.pow(3, a * a * 0.4 + a * 0.6), 50 - 34 * suave(a), 54, 0);
     c2.style.opacity = t; c2.style.visibility = t <= 0.001 ? "hidden" : "visible";
     c2.style.pointerEvents = t > 0.12 ? "auto" : "none"; // livro que se vê é livro que se toca
     titulo.style.opacity = 1 - faixa(p, 0.1, 0.35); titulo.style.visibility = p > 0.35 ? "hidden" : "visible";
@@ -86,36 +86,51 @@
       e.preventDefault(); e.stopPropagation(); (larga.matches ? entra : entraCel)(a);
     });
     // adianta a página assim que o dedo encosta
-    a.addEventListener("touchstart", function () { if (!larga.matches) adianta(a.href); }, { passive: true });
+    a.addEventListener("touchstart", function () { if (!larga.matches) { adianta(a.href); prepara(a); } }, { passive: true });
   });
 
   var adiantadas = {};
   function adianta(u) { if (adiantadas[u]) return; adiantadas[u] = 1; var l = document.createElement("link"); l.rel = "prefetch"; l.href = u; document.head.appendChild(l); }
 
-  // ----- celular: só o livro tocado se move (a estante fica parada), e a página cresce de dentro dele -----
-  var palco = null;
+  // ----- celular: a câmera anda até o livro dentro da estante, a capa se abre com a página impressa e a visita entra nela.
+  // A página é uma imagem pronta (img/livros, feita por fonte/miniaturas.mjs): nada é carregado no meio do movimento.
+  var palco = null, vistas = {};
+  function foto(a) { return "img/livros/" + a.pathname.split("/").pop().replace(/\.html$/, "") + ".webp"; }
+  function prepara(a) { var u = foto(a); if (!vistas[u]) { vistas[u] = new Image(); vistas[u].src = u; } return vistas[u]; }
   function levanta(a) {
-    var W = innerWidth, H = innerHeight, r = a.getBoundingClientRect(), capa = a.querySelector(".folha-capa"), b = a.querySelector("b");
-    var lw = Math.min(W * 0.66, 300), lh = lw * r.height / r.width, esc = r.width / lw, x = (W - lw) / 2 + lw * 0.06, y = (H - lh) / 2;
-    entrando = true;
+    var W = innerWidth, H = innerHeight, r = a.getBoundingClientRect(), s = c2.getBoundingClientRect(), b = a.querySelector("b");
+    var lw = Math.min(W * 0.7, 330), k = lw / r.width, lh = r.height * k, x = (W - lw) / 2 + lw * 0.05, y = (H - lh) / 2;
+    entrando = true; sec.classList.add("entrando");
     palco = document.createElement("div"); palco.className = "abre"; palco.setAttribute("aria-hidden", "true");
-    palco.innerHTML = '<div class="ab-veu"></div><div class="ab-livro"><div class="ab-pag"></div></div><div class="ab-dest"><b></b></div>';
-    var liv = palco.children[1], dest = palco.children[2], c = capa.cloneNode(true), bb = c.querySelector("b");
-    dest.firstChild.textContent = b.textContent;
+    palco.innerHTML = '<div class="ab-veu"></div><div class="ab-livro"><div class="ab-pag"></div></div><div class="ab-dest"></div>';
+    var liv = palco.children[1], dest = palco.children[2], c = a.querySelector(".folha-capa").cloneNode(true), bb = c.querySelector("b");
     liv.style.cssText = "width:" + lw + "px;height:" + lh + "px;left:" + x + "px;top:" + y + "px";
-    bb.style.fontSize = parseFloat(getComputedStyle(b).fontSize) / esc + "px";
-    c.className = "ab-capa " + (/[abc]/.exec(a.className) || ["a"])[0];
+    bb.style.fontSize = parseFloat(getComputedStyle(b).fontSize) * k + "px";
+    bb.style.color = getComputedStyle(b).color; bb.style.textShadow = getComputedStyle(b).textShadow;
+    c.className = "ab-capa " + (/\b[abc]\b/.exec(a.className) || ["a"])[0];
     var fundo = getComputedStyle(a.querySelector(".capa")), cc = c.querySelector(".capa");
     cc.style.backgroundSize = fundo.backgroundSize; cc.style.backgroundPosition = fundo.backgroundPosition;
-    bb.style.color = getComputedStyle(b).color; bb.style.textShadow = getComputedStyle(b).textShadow;
-    liv.appendChild(c);
-    document.body.appendChild(palco);
-    return { veu: palco.firstChild, liv: liv, capa: c, dest: dest,
-      perto: "translate(0,0) scale(1)", longe: "translate(" + (r.left - x) + "px," + (r.top - y) + "px) scale(" + esc + ")",
-      fora: "inset(" + (y + 6) + "px " + (W - x - lw + 6) + "px " + (H - y - lh + 6) + "px " + (x + 6) + "px)" };
+    var im = prepara(a).cloneNode(); im.alt = ""; dest.appendChild(im);
+    var imp = im.cloneNode(), ei = lh * 0.94 / H; // a mesma página, impressa debaixo da capa
+    imp.style.cssText = "position:absolute;left:" + (lw * 0.5 - W * ei / 2) + "px;top:" + lh * 0.03 + "px;width:" + W * ei + "px;height:" + H * ei + "px;object-fit:cover;object-position:50% 0";
+    liv.insertBefore(imp, null);
+    liv.appendChild(c); document.body.appendChild(palco);
+    c2.style.transformOrigin = "0 0"; c2.style.willChange = "transform"; a.classList.add("ab-fora");
+    // a página impressa cabe na altura do livro; depois cresce até a tela toda
+    var e = (lh * 0.94) / H, px = x + lw * 0.5 - W * e / 2, py = y + lh * 0.03, n = 1 / e;
+    return { a: a, veu: palco.firstChild, liv: liv, capa: c, dest: dest,
+      perto: "translate(0px,0px) scale(1)", longe: "translate(" + (r.left - x) + "px," + (r.top - y) + "px) scale(" + 1 / k + ")",
+      est0: "translate(0px,0px) scale(1)", est1: "translate(" + (x - s.left - (r.left - s.left) * k) + "px," + (y - s.top - (r.top - s.top) * k) + "px) scale(" + k + ")",
+      pag0: "translate(" + px + "px," + py + "px) scale(" + e + ")", pag1: "translate(0px,0px) scale(1)",
+      dentro: "translate(" + (x - px) * n + "px," + (y - py) * n + "px) translate(" + -x + "px," + -y + "px) scale(" + n + ")" };
   }
-  function baixa() { if (palco) { palco.remove(); palco = null; } animas.forEach(function (x) { x.cancel(); }); animas = []; entrando = false; }
-  var SOLTO = "cubic-bezier(.22,.8,.2,1)", FIRME = "cubic-bezier(.5,0,.15,1)";
+  function baixa() {
+    animas.forEach(function (x) { x.cancel(); }); animas = [];
+    if (palco) { palco.remove(); palco = null; }
+    tomos.forEach(function (t) { t.classList.remove("ab-fora"); });
+    sec.classList.remove("entrando"); c2.style.transformOrigin = ""; c2.style.willChange = ""; entrando = false;
+  }
+  var ANDA = "cubic-bezier(.45,.05,.15,1)", ABRE = "cubic-bezier(.55,0,.2,1)", ENTRA = "cubic-bezier(.6,0,.15,1)";
   function entraCel(a) {
     if (entrando) return;
     var rel = scrollY - sec.offsetTop, url = a.href, foi = false;
@@ -127,11 +142,18 @@
       try { sessionStorage.sfEstante = JSON.stringify({ p: a.pathname, rel: rel }); } catch (e) {}
       location.href = url;
     }
-    anima(l.veu, [{ opacity: 0 }, { opacity: 1 }], { duration: 320 });
-    anima(l.liv, [{ transform: l.longe }, { transform: l.perto }], { duration: 380, easing: SOLTO });
-    anima(l.capa, [{ transform: "rotateY(0deg)" }, { transform: "rotateY(-150deg)" }], { duration: 420, delay: 230, easing: FIRME });
-    anima(l.dest, [{ clipPath: l.fora, opacity: 0 }, { clipPath: l.fora, opacity: 1, offset: 0.25 }, { clipPath: "inset(0px 0px 0px 0px)", opacity: 1 }], { duration: 400, delay: 480, easing: FIRME }).onfinish = vai;
-    setTimeout(vai, 1400); // garantia
+    // 1. a câmera anda até o livro
+    anima(c2, [{ transform: l.est0 }, { transform: l.est1 }], { duration: 660, easing: ANDA });
+    anima(l.liv, [{ transform: l.longe }, { transform: l.perto }], { duration: 660, easing: ANDA });
+    anima(l.veu, [{ opacity: 0 }, { opacity: 0.45, offset: 0.5 }, { opacity: 1 }], { duration: 1350 });
+    // 2. a capa se abre sobre a página impressa
+    anima(l.capa, [{ transform: "rotateY(0deg)" }, { transform: "rotateY(-158deg)" }], { duration: 580, delay: 480, easing: ABRE });
+    anima(l.dest, [{ opacity: 0 }, { opacity: 1 }], { duration: 40, delay: 1000 });
+    // 3. a visita entra na página
+    anima(l.liv, [{ transform: l.perto, opacity: 1 }, { opacity: 1, offset: 0.6 }, { transform: "translate(0px,0px) scale(2.4)", opacity: 0 }], { duration: 580, delay: 1040, easing: ENTRA, fill: "forwards" });
+    anima(l.dest, [{ transform: l.pag0 }, { transform: l.pag1 }], { duration: 580, delay: 1040, easing: ENTRA }).onfinish = vai;
+    setTimeout(vai, 2400); // garantia
+    palco.onclick = vai; // segundo toque entra na hora
   }
   function saiCel(a, rel) {
     baixa();
@@ -140,12 +162,24 @@
     mede(); atual = alvo; pinta(atual);
     var l = levanta(a);
     function acaba() { if (fim) return; fim = true; baixa(); history.scrollRestoration = "auto"; atual = -1; toca(); a.focus({ preventScroll: true }); }
-    anima(l.dest, [{ clipPath: "inset(0px 0px 0px 0px)", opacity: 1 }, { clipPath: l.fora, opacity: 1, offset: 0.75 }, { clipPath: l.fora, opacity: 0 }], { duration: 420, delay: 120, easing: FIRME });
-    anima(l.capa, [{ transform: "rotateY(-150deg)" }, { transform: "rotateY(0deg)" }], { duration: 400, delay: 440, easing: FIRME });
-    anima(l.veu, [{ opacity: 1 }, { opacity: 0 }], { duration: 420, delay: 760 });
-    anima(l.liv, [{ transform: l.perto }, { transform: l.longe }], { duration: 420, delay: 760, easing: FIRME }).onfinish = acaba;
-    setTimeout(acaba, 1700); // garantia
+    anima(l.dest, [{ opacity: 1 }, { opacity: 0 }], { duration: 40, delay: 680 });
+    anima(l.dest, [{ transform: l.pag1 }, { transform: l.pag0 }], { duration: 600, delay: 100, easing: ENTRA });
+    anima(l.capa, [{ transform: "rotateY(-158deg)" }, { transform: "rotateY(0deg)" }], { duration: 520, delay: 640, easing: ABRE });
+    anima(l.veu, [{ opacity: 1 }, { opacity: 0.45, offset: 0.5 }, { opacity: 0 }], { duration: 1400, delay: 350 });
+    anima(c2, [{ transform: l.est1 }, { transform: l.est0 }], { duration: 720, delay: 1060, easing: ANDA });
+    anima(l.liv, [{ transform: l.perto }, { transform: l.longe }], { duration: 720, delay: 1060, easing: ANDA }).onfinish = acaba;
+    setTimeout(acaba, 2600); // garantia
     palco.onclick = acaba;
+  }
+  // a luz acompanha a prateleira que está no meio da tela, e as páginas impressas ficam prontas
+  if (window.IntersectionObserver) {
+    var luz = new IntersectionObserver(function (es) { es.forEach(function (x) { x.target.classList.toggle("acesa", x.isIntersecting); }); }, { rootMargin: "-32% 0px -32% 0px" });
+    [].forEach.call(sec.querySelectorAll(".prat"), function (x) { luz.observe(x); });
+    var perto = new IntersectionObserver(function (es) {
+      if (larga.matches || !es.some(function (x) { return x.isIntersecting; })) return;
+      perto.disconnect(); tomos.forEach(prepara);
+    });
+    perto.observe(sec);
   }
 
   // deixa o livro pronto (página de dentro, capa e posições da câmera); serve para entrar e para voltar

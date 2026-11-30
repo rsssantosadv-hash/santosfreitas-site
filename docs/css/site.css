@@ -1032,15 +1032,28 @@ main:focus{outline:none}
   .tomo:active .capa{transform:scale(.96);filter:brightness(1.3)}
 }
 .abre{position:fixed;inset:0;z-index:60;touch-action:none;overflow:hidden}
-.ab-veu{position:absolute;inset:0;background:rgba(8,14,30,.9);will-change:opacity}
+.ab-veu{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(8,14,30,.35),rgba(8,14,30,.9) 75%);will-change:opacity}
 .ab-livro{position:absolute;transform-origin:0 0;perspective:1100px;will-change:transform}
 .ab-pag{position:absolute;inset:1.5% 1.5% 1.5% 0;background:linear-gradient(90deg,#CDBE9E,#F7F0DF 9%,#FBF6EA 60%,#EFE6D0);box-shadow:0 18px 34px -14px rgba(0,0,0,.7)}
 .abre .ab-capa{position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d;will-change:transform;perspective:none}
 .abre .ab-capa::before{content:none}
 .abre .ab-capa .capa{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:2px 6px 6px 2px;background-image:url(../img/biblioteca/estante-celular.webp);backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .abre .ab-capa .verso{display:block;visibility:visible;position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;border:4px solid var(--couro-cor);background:linear-gradient(270deg,#C9B994,#F3EAD6 10%,#F8F1E2)}
-.ab-dest{position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,32,58,.8),rgba(20,32,58,.35)),url(../img/biblioteca/ambiente-azul.webp) 50% 55%/cover no-repeat,var(--marinho);display:flex;align-items:center;justify-content:center;will-change:clip-path}
-.ab-dest b{color:#fff;font-size:clamp(1.7rem,7.5vw,2.6rem);line-height:1.15;letter-spacing:-.02em;text-align:center;padding:0 1.4rem}
+.ab-dest{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0;background:#14203A;overflow:hidden;opacity:0;will-change:transform}
+.ab-dest img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
 @media (min-width:1000px){.pc1{display:contents}}
 .ab-capa.a{--couro-cor:#141C30}.ab-capa.b{--couro-cor:#2A5180}.ab-capa.c{--couro-cor:#D9C29A}
 .ab-capa b{padding:0 6% 0 10%;line-height:1.16;font-weight:700;letter-spacing:-.01em}
+
+/* luz da prateleira (celular) */
+.prat{display:none}
+@media (max-width:999px){
+  .prat{display:block;position:absolute;left:0;right:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(6,10,22,.18),rgba(6,10,22,.5));opacity:1;transition:opacity .6s ease}
+  .prat.acesa{opacity:0}
+  .vivo .passeio.entrando{z-index:50;overflow:visible}
+  .vivo .passeio.entrando .prat{opacity:0}
+  .entrando .lente{box-shadow:none}
+  .tomo.ab-fora .folha-capa{opacity:0}
+  .tomo{z-index:1}
+}
+.ac-parado .prat{opacity:0}
