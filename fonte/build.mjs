@@ -1,7 +1,7 @@
 // Gera o site estático em ../docs (servido pelo GitHub Pages).
 // Uso: node build.mjs
 // E-mail de contato público: arquivo fonte/email.txt (uma linha) ou variável SITE_EMAIL.
-import { mkdirSync, writeFileSync, copyFileSync, readdirSync, existsSync, readFileSync } from "node:fs";
+import { cpSync, mkdirSync, writeFileSync, copyFileSync, readdirSync, existsSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -9,6 +9,8 @@ import { paginas as base } from "./paginas.mjs";
 import { privacidade } from "./privacidade.mjs";
 import { voo } from "./voo.mjs";
 import { agendar } from "./agendar.mjs";
+import { destaca } from "./destaques.mjs";
+import { artigos, ultimas } from "./artigos.mjs";
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SAIDA = join(RAIZ, "docs");
@@ -32,7 +34,8 @@ const versao = (rel) => {
 };
 // uma folha de estilo só: a do site mais a da cena do aeroporto
 const CSS = readFileSync(join(RAIZ_, "css", "site.css"), "utf8") +
-  "\n" + readFileSync(join(RAIZ_, "fonte", "3d", "voo.css"), "utf8");
+  "\n" + readFileSync(join(RAIZ_, "fonte", "3d", "voo.css"), "utf8") +
+  "\n" + readFileSync(join(RAIZ, "css", "acabamento.css"), "utf8");
 const V_CSS = marca(CSS);
 const V_JS = versao("js/site.js");
 const V_COOKIES = versao("js/consentimento.js");
@@ -57,7 +60,7 @@ const todasAreas = [
   ["imobiliario-e-condominio.html", "Imobiliário e condomínio"],
 ];
 
-const _pags = [...base.slice(0, -1), voo, agendar, privacidade(EMAIL)];
+const _pags = [...base.slice(0, -1), voo, ...artigos, agendar, privacidade(EMAIL)];
 const mapa = {
   arquivo: "mapa-do-site.html",
   titulo: "Mapa do site | Santos Freitas",
@@ -74,13 +77,43 @@ const mapa = {
 };
 const paginas = [..._pags, mapa, base[base.length - 1]];
 
+// A marca desenhada (medidas de img/marca.png): o fundo branco (faz parte da logo), duas folhas, o encontro delas e o traço.
+const folhas = `<svg class="folhas" viewBox="-18 -18 276 236" aria-hidden="true"><rect class="br" x="-18" y="-18" width="276" height="236"/><rect class="az" x="2" y="7" width="167" height="174"/><rect class="cr" x="74" y="30" width="165" height="168"/><rect class="in" x="74" y="30" width="95" height="151"/><path class="tr" pathLength="1" d="M57 199V24"/><path class="tr" pathLength="1" d="M74 181V26H117L223 129"/><path class="tr" pathLength="1" d="M57 4H223L75 111"/><path class="tr" pathLength="1" d="M115 84L222 186"/></svg>`;
+
+const voltar = (c) => `<a class="${c}" href="./#areas" data-voltar><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12H5M11 6l-6 6 6 6"/></svg><span>Voltar</span></a>`;
+
+// Páginas internas: a marca no cabeçalho e o índice lateral, tirado dos próprios títulos.
+function acaba(html, arquivo) {
+  html = html.replace("<!--folhas-->", folhas).replace("<!--novidades-->", ultimas);
+  html = html.replace('<p class="trilha">', (x) => voltar("voltar") + x);
+  html = html.replace('<section class="cab-pagina"><div class="wrap">', (x) => x + folhas);
+  if ((html.match(/class="corpo"/g) || []).length !== 1) return html;
+  const ini = html.indexOf('<section class="corpo">');
+  const fim = html.indexOf("</section>", ini);
+  const itens = [];
+  let corpo = html.slice(ini, fim).replace(/<h2(?: id="([^"]+)")?>(.*?)<\/h2>/g, (_, id, txt) => {
+    const limpo = txt.replace(/<[^>]+>/g, "");
+    id = id || limpo.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    if (!/Este conteúdo/.test(limpo)) itens.push([id, limpo]);
+    return `<h2 id="${id}">${txt}</h2>`;
+  });
+  if (itens.length >= 2 && arquivo !== "artigos.html") corpo = corpo.replace('<section class="corpo"><div class="wrap">', (x) =>
+    x.replace('"wrap"', '"wrap com-indice"') + '<aside class="indice"><nav aria-label="Nesta página"><p>Nesta página</p>' +
+    itens.map(([i, t]) => `<a href="#${i}">${t}</a>`).join("") + "</nav>" +
+    (/calendar\.google/.test(html) ? "" : '<div class="agenda"><span>Prefere conversar por vídeo? Terças e quintas, das 14h às 17h (horário de Brasília).</span><a href="agendar.html">Agendar uma conversa</a></div>') + "</aside>");
+  return html.slice(0, ini) + corpo + html.slice(fim);
+}
+
+const PAINEL = `<button type="button" class="ac-abre" aria-expanded="false" aria-controls="ac-painel" aria-label="Ferramentas de acessibilidade"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.2" r="1.9"/><path d="M4.5 8.2c5 1.5 10 1.5 15 0M9.6 9.4v4.2L7.6 21M14.4 9.4v4.2l2 7.4M9.6 13.6h4.8"/></svg></button>
+<div id="ac-painel" class="ac-painel" role="dialog" aria-labelledby="ac-tit" hidden><div class="ac-topo"><h2 id="ac-tit">Acessibilidade</h2><button type="button" data-ac="fecha" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="ac-texto" role="group" aria-label="Tamanho do texto"><button type="button" data-ac="menos" aria-label="Diminuir o texto">A−</button><span class="ac-tam">100%</span><button type="button" data-ac="mais" aria-label="Aumentar o texto">A+</button></div><button type="button" data-ac="contraste" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18Z" fill="currentColor"/></svg><span>Alto contraste</span></button><button type="button" data-ac="leitura" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Leitura facilitada</span></button><button type="button" data-ac="links" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.7L12 7M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.7 5.7L12 17"/></svg><span>Destacar links</span></button><button type="button" data-ac="parado" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg><span>Parar animações</span></button><button type="button" data-ac="ouvir" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10H4ZM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg><span>Ouvir a página</span></button><button type="button" data-ac="libras"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V6.5a1.5 1.5 0 0 1 3 0V11M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V12M16 9.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1.5a6 6 0 0 1-4.6-2.2L4 15.2a1.6 1.6 0 0 1 2.4-2L8 14.6"/></svg><span>Libras (VLibras)</span></button><button type="button" class="ac-limpa" data-ac="limpa">Desfazer ajustes</button><p class="ac-aviso" role="status"></p></div>`;
+
 function layout(p) {
   const url = p.arquivo === "index.html" ? DOMINIO + "/" : `${DOMINIO}/${p.arquivo}`;
   const cur = (h) => (h === p.arquivo ? ' aria-current="page"' : "");
   const lista = todasAreas.map(([h, t]) => `<a href="${h}"${cur(h)}>${t}</a>`).join("");
   const nav = menu.map(([h, t]) => `<a href="${h}"${cur(h)}>${t}</a>`).join("") +
     `<details class="sub"><summary>Todas as áreas</summary><div class="sub-lista">${lista}</div></details>` +
-    `<a href="./#como-funciona">Como funciona</a><a href="agendar.html"${cur("agendar.html")}>Agendar</a>`;
+    `<a href="./#como-funciona">Como funciona</a><a href="artigos.html"${cur("artigos.html")}>Artigos</a><a href="agendar.html"${cur("agendar.html")}>Agendar</a>`;
   const linhaEmail = EMAIL ? `<br>E-mail: <a href="mailto:${EMAIL}">${EMAIL}</a>` : "";
   return `<!doctype html>
 <html lang="pt-BR"${GA_ID ? ` data-ga="${GA_ID}"` : ""}>
@@ -95,41 +128,48 @@ function layout(p) {
 <meta property="og:description" content="${p.descricao}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${DOMINIO}/img/logo-santos-freitas.png">
-<meta name="theme-color" content="#FBFAF6">
+<meta name="theme-color" content="#14203A">
+<script>var ac={};try{ac=JSON.parse(localStorage.getItem("sf-acesso"))||{}}catch(e){}["contraste","leitura","links","parado"].forEach(function(k){if(ac[k])document.documentElement.classList.add("ac-"+k)});if(ac.texto>1)document.documentElement.classList.add("ac-grande");if(ac.texto)document.documentElement.style.fontSize=[100,112.5,125,150,175][ac.texto]+"%";if(!ac.parado&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("vivo");document.documentElement.classList.add("estreia")}</script>
 <link rel="icon" href="img/marca.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css${V_CSS}">
 ${p.schema ? `<script type="application/ld+json">${JSON.stringify(p.schema)}</script>` : ""}
 </head>
 <body>
+<a class="pula" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo"><div class="wrap">
   <a class="marca" href="./"><img src="img/marca.png" alt="" width="76" height="64"><div><b>Santos Freitas</b><span>Advocacia e Consultoria</span></div></a>
+  <i class="fio" aria-hidden="true"></i>
   <nav class="menu" aria-label="Principal">${nav}</nav>
-  <details class="menu-cel"><summary aria-label="Abrir menu"><span></span><span></span><span></span></summary><nav aria-label="Menu do celular">${lista}<a href="./#como-funciona">Como funciona</a><a href="agendar.html">Agendar</a><a href="privacidade.html">Privacidade</a></nav></details>
+  <details class="menu-cel"><summary aria-label="Abrir menu"><span></span><span></span><span></span></summary><nav aria-label="Menu do celular">${lista}<a href="./#como-funciona">Como funciona</a><a href="artigos.html">Notícias e artigos</a><a href="agendar.html">Agendar</a><a href="privacidade.html">Privacidade</a></nav></details>
   <a class="btn" href="${ZAP}" target="_blank" rel="noopener">${iconeZap}WhatsApp</a>
 </div></header>
-<main>
-${p.corpo({ ZAP, iconeZap })}
+<main id="conteudo" tabindex="-1">
+${destaca(acaba(p.corpo({ ZAP, iconeZap }), p.arquivo), p.arquivo)}
 <section class="chamada"><div class="wrap">
   <div>
   <h2>Este conteúdo fez sentido para você?</h2>
   <p>Se a sua situação é parecida com o que leu aqui, entre em contato pelo WhatsApp com um breve relato. O atendimento é online, com sigilo profissional.</p>
-  <a class="btn" href="${ZAP}" target="_blank" rel="noopener">${iconeZap}Conversar pelo WhatsApp</a>
-  <a class="btn btn-claro" href="https://www.instagram.com/renansfreitas.adv/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Siga no Instagram</a>
+  <div class="botoes"><a class="btn" href="${ZAP}" target="_blank" rel="noopener">${iconeZap}Conversar pelo WhatsApp</a>
+  <a class="btn btn-claro" href="agendar.html">Agendar uma conversa</a>
+  <a class="btn btn-claro" href="https://www.instagram.com/renansfreitas.adv/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Siga no Instagram</a></div>
   </div>
 </div></section>
 </main>
 <footer class="rodape"><div class="wrap">
-  <div><a class="logo-rodape" href="./"><img src="img/logo-completo.png" alt="Santos Freitas Advocacia e Consultoria" width="419" height="460" loading="lazy"></a><br><strong>Renan da Silva Santos Freitas</strong><br>Advogado, OAB/BA 77.567<br>Atendimento online em todo o Brasil. Presencial com hora marcada em Salvador e Região Metropolitana.</div>
-  <div>WhatsApp: <a href="${ZAP}" target="_blank" rel="noopener">(71) 98338-7354</a>${linhaEmail}<br>Instagram: <a href="https://www.instagram.com/renansfreitas.adv/" target="_blank" rel="noopener">@renansfreitas.adv</a></div>
-  <nav class="mapa-rodape" aria-label="Mapa do site"><a href="./">Início</a>${todasAreas.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}<a href="./#como-funciona">Como funciona</a><a href="agendar.html">Agendar uma conversa</a><a href="privacidade.html">Política de Privacidade</a><a href="mapa-do-site.html">Mapa do site</a></nav>
+  <div><a class="logo-rodape" href="./"><img src="img/marca.png" alt="" width="240" height="200" loading="lazy"><b>Santos Freitas</b><span>Advocacia e Consultoria</span></a><br><strong>Renan da Silva Santos Freitas</strong><br>Advogado, OAB/BA 77.567<br>Atendimento online em todo o Brasil. Presencial com hora marcada em Salvador e Região Metropolitana.</div>
+  <div>WhatsApp: <a href="${ZAP}" target="_blank" rel="noopener">(71) 98338-7354</a>${linhaEmail}<br>Instagram: <a href="https://www.instagram.com/renansfreitas.adv/" target="_blank" rel="noopener">@renansfreitas.adv</a><br>Confira a identidade do advogado: <a href="https://confirmadv.oab.org.br" target="_blank" rel="noopener">ConfirmADV (OAB)</a></div>
+  <nav class="mapa-rodape" aria-label="Mapa do site"><a href="./">Início</a>${todasAreas.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}<a href="./#como-funciona">Como funciona</a><a href="artigos.html">Notícias e artigos</a><a href="agendar.html">Agendar uma conversa</a><a href="privacidade.html">Política de Privacidade</a><a href="mapa-do-site.html">Mapa do site</a></nav>
   <p class="aviso"> Conteúdo de caráter informativo, conforme o Provimento 205/2021 do Conselho Federal da OAB. Cada caso depende de análise individual dos fatos e documentos.</p>
 </div></footer>
+${PAINEL}
 <script src="js/site.js${V_JS}" defer></script>
+<script src="js/acessibilidade.js${versao("js/acessibilidade.js")}" defer></script>
 <script src="js/consentimento.js${V_COOKIES}" defer></script>
-${(p.js || []).map((s) => `<script src="${s}${versao(s)}" defer></script>`).join("\n")}
+${[...(p.js || [])].map((s) => `<script src="${s}${versao(s)}" defer${s === "js/biblioteca.js" ? ' blocking="render"' : ""}></script>`).join("\n")}
+${p.arquivo === "index.html" ? "" : voltar("voltar voltar-fixo")}
 <a class="zap-flutuante" href="${ZAP}" target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp">${iconeZap}</a>
 </body>
 </html>
@@ -141,7 +181,7 @@ mkdirSync(join(SAIDA, "img"), { recursive: true });
 writeFileSync(join(SAIDA, "css", "site.css"), CSS);
 mkdirSync(join(SAIDA, "js"), { recursive: true });
 for (const f of readdirSync(join(RAIZ, "js"))) copyFileSync(join(RAIZ, "js", f), join(SAIDA, "js", f));
-for (const f of readdirSync(join(RAIZ, "img"))) copyFileSync(join(RAIZ, "img", f), join(SAIDA, "img", f));
+cpSync(join(RAIZ, "img"), join(SAIDA, "img"), { recursive: true });
 
 for (const p of paginas) writeFileSync(join(SAIDA, p.arquivo), layout(p));
 

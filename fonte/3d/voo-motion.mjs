@@ -12,7 +12,7 @@ if (sec && !parado) {
   const rota = svg.querySelector("#rota");
   const aviao = svg.querySelector("#aviao");
   const portas = svg.querySelector("#portas");
-  const cenas = [...svg.querySelectorAll(".q")];
+  const cenas = [...sec.querySelectorAll(".fotos .q")];
   const paradas = [...sec.querySelectorAll(".parada")];
   const horas = ["0h", "1h", "2h", "4h", "depois"];
   const n = cenas.length;
@@ -39,12 +39,12 @@ if (sec && !parado) {
     const guarda = (el, estilo) => { try { Object.assign(el.style, estilo); } catch (e) { /* animação trocada no meio */ } };
 
     function entra(el) {
-      animate(el, { opacity: [0, 1], transform: ["translateY(18px) scale(.97)", "none"] }, { duration: 0.65, ease: sai })
+      animate(el, { opacity: [0, 1], transform: ["scale(1.06)", "none"] }, { duration: 0.9, ease: sai })
         .finished.then(() => guarda(el, { opacity: 1, transform: "none" })).catch(() => {});
     }
     function some(el) {
-      animate(el, { opacity: 0 }, { duration: 0.25 })
-        .finished.then(() => guarda(el, { opacity: 0, transform: "translateY(18px) scale(.97)" })).catch(() => {});
+      animate(el, { opacity: 0 }, { duration: 0.6 })
+        .finished.then(() => guarda(el, { opacity: 0, transform: "scale(1.06)" })).catch(() => {});
     }
 
     let atual = -1;
@@ -60,8 +60,9 @@ if (sec && !parado) {
       });
     }
 
-    // a parada que estiver no meio da tela manda na cena
-    paradas.forEach((li, i) => inView(li, () => acende(i), { margin: "-45% 0px -45% 0px" }));
+    // a parada que estiver no meio da tela manda na cena.
+    // A função devolvida é obrigatória: sem ela o inView observa uma vez só e nada reacende na volta.
+    paradas.forEach((li, i) => inView(li, () => { acende(i); return () => {}; }, { margin: "-45% 0px -45% 0px" }));
 
     // o avião anda com a rolagem da seção e pousa em cada porta
     scroll((p) => {

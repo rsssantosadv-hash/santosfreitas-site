@@ -1,7 +1,7 @@
 // Google Analytics 4 só depois do "Aceitar" (LGPD). Escolha guardada no navegador do visitante.
 (function () {
   var ID = document.documentElement.getAttribute("data-ga");
-  if (!ID) return;
+  if (!ID || window.top !== window) return; // dentro do livro da página inicial não conta visita
   var CHAVE = "sf-cookies";
   function escolha() { try { return localStorage.getItem(CHAVE); } catch (e) { return null; } }
   function guarda(v) { try { localStorage.setItem(CHAVE, v); } catch (e) {} }

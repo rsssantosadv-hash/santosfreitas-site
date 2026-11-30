@@ -24,6 +24,9 @@ export const privacidade = (email) => ({
   <h2>Cookies de estatística</h2>
   <p>Somente se você clicar em Aceitar no aviso de cookies, o site usa o Google Analytics para medir visitas de forma agregada: quantas pessoas acessaram, de qual cidade ou estado, por qual página e de qual origem (busca, Instagram, link direto). Esses dados não são usados para anúncios. Se você recusar, nada é registrado. Para mudar a escolha, apague os dados deste site no seu navegador.</p>
 
+  <h2>Ferramentas de acessibilidade</h2>
+  <p>Os ajustes do painel de acessibilidade ficam guardados somente no seu navegador. A leitura em voz alta usa a voz do seu aparelho ou do seu navegador. A tradução em Libras usa o VLibras, serviço do governo federal, carregado do endereço vlibras.gov.br apenas se você clicar no botão; nesse caso, o serviço recebe dados técnicos de acesso, como o endereço IP, e o texto a traduzir.</p>
+
   <h2>Quando você entra em contato</h2>
   <p>Ao escrever pelo WhatsApp ou por e-mail, você nos envia dados como nome, telefone, relato do caso e documentos. Eles são usados apenas para analisar o seu caso, responder ao seu contato e, se houver contratação, prestar o serviço jurídico.</p>
   <p>Todas as informações estão protegidas pelo sigilo profissional do advogado (Lei 8.906/94, art. 7º, II e XIX, e Código de Ética e Disciplina da OAB). Os dados não são vendidos nem compartilhados com terceiros, salvo quando necessário para a própria defesa do seu direito, como no protocolo de documentos no processo.</p>

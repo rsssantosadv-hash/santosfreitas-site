@@ -42,7 +42,7 @@ const faqConsumidor = [
   ["Quanto tempo tenho para entrar com a ação?",
    "Depende do tipo de problema. Para defeito na prestação do serviço, o Código de Defesa do Consumidor fixa cinco anos a partir do conhecimento do dano e de quem o causou (art. 27). Outros casos têm prazos diferentes, por isso vale conferir logo."],
   ["Quais documentos devo juntar?",
-   "Contrato, faturas, comprovantes de pagamento, prints de conversas e e-mails, números de protocolo do atendimento e a reclamação no Procon ou no consumidor.gov.br, se houver. Quanto mais completo o registro, mais firme o pedido."],
+   "Contrato, faturas, comprovantes de pagamento, prints de conversas e e-mails, números de protocolo do atendimento e a reclamação no Procon ou no consumidor.gov.br, se houver."],
   ["Quem paga as custas no Juizado Especial?",
    "Em primeira instância, o Juizado não cobra custas nem honorários de sucumbência (Lei 9.099/95, art. 54 e art. 55). Só há custas em caso de recurso."],
 ];
@@ -74,7 +74,7 @@ const consumidor = {
   <p>O fornecedor tem trinta dias para consertar o produto; se não resolver, o consumidor escolhe entre a troca, a devolução do dinheiro ou o abatimento do preço (art. 18 do CDC). Nas compras feitas fora da loja, há sete dias para desistir sem justificativa (art. 49).</p>
 
   <h2>Como o caso é conduzido</h2>
-  <p>O fornecedor responde pelos danos causados por falha no serviço, independentemente de culpa (art. 14 do CDC). Quando a versão do consumidor é verossímil, o juiz pode inverter o ônus da prova (art. 6º, VIII). Na prática, isso significa organizar bem os documentos desde o início e pedir, na petição, tudo o que a lei permite.</p>
+  <p>O fornecedor responde pelos danos causados por falha no serviço, independentemente de culpa (art. 14 do CDC). Quando a versão do consumidor é verossímil, o juiz pode inverter o ônus da prova (art. 6º, VIII). Por isso os documentos são organizados desde o início e a petição pede tudo o que a lei permite.</p>
   <p class="lei">Referências: Lei 8.078/90 (Código de Defesa do Consumidor); Lei 9.099/95 (Juizados Especiais); Resolução ANAC 400/2016.</p>
 
   <h2>Perguntas frequentes</h2>
@@ -151,6 +151,7 @@ const transito = {
 // ---------- Início ----------
 const inicio = {
   arquivo: "index.html",
+  js: ["js/biblioteca.js"],
   titulo: "Santos Freitas Advocacia | Advogado do consumidor e de família, online em todo o Brasil",
   descricao: "Advocacia em direito do consumidor, bancário, plano de saúde, família, penal, trabalhista, trânsito e imobiliário. Atendimento online em todo o Brasil e presencial em Salvador. Renan Freitas, OAB/BA 77.567.",
   schema: escritorio,
@@ -162,12 +163,12 @@ const inicio = {
     <p class="lead">Advocacia com atendimento online em todo o Brasil e presencial, com hora marcada, em Salvador e Região Metropolitana.</p>
     <div class="acoes">
       <a class="btn" href="${ZAP}" target="_blank" rel="noopener">${iconeZap}Falar pelo WhatsApp</a>
-      <a class="btn btn-claro" href="#areas">Ver áreas de atuação</a>
+      <a class="btn btn-claro" href="agendar.html">Agendar uma conversa</a>
     </div>
   </div>
   <figure class="retrato">
-    <span class="bloco azul" aria-hidden="true"></span><span class="bloco creme" aria-hidden="true"></span>
-    <picture><source srcset="img/renan-freitas.webp" type="image/webp"><img src="img/renan-freitas.jpg" alt="Renan Freitas, advogado" width="800" height="1000"></picture>
+    <div class="marco"><!--folhas-->
+    <picture><source srcset="img/renan-sobre.webp" type="image/webp"><img src="img/renan-sobre.jpg" alt="Renan Freitas, advogado" width="720" height="900" fetchpriority="high"></picture></div>
     <figcaption><b>Renan da Silva Santos Freitas</b>Advogado, OAB/BA 77.567</figcaption>
   </figure>
 </div></section>
@@ -178,21 +179,48 @@ const inicio = {
   <li><strong>Presencial em Salvador</strong>Reunião com hora marcada para quem prefere conversar pessoalmente.</li>
 </ul></div></section>
 
-<section id="areas" class="secao"><div class="wrap">
+<section id="areas" class="secao so-lista"><div class="wrap">
   <h2>Áreas de atuação</h2>
   <p class="intro">Atuação consultiva e contenciosa, com atendimento online em todo o país.</p>
-  <div class="mosaico">
-  <a class="tile t1" href="consumidor.html"><h3>Consumidor</h3><p>Voo cancelado, cobrança indevida, nome negativado, telefonia, internet e produto com defeito.</p></a>
-  <a class="tile t2" href="bancario.html"><h3>Bancos e consignados</h3><p>Empréstimo não reconhecido, descontos no INSS, cartão consignado, golpes e Pix.</p></a>
-  <a class="tile t4" href="plano-de-saude.html"><h3>Plano de saúde</h3><p>Negativa de cirurgia, exame ou tratamento, carência em urgência e reajustes.</p></a>
-  <a class="tile t3" href="familia.html"><h3>Família</h3><p>Divórcio, guarda, convivência e pensão alimentícia.</p></a>
-  <a class="tile t5" href="violencia-domestica.html"><h3>Violência doméstica</h3><p>Medidas protetivas da Lei Maria da Penha e acompanhamento sigiloso.</p></a>
-  <a class="tile t2" href="penal.html"><h3>Penal</h3><p>Defesa em inquérito e processo, Juizado Especial Criminal, crimes contra a honra e assistência à vítima.</p></a>
-  <a class="tile t3" href="trabalhista.html"><h3>Trabalhista</h3><p>Rescisão indireta, reversão de justa causa, assédio moral e sexual, verbas rescisórias e FGTS.</p></a>
-  <a class="tile t5" href="transito.html"><h3>Multas de trânsito</h3><p>Defesa prévia, recursos à JARI e ao CETRAN, suspensão e cassação da CNH.</p></a>
-  <a class="tile t1" href="cumprimento-de-sentenca.html"><h3>Cumprimento de sentença</h3><p>Ganhou e não recebeu: penhora de contas e veículos e cobrança de multa diária.</p></a>
-  <a class="tile t4" href="imobiliario-e-condominio.html"><h3>Imobiliário e condomínio</h3><p>Contratos de compra, venda e locação, distrato e auditoria das contas do condomínio.</p></a>
+  <div class="folha-areas">
+  <div class="folha a"><h3>Consumo e serviços</h3><ul>
+    <li><a href="consumidor.html"><b>Consumidor</b><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span>Cobrança indevida, nome negativado, telefonia, internet e produto com defeito.</span></a></li>
+    <li><a href="voo-cancelado.html"><b>Voo cancelado ou atrasado</b><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span>O que fazer ainda no aeroporto, da declaração da companhia às provas.</span></a></li>
+    <li><a href="bancario.html"><b>Bancos e consignados</b><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span>Empréstimo não reconhecido, descontos no INSS, cartão consignado, golpes e Pix.</span></a></li>
+    <li><a href="plano-de-saude.html"><b>Plano de saúde</b><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span>Negativa de cirurgia, exame ou tratamento, carência em urgência e reajustes.</span></a></li>
+  </ul></div>
+  <div class="folha b"><h3>Família e trabalho</h3><ul>
+    <li><a href="familia.html"><b>Família</b><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span>Divórcio, guarda, convivência e pensão alimentícia.</span></a></li>
+    <li><a href="violencia-domestica.html"><b>Violência doméstica</b><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span>Medidas protetivas da Lei Maria da Penha e acompanhamento sigiloso.</span></a></li>
+    <li><a href="trabalhista.html"><b>Trabalhista</b><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span>Rescisão indireta, reversão de justa causa, assédio moral e sexual, verbas rescisórias e FGTS.</span></a></li>
+  </ul></div>
+  <div class="folha c"><h3>Defesa e patrimônio</h3><ul>
+    <li><a href="penal.html"><b>Penal</b><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span>Defesa em inquérito e processo, Juizado Especial Criminal, crimes contra a honra e assistência à vítima.</span></a></li>
+    <li><a href="transito.html"><b>Multas de trânsito</b><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span>Defesa prévia, recursos à JARI e ao CETRAN, suspensão e cassação da CNH.</span></a></li>
+    <li><a href="cumprimento-de-sentenca.html"><b>Cumprimento de sentença</b><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span>Ganhou e não recebeu: penhora de contas e veículos e cobrança de multa diária.</span></a></li>
+    <li><a href="imobiliario-e-condominio.html"><b>Imobiliário e condomínio</b><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span>Contratos de compra, venda e locação, distrato e auditoria das contas do condomínio.</span></a></li>
+  </ul></div>
   </div>
+</div></section>
+
+<section class="passeio" aria-label="Áreas de atuação"><div class="palco-bib"><div class="lente">
+  <img class="cam c1" src="img/biblioteca/corredor.webp" alt="" width="1376" height="768" loading="lazy">
+  <div class="cam c2"><p class="cornija"><b>Áreas de atuação</b>Toque em um livro para abrir o assunto</p><div class="estante-pe"><picture><source media="(max-width:999px)" srcset="img/biblioteca/estante-celular.webp"><img src="img/biblioteca/estante.webp" alt="" width="1376" height="768" loading="lazy"></picture>
+    <a class="tomo a" href="consumidor.html" data-texto="Cobrança indevida, nome negativado, telefonia, internet e produto com defeito." style="left:9.012%;top:5.729%;width:14.680%;height:26.823%"><span class="pagina" aria-hidden="true"><i>Consumidor</i><span class="estampa"><img src="img/estampas/consumidor.webp" alt="" loading="lazy"></span><u></u><u></u><u></u><u></u></span><span class="folha-capa"><span class="capa" style="background-size:870.89% 372.82%;background-position:11.987% 7.829%"><b>Consumidor</b></span><span class="verso" aria-hidden="true"></span></span></a>
+    <a class="tomo a" href="voo-cancelado.html" data-texto="O que fazer ainda no aeroporto, da declaração da companhia às provas." style="left:31.541%;top:5.990%;width:14.680%;height:26.562%"><span class="pagina" aria-hidden="true"><i>Voo cancelado ou atrasado</i><span class="estampa"><img src="img/estampas/voo-cancelado.webp" alt="" loading="lazy"></span><u></u><u></u><u></u><u></u></span><span class="folha-capa"><span class="capa" style="background-size:870.89% 376.47%;background-position:37.438% 8.156%"><b>Voo cancelado ou atrasado</b></span><span class="verso" aria-hidden="true"></span></span></a>
+    <a class="tomo a" href="bancario.html" data-texto="Empréstimo não reconhecido, descontos no INSS, cartão consignado, golpes e Pix." style="left:54.106%;top:5.990%;width:14.680%;height:26.693%"><span class="pagina" aria-hidden="true"><i>Bancos e consignados</i><span class="estampa"><img src="img/estampas/bancario.webp" alt="" loading="lazy"></span><u></u><u></u><u></u><u></u></span><span class="folha-capa"><span class="capa" style="background-size:865.41% 374.63%;background-position:62.942% 8.171%"><b>Bancos e consignados</b></span><span class="verso" aria-hidden="true"></span></span></a>
+    <a class="tomo a" href="plano-de-saude.html" data-texto="Negativa de cirurgia, exame ou tratamento, carência em urgência e reajustes." style="left:76.562%;top:5.729%;width:14.680%;height:26.693%"><span class="pagina" aria-hidden="true"><i>Plano de saúde</i><span class="estampa"><img src="img/estampas/plano-de-saude.webp" alt="" loading="lazy"></span><u></u><u></u><u></u><u></u></span><span class="folha-capa"><span class="capa" style="background-size:854.66% 374.63%;background-position:88.395% 7.815%"><b>Plano de saúde</b></span><span class="verso" aria-hidden="true"></span></span></a>
+    <a class="tomo b" href="familia.html" data-texto="Divórcio, guarda, convivência e pensão alimentícia." style="left:18.132%;top:38.932%;width:14.680%;height:25.911%"><span class="pagina" aria-hidden="true"><i>Família</i><span class="estampa"><img src="img/estampas/familia.webp" alt="" loading="lazy"></span><u></u><u></u><u></u><u></u></span><span class="folha-capa"><span class="capa" style="background-size:923.49% 385.93%;background-position:22.494% 52.548%"><b>Família</b></span><span class="verso" aria-hidden="true"></span></span></a>
+    <a class="tomo b" href="violencia-domestica.html" data-texto="Medidas protetivas da Lei Maria da Penha e acompanhamento sigiloso." style="left:42.878%;top:39.062%;width:14.680%;height:25.781%"><span class="pagina" aria-hidden="true"><i>Violência doméstica</i><span class="estampa"><img src="img/estampas/violencia-domestica.webp" alt="" loading="lazy"></span><u></u><u></u><u></u><u></u></span><span class="folha-capa"><span class="capa" style="background-size:917.33% 387.88%;background-position:50.245% 52.632%"><b>Violência doméstica</b></span><span class="verso" aria-hidden="true"></span></span></a>
+    <a class="tomo b" href="trabalhista.html" data-texto="Rescisão indireta, reversão de justa causa, assédio moral e sexual, verbas rescisórias e FGTS." style="left:67.188%;top:38.932%;width:14.680%;height:25.781%"><span class="pagina" aria-hidden="true"><i>Trabalhista</i><span class="estampa"><img src="img/estampas/trabalhista.webp" alt="" loading="lazy"></span><u></u><u></u><u></u><u></u></span><span class="folha-capa"><span class="capa" style="background-size:887.74% 387.88%;background-position:77.641% 52.456%"><b>Trabalhista</b></span><span class="verso" aria-hidden="true"></span></span></a>
+    <a class="tomo c" href="penal.html" data-texto="Defesa em inquérito e processo, Juizado Especial Criminal, crimes contra a honra e assistência à vítima." style="left:8.830%;top:70.052%;width:14.680%;height:27.083%"><span class="pagina" aria-hidden="true"><i>Penal</i><span class="estampa"><img src="img/estampas/penal.webp" alt="" loading="lazy"></span><u></u><u></u><u></u><u></u></span><span class="folha-capa"><span class="capa" style="background-size:887.74% 369.23%;background-position:11.876% 96.071%"><b>Penal</b></span><span class="verso" aria-hidden="true"></span></span></a>
+    <a class="tomo c" href="transito.html" data-texto="Defesa prévia, recursos à JARI e ao CETRAN, suspensão e cassação da CNH." style="left:31.286%;top:70.052%;width:14.680%;height:27.083%"><span class="pagina" aria-hidden="true"><i>Multas de trânsito</i><span class="estampa"><img src="img/estampas/transito.webp" alt="" loading="lazy"></span><u></u><u></u><u></u><u></u></span><span class="folha-capa"><span class="capa" style="background-size:899.35% 369.23%;background-position:37.204% 96.071%"><b>Multas de trânsito</b></span><span class="verso" aria-hidden="true"></span></span></a>
+    <a class="tomo c" href="cumprimento-de-sentenca.html" data-texto="Ganhou e não recebeu: penhora de contas e veículos e cobrança de multa diária." style="left:54.142%;top:69.922%;width:14.680%;height:27.214%"><span class="pagina" aria-hidden="true"><i>Cumprimento de sentença</i><span class="estampa"><img src="img/estampas/cumprimento-de-sentenca.webp" alt="" loading="lazy"></span><u></u><u></u><u></u><u></u></span><span class="folha-capa"><span class="capa" style="background-size:882.05% 367.46%;background-position:62.951% 96.064%"><b>Cumprimento de sentença</b></span><span class="verso" aria-hidden="true"></span></span></a>
+    <a class="tomo c" href="imobiliario-e-condominio.html" data-texto="Contratos de compra, venda e locação, distrato e auditoria das contas do condomínio." style="left:76.199%;top:70.052%;width:14.680%;height:27.083%"><span class="pagina" aria-hidden="true"><i>Imobiliário e condomínio</i><span class="estampa"><img src="img/estampas/imobiliario-e-condominio.webp" alt="" loading="lazy"></span><u></u><u></u><u></u><u></u></span><span class="folha-capa"><span class="capa" style="background-size:833.94% 369.23%;background-position:88.109% 96.071%"><b>Imobiliário e condomínio</b></span><span class="verso" aria-hidden="true"></span></span></a>
+  </div><div class="pe-estante"><button type="button" class="ver-lista" aria-expanded="false" aria-controls="areas">Ver as áreas em lista</button></div></div>
+</div>
+  <div class="pas-titulo"><p>Áreas de atuação</p><span>Role para caminhar até a estante</span><button type="button" class="pas-pular">Ir direto às áreas</button></div>
+  <p class="legenda">Escolha um livro para abrir o assunto</p>
 </div></section>
 
 <section id="como-funciona" class="secao"><div class="wrap">
@@ -205,11 +233,13 @@ const inicio = {
 </div></section>
 
 <section class="sobre"><div class="wrap">
-  <picture><source srcset="img/renan-sobre.webp" type="image/webp"><img src="img/renan-sobre.jpg" alt="Renan Freitas, advogado" width="720" height="900"></picture>
+  <picture><source srcset="img/renan-freitas.webp" type="image/webp"><img src="img/renan-freitas.jpg" alt="Renan Freitas, advogado" width="800" height="1000"></picture>
   <div class="texto"><h2>Sobre o advogado</h2>
   <p>Renan da Silva Santos Freitas é advogado inscrito na OAB da Bahia sob o nº 77.567 e atende em Salvador e, de forma online, em todo o Brasil. Atua principalmente na defesa do consumidor nos Juizados Especiais e nas varas de relações de consumo, com recursos às Turmas Recursais, e também em família, penal, trabalhista, trânsito e direito imobiliário.</p>
+  <p class="acao-fonte"><a class="btn btn-contorno" href="https://confirmadv.oab.org.br" target="_blank" rel="noopener">Confirmar a identidade no ConfirmADV</a><a href="artigo-confirmadv.html">Como funciona</a></p>
   </div>
-</div></section>`,
+</div></section>
+<!--novidades-->`,
 };
 
 const erro = {

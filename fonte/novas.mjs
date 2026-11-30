@@ -101,7 +101,7 @@ export const trabalhista = pagina({
   trilha: "Trabalhista", h1: "Direito do trabalho",
   lead: "Rescisão indireta quando a empresa descumpre o contrato, reversão de justa causa aplicada sem motivo, assédio no ambiente de trabalho e cobrança das verbas devidas.",
   miolo: `<h2>Rescisão indireta</h2>
-<p>É a "justa causa do empregador": quando a empresa comete uma falta grave, o empregado pode encerrar o contrato e receber tudo como se tivesse sido dispensado sem justa causa (CLT, art. 483). Os casos mais comuns são atraso de salário, FGTS não depositado, assédio, exigência de serviço além do contratado e rigor excessivo.</p>
+<p>É a “justa causa do empregador”: quando a empresa comete uma falta grave, o empregado pode encerrar o contrato e receber tudo como se tivesse sido dispensado sem justa causa (CLT, art. 483). Os casos mais comuns são atraso de salário, FGTS não depositado, assédio, exigência de serviço além do contratado e rigor excessivo.</p>
 <p>Nas hipóteses de descumprimento do contrato e de redução do trabalho por peça ou tarefa, o empregado pode escolher continuar trabalhando até a decisão do juiz (art. 483, § 3º). Nas demais, a orientação deve ser dada caso a caso, antes de deixar o emprego.</p>
 <h2>Reverter a justa causa</h2>
 <p>A justa causa é a punição mais grave e só vale nas hipóteses do art. 482 da CLT, com prova da falta, proporcionalidade e punição imediata. Quando aplicada sem esses requisitos, a Justiça pode convertê-la em dispensa sem justa causa, com pagamento de aviso prévio, 13º e férias proporcionais, multa de 40% do FGTS e liberação das guias do seguro-desemprego.</p>

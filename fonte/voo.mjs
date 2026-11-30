@@ -5,7 +5,7 @@ const ZAP_VOO = "https://wa.me/5571983387354?text=" +
 
 const faqVoo = [
   ["Voo atrasado tem direito a indenização?",
-   "O atraso, por si só, não garante indenização por dano moral: o STJ exige a prova de um prejuízo concreto, como perda de compromisso, de conexão ou longa espera sem assistência. Por isso os comprovantes reunidos no aeroporto fazem diferença."],
+   "O atraso, por si só, não garante indenização por dano moral: o STJ exige a prova de um prejuízo concreto, como perda de compromisso, de conexão ou longa espera sem assistência. Essa prova sai dos comprovantes reunidos ainda no aeroporto."],
   ["A companhia pode negar hotel alegando mau tempo?",
    "A assistência material (comunicação, alimentação e hospedagem) é devida durante a espera, inclusive quando o atraso ou o cancelamento decorre de mau tempo. O que pode mudar é a discussão sobre indenização."],
   ["Em quanto tempo recebo o reembolso?",
