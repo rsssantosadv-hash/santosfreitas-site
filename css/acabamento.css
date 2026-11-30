@@ -390,7 +390,8 @@ body:has(.cookies) .voltar-fixo{display:none}
   .palco-bib,.lente{display:grid;grid-template-columns:100%}
   .palco-bib>*,.lente>*{grid-area:1/1;align-self:start}
   .palco-bib>.legenda{display:none}
-  .c1{--w:max(100vw,calc(100svh*1.7917));position:sticky;top:0;width:var(--w);height:calc(var(--w)/1.7917);max-width:none;margin-left:calc((100vw - var(--w))/2);will-change:transform}
+  .pc1{display:contents}
+  .c1{grid-area:1/1;align-self:start;position:sticky;top:0;width:100vw;height:100svh;max-width:none;object-fit:cover;will-change:transform}
   .c2{--e:min(100vw,560px);container-type:inline-size;position:sticky;top:84px;width:var(--e);margin:0 auto;opacity:0;visibility:hidden;z-index:1}
   .estante-pe{position:relative;width:100%;aspect-ratio:1500/3760}
   .estante-pe>picture{display:contents}
@@ -567,3 +568,27 @@ main:focus{outline:none}
 .ac-grande .rodape .logo-rodape b{font-size:23px}.ac-grande .rodape .logo-rodape span{font-size:15px}
 .ac-contraste .rodape a.logo-rodape.logo-rodape.logo-rodape.logo-rodape.logo-rodape{background-color:#fff!important}
 .ac-contraste body .menu-cel summary>span:not(#x):not(#y){background-color:#FFE45C!important}
+
+/* celular: estante leve (nada de camada 3D por livro) e toque generoso */
+@media (max-width:999px){
+  .vivo .passeio{overflow:clip}
+  .tomo{perspective:none;touch-action:manipulation}
+  .tomo::before{content:"";position:absolute;inset:-9px -14px;z-index:1}
+  .tomo .folha-capa{transform-style:flat}
+  .tomo .capa{backface-visibility:visible;-webkit-backface-visibility:visible;transition:transform .12s ease,filter .12s ease}
+  .tomo .pagina,.tomo .verso{display:none}
+  .tomo:active .capa{transform:scale(.96);filter:brightness(1.3)}
+}
+.abre{position:fixed;inset:0;z-index:60;touch-action:none;overflow:hidden}
+.ab-veu{position:absolute;inset:0;background:rgba(8,14,30,.9);will-change:opacity}
+.ab-livro{position:absolute;transform-origin:0 0;perspective:1100px;will-change:transform}
+.ab-pag{position:absolute;inset:1.5% 1.5% 1.5% 0;background:linear-gradient(90deg,#CDBE9E,#F7F0DF 9%,#FBF6EA 60%,#EFE6D0);box-shadow:0 18px 34px -14px rgba(0,0,0,.7)}
+.abre .ab-capa{position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d;will-change:transform;perspective:none}
+.abre .ab-capa::before{content:none}
+.abre .ab-capa .capa{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:2px 6px 6px 2px;background-image:url(../img/biblioteca/estante-celular.webp);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.abre .ab-capa .verso{display:block;visibility:visible;position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;border:4px solid var(--couro-cor);background:linear-gradient(270deg,#C9B994,#F3EAD6 10%,#F8F1E2)}
+.ab-dest{position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,32,58,.8),rgba(20,32,58,.35)),url(../img/biblioteca/ambiente-azul.webp) 50% 55%/cover no-repeat,var(--marinho);display:flex;align-items:center;justify-content:center;will-change:clip-path}
+.ab-dest b{color:#fff;font-size:clamp(1.7rem,7.5vw,2.6rem);line-height:1.15;letter-spacing:-.02em;text-align:center;padding:0 1.4rem}
+@media (min-width:1000px){.pc1{display:contents}}
+.ab-capa.a{--couro-cor:#141C30}.ab-capa.b{--couro-cor:#2A5180}.ab-capa.c{--couro-cor:#D9C29A}
+.ab-capa b{padding:0 6% 0 10%;line-height:1.16;font-weight:700;letter-spacing:-.01em}

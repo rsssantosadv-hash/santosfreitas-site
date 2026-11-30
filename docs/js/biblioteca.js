@@ -19,16 +19,15 @@
   }
   var alvo = 0, atual = -1, rodando = false, entrando = false;
   // tela estreita: o corredor e a estante ficam presos (sticky) durante a caminhada; depois a página rola pela estante
-  function caminho() { return titulo.offsetHeight * 0.9; }
+  function caminho() { return titulo.offsetHeight * 0.75; }
   function arruma() { lente.style.height = larga.matches ? "" : c2.offsetHeight + Math.round(caminho()) + 84 + "px"; }
   function solta() { [c1, c2, titulo].forEach(function (e) { e.removeAttribute("style"); }); atual = -1; arruma(); }
   if (larga.addEventListener) larga.addEventListener("change", function () { solta(); toca(); });
   function pintaEstreita(p) {
     var a = faixa(p, 0, 0.82), t = suave(faixa(p, 0.6, 0.86));
-    poe(c1, p > 0.9 ? 0 : 1, 1.02 * Math.pow(2.6, a * a * 0.4 + a * 0.6), 49.8 - 9 * suave(a), 54, 0);
+    poe(c1, p > 0.9 ? 0 : 1, 1.02 * Math.pow(2.4, a * a * 0.4 + a * 0.6), 50 - 30 * suave(a), 54, 0);
     c2.style.opacity = t; c2.style.visibility = t <= 0.001 ? "hidden" : "visible";
-    c2.style.transformOrigin = "50% 40svh"; c2.style.transform = t >= 1 ? "none" : "scale(" + (1.12 - 0.12 * t).toFixed(4) + ")";
-    c2.style.pointerEvents = t > 0.9 ? "auto" : "none";
+    c2.style.pointerEvents = t > 0.12 ? "auto" : "none"; // livro que se vê é livro que se toca
     titulo.style.opacity = 1 - faixa(p, 0.1, 0.35); titulo.style.visibility = p > 0.35 ? "hidden" : "visible";
   }
   function mede() {
@@ -48,7 +47,8 @@
   }
   function quadro() {
     if (entrando) { rodando = false; return; }
-    var d = alvo - atual; atual = Math.abs(d) < 0.0004 ? alvo : atual + d * 0.14;
+    // no celular o quadro segue o dedo, sem atraso; no computador, a câmera desliza
+    var d = alvo - atual; atual = !larga.matches || Math.abs(d) < 0.0004 ? alvo : atual + d * 0.14;
     pinta(atual);
     if (atual !== alvo) requestAnimationFrame(quadro); else rodando = false;
   }
@@ -83,9 +83,70 @@
     });
     a.addEventListener("click", function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return;
-      e.preventDefault(); e.stopPropagation(); entra(a);
+      e.preventDefault(); e.stopPropagation(); (larga.matches ? entra : entraCel)(a);
     });
+    // adianta a página assim que o dedo encosta
+    a.addEventListener("touchstart", function () { if (!larga.matches) adianta(a.href); }, { passive: true });
   });
+
+  var adiantadas = {};
+  function adianta(u) { if (adiantadas[u]) return; adiantadas[u] = 1; var l = document.createElement("link"); l.rel = "prefetch"; l.href = u; document.head.appendChild(l); }
+
+  // ----- celular: só o livro tocado se move (a estante fica parada), e a página cresce de dentro dele -----
+  var palco = null;
+  function levanta(a) {
+    var W = innerWidth, H = innerHeight, r = a.getBoundingClientRect(), capa = a.querySelector(".folha-capa"), b = a.querySelector("b");
+    var lw = Math.min(W * 0.66, 300), lh = lw * r.height / r.width, esc = r.width / lw, x = (W - lw) / 2 + lw * 0.06, y = (H - lh) / 2;
+    entrando = true;
+    palco = document.createElement("div"); palco.className = "abre"; palco.setAttribute("aria-hidden", "true");
+    palco.innerHTML = '<div class="ab-veu"></div><div class="ab-livro"><div class="ab-pag"></div></div><div class="ab-dest"><b></b></div>';
+    var liv = palco.children[1], dest = palco.children[2], c = capa.cloneNode(true), bb = c.querySelector("b");
+    dest.firstChild.textContent = b.textContent;
+    liv.style.cssText = "width:" + lw + "px;height:" + lh + "px;left:" + x + "px;top:" + y + "px";
+    bb.style.fontSize = parseFloat(getComputedStyle(b).fontSize) / esc + "px";
+    c.className = "ab-capa " + (/[abc]/.exec(a.className) || ["a"])[0];
+    var fundo = getComputedStyle(a.querySelector(".capa")), cc = c.querySelector(".capa");
+    cc.style.backgroundSize = fundo.backgroundSize; cc.style.backgroundPosition = fundo.backgroundPosition;
+    bb.style.color = getComputedStyle(b).color; bb.style.textShadow = getComputedStyle(b).textShadow;
+    liv.appendChild(c);
+    document.body.appendChild(palco);
+    return { veu: palco.firstChild, liv: liv, capa: c, dest: dest,
+      perto: "translate(0,0) scale(1)", longe: "translate(" + (r.left - x) + "px," + (r.top - y) + "px) scale(" + esc + ")",
+      fora: "inset(" + (y + 6) + "px " + (W - x - lw + 6) + "px " + (H - y - lh + 6) + "px " + (x + 6) + "px)" };
+  }
+  function baixa() { if (palco) { palco.remove(); palco = null; } animas.forEach(function (x) { x.cancel(); }); animas = []; entrando = false; }
+  var SOLTO = "cubic-bezier(.22,.8,.2,1)", FIRME = "cubic-bezier(.5,0,.15,1)";
+  function entraCel(a) {
+    if (entrando) return;
+    var rel = scrollY - sec.offsetTop, url = a.href, foi = false;
+    adianta(url);
+    var l = levanta(a);
+    function vai() {
+      if (foi) return;
+      foi = true;
+      try { sessionStorage.sfEstante = JSON.stringify({ p: a.pathname, rel: rel }); } catch (e) {}
+      location.href = url;
+    }
+    anima(l.veu, [{ opacity: 0 }, { opacity: 1 }], { duration: 320 });
+    anima(l.liv, [{ transform: l.longe }, { transform: l.perto }], { duration: 380, easing: SOLTO });
+    anima(l.capa, [{ transform: "rotateY(0deg)" }, { transform: "rotateY(-150deg)" }], { duration: 420, delay: 230, easing: FIRME });
+    anima(l.dest, [{ clipPath: l.fora, opacity: 0 }, { clipPath: l.fora, opacity: 1, offset: 0.25 }, { clipPath: "inset(0px 0px 0px 0px)", opacity: 1 }], { duration: 400, delay: 480, easing: FIRME }).onfinish = vai;
+    setTimeout(vai, 1400); // garantia
+  }
+  function saiCel(a, rel) {
+    baixa();
+    var fim = false;
+    scrollTo({ top: sec.offsetTop + rel, behavior: "instant" });
+    mede(); atual = alvo; pinta(atual);
+    var l = levanta(a);
+    function acaba() { if (fim) return; fim = true; baixa(); history.scrollRestoration = "auto"; atual = -1; toca(); a.focus({ preventScroll: true }); }
+    anima(l.dest, [{ clipPath: "inset(0px 0px 0px 0px)", opacity: 1 }, { clipPath: l.fora, opacity: 1, offset: 0.75 }, { clipPath: l.fora, opacity: 0 }], { duration: 420, delay: 120, easing: FIRME });
+    anima(l.capa, [{ transform: "rotateY(-150deg)" }, { transform: "rotateY(0deg)" }], { duration: 400, delay: 440, easing: FIRME });
+    anima(l.veu, [{ opacity: 1 }, { opacity: 0 }], { duration: 420, delay: 760 });
+    anima(l.liv, [{ transform: l.perto }, { transform: l.longe }], { duration: 420, delay: 760, easing: FIRME }).onfinish = acaba;
+    setTimeout(acaba, 1700); // garantia
+    palco.onclick = acaba;
+  }
 
   // deixa o livro pronto (página de dentro, capa e posições da câmera); serve para entrar e para voltar
   var livro = null, animas = [];
@@ -110,6 +171,7 @@
     return livro;
   }
   function desmonta() {
+    if (palco) baixa();
     if (!livro) return;
     animas.forEach(function (x) { x.cancel(); }); animas = [];
     livro.f.remove(); livro.a.classList.remove("aberto"); livro.a.querySelector(".estampa").style.aspectRatio = "";
@@ -185,13 +247,13 @@
     var fundo = larga.matches ? sec.offsetHeight - innerHeight : caminho();
     var b = hist && es && tomos.filter(function (x) { return x.pathname === es.p; })[0];
     try { sessionStorage.removeItem("sfEstante"); } catch (e) {}
-    if (b) { history.scrollRestoration = "manual"; sai(b, pg && pg.p === es.p ? pg.y : 0, es.rel); }
+    if (b) { history.scrollRestoration = "manual"; if (larga.matches) sai(b, pg && pg.p === es.p ? pg.y : 0, es.rel); else saiCel(b, es.rel); }
     else if (a && direto && !hist) {
       history.scrollRestoration = "manual";
       // leva à prateleira do livro
       var rel = fundo;
       if (!larga.matches) rel += Math.max(0, a.offsetTop + a.offsetHeight + a.offsetParent.offsetTop - innerHeight * 0.6);
-      sai(a, pg.y, rel);
+      if (larga.matches) sai(a, pg.y, rel); else saiCel(a, rel);
     }
     else if (guardada) { desmonta(); atual = -1; toca(); }
     else if (direto && !hist) addEventListener("load", function () { scrollTo(0, sec.offsetTop + fundo); });
