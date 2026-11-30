@@ -34,7 +34,7 @@ const textos = [
 <ol>
 <li>Peça a quem fez o contato o número da OAB, o estado da inscrição e o e-mail.</li>
 <li>Digite confirmadv.oab.org.br no navegador ou use o botão desta página. Evite links recebidos na conversa.</li>
-<li>Informe os três dados. O sistema envia um pedido de confirmação ao e-mail do advogado.</li>
+<li>Preencha os dados do advogado e o seu nome. O e-mail pedido é o que o profissional tem no CNA, e é para ele que vai o pedido de confirmação.</li>
 <li>Aguarde: o profissional tem até 5 minutos para responder.</li>
 </ol>
 <h2>Como ler o resultado</h2>
@@ -101,7 +101,7 @@ const textos = [
 <li>Pedido de pagamento por mensagem que você não esperava.</li>
 </ol>
 <h2>Antes de pagar</h2>
-<p>Ligue para o advogado pelo número que você já tinha e consulte o processo no site do tribunal. A OAB mantém o ConfirmADV: você informa a inscrição, o estado e o e-mail de quem fez o contato, e o sistema pede a confirmação ao próprio profissional.</p>
+<p>Ligue para o advogado pelo número que você já tinha e consulte o processo no site do tribunal. A OAB mantém o ConfirmADV: você informa a inscrição, o estado, o e-mail do profissional e o seu nome, e o sistema pede a confirmação ao próprio profissional.</p>
 <p class="acao-fonte"><a class="btn" href="https://confirmadv.oab.org.br" target="_blank" rel="noopener">Abrir o ConfirmADV da OAB</a></p>
 <p>O passo a passo está em <a href="artigo-confirmadv.html">como usar o ConfirmADV</a>.</p>
 <h2>Se você já pagou</h2>
