@@ -1,8 +1,5 @@
 // Página de destino para quem está no aeroporto (voo cancelado, atrasado, bagagem).
 import { cenaVoo } from "./3d/voo-cena.mjs";
-const ZAP_VOO = "https://wa.me/5571983387354?text=" +
-  encodeURIComponent("Olá, Dr. Renan. Vim pela página de voos: estou com problema no meu voo e gostaria de orientação.");
-
 const faqVoo = [
   ["Voo atrasado tem direito a indenização?",
    "O atraso, por si só, não garante indenização por dano moral: o STJ exige a prova de um prejuízo concreto, como perda de compromisso, de conexão ou longa espera sem assistência. Essa prova sai dos comprovantes reunidos ainda no aeroporto."],
@@ -21,12 +18,12 @@ export const voo = {
     "@context": "https://schema.org", "@type": "FAQPage",
     mainEntity: faqVoo.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
   },
-  corpo: ({ iconeZap }) => `
+  corpo: ({ ZAP, iconeZap }) => `
 <section class="cab-pagina"><div class="wrap">
   <p class="trilha"><a href="./">Início</a> / <a href="consumidor.html">Consumidor</a> / Voo cancelado</p>
   <h1>Voo cancelado ou atrasado? Veja o que fazer ainda no aeroporto</h1>
   <p>Os seus direitos começam a contar no balcão da companhia. O que você pede e guarda agora define o que poderá ser cobrado depois.</p>
-  <p><a class="btn" href="${ZAP_VOO}" target="_blank" rel="noopener">${iconeZap}Orientação pelo WhatsApp</a></p>
+  <p><a class="btn" href="${ZAP}" target="_blank" rel="noopener">${iconeZap}Orientação pelo WhatsApp</a></p>
 </div></section>
 ${cenaVoo}
 <section class="corpo"><div class="wrap"><div class="texto">
@@ -58,8 +55,8 @@ ${cenaVoo}
 
   <div class="destaque">
     <h2>Este conteúdo foi útil para você?</h2>
-    <p>Se a sua situação é parecida, entre em contato. Envie pelo WhatsApp uma foto do cartão de embarque e um resumo do que aconteceu. O atendimento é online, com sigilo profissional, para passageiros de qualquer cidade.</p>
-    <a class="btn" href="${ZAP_VOO}" target="_blank" rel="noopener">${iconeZap}Falar pelo WhatsApp</a>
+    <p>Se a sua situação é parecida, entre em contato. Envie pelo WhatsApp um resumo do que aconteceu. O atendimento é online, com sigilo profissional, para passageiros de qualquer cidade.</p>
+    <a class="btn" href="${ZAP}" target="_blank" rel="noopener">${iconeZap}Falar pelo WhatsApp</a>
   </div>
 
   <h2>Perguntas frequentes</h2>

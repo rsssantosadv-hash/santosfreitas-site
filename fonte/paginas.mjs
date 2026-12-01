@@ -200,7 +200,7 @@ const inicio = {
 <section id="como-funciona" class="secao"><div class="wrap">
   <h2>Como funciona o atendimento</h2>
   <ol class="passos">
-    <li><h3>Você conta o que aconteceu</h3><p>Pelo WhatsApp, com um resumo e os documentos que tiver: contrato, faturas, prints e protocolos.</p></li>
+    <li><h3>Você conta o que aconteceu</h3><p>Pelo WhatsApp, com um breve relato.</p></li>
     <li><h3>Análise do caso</h3><p>O Dr. Renan avalia os fatos e a documentação e explica, com clareza, os caminhos possíveis.</p></li>
     <li><h3>Contrato e acompanhamento</h3><p>Contrato e procuração assinados digitalmente. Você recebe notícias de cada etapa do processo.</p></li>
   </ol>
