@@ -14,6 +14,17 @@ const textos = [
 <h2>O aliciamento tem etapas</h2>
 <p>O aliciador costuma procurar a criança mais sozinha. Elogia, dá presentes dentro do jogo e leva a conversa para o privado. Depois pede segredo. A foto vem por último, e com ela a ameaça de mostrar tudo aos pais. Ceder não encerra a chantagem, e a culpa nunca é da criança.</p>
 <p>Uma frase ajuda a ensinar em casa: nenhum adulto de bem precisa de segredo com uma criança.</p>
+<h2>Os nomes que você vai ouvir</h2>
+<ul>
+<li><strong>Grooming:</strong> o aliciamento descrito acima. O crime existe na conversa, ainda que não haja encontro (ECA, art. 241-D).</li>
+<li><strong>Nude:</strong> foto íntima enviada por mensagem. Se a imagem de criança ou adolescente tem finalidade sexual, quem repassa pode responder pelo art. 241-A, e quem guarda, pelo art. 241-B.</li>
+<li><strong>Sextorsão:</strong> ameaça de divulgar a imagem para conseguir outra foto, um encontro ou dinheiro. Quando o objetivo é dinheiro, pode haver também extorsão (Código Penal, art. 158).</li>
+<li><strong>Cyberbullying:</strong> humilhação repetida em grupo, jogo ou rede social. É crime, com reclusão de dois a quatro anos e multa, se não houver crime mais grave (Código Penal, art. 146-A, parágrafo único).</li>
+<li><strong>Fraping:</strong> pegar o celular ou a conta de outra pessoa e postar como se fosse ela. Conforme o caso, pode haver invasão de dispositivo ou falsa identidade (Código Penal, arts. 154-A e 307).</li>
+<li><strong>Deepfake:</strong> montagem que troca rosto, corpo ou voz com inteligência artificial. A montagem sexual com criança ou adolescente é crime (ECA, art. 241-C).</li>
+<li><strong>Loot box:</strong> a caixa de recompensa dos jogos, comprada sem saber o que vem dentro.</li>
+</ul>
+<p>Se o autor é adolescente, a lei fala em ato infracional, com medida socioeducativa (ECA, arts. 103 e 112). Antes dos 12 anos, aplicam-se medidas de proteção (art. 105).</p>
 <h2>O que mudou em agosto de 2026</h2>
 <p>A Lei 15.487/2026, em vigor desde 7 de agosto, alterou os crimes do ECA. As penas novas só valem para fatos praticados a partir dessa data.</p>
 <ul>
@@ -45,7 +56,7 @@ const textos = [
 <li><a href="https://new.safernet.org.br/denuncie" target="_blank" rel="noopener">SaferNet Brasil</a>, para denunciar página ou perfil com violência sexual contra criança.</li>
 <li><a href="https://takeitdown.ncmec.org" target="_blank" rel="noopener">Take It Down</a>, para pedir a retirada de imagem íntima feita antes dos 18 anos. A imagem não é enviada: o site gera um código no próprio aparelho, e as plataformas participantes usam esse código para localizá-la.</li>
 </ul>`,
-    fontes: "ECA (Lei 8.069/1990), arts. 4º, 13, 70-B e 241-A a 241-D, com a redação da Lei 15.487/2026, na versão atualizada da Câmara dos Deputados; Lei 14.344/2022, art. 26; Lei 15.211/2025 (ECA Digital), arts. 9º, 18, 20, 24 e 29; ANPD, página do ECA Digital.",
+    fontes: "ECA (Lei 8.069/1990), arts. 4º, 70-B, 103, 105, 112 e 241-A a 241-E, com a redação da Lei 15.487/2026, na versão atualizada da Câmara dos Deputados; Código Penal, arts. 146-A, 154-A, 158 e 307; Lei 14.344/2022, art. 26; Lei 15.211/2025 (ECA Digital), arts. 9º, 18, 20, 24 e 29; ANPD, página do ECA Digital.",
   },
   {
     arquivo: "artigo-devolucao-em-dobro-tema-929.html", tipo: "Notícia", data: "2026-11-30", area: ["consumidor.html", "Consumidor"],
