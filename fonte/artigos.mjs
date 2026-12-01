@@ -3,6 +3,50 @@
 // tipo: "Notícia" (fato com data) ou "Artigo" (orientação). Só entra texto com fonte conferida.
 const textos = [
   {
+    arquivo: "artigo-eca-protecao-digital.html", tipo: "Artigo", data: "2026-12-01", area: ["familia.html", "Família"],
+    titulo: "Na tela não existe portão: o dever de quem cuida de crianças",
+    resumo: "O que o ECA e o ECA Digital exigem de famílias, escolas, clubes e igrejas, o que mudou em agosto de 2026 e onde pedir ajuda em todo o Brasil.",
+    corpo: `
+<p>No portão da escola, do clube ou da igreja, um adulto confere quem entra. Na tela não existe portão. Qualquer pessoa chega até a criança, com o nome e a idade que quiser inventar.</p>
+<h2>Quem tem o dever de proteger</h2>
+<p>O Estatuto da Criança e do Adolescente (ECA) divide esse dever entre a família, a comunidade, a sociedade e o poder público (art. 4º). Quem cuida de criança por cargo, função, ofício, ministério, profissão ou ocupação também responde pela comunicação ao Conselho Tutelar de suspeitas ou casos de crime contra ela (art. 70-B, parágrafo único). Entram aí professores, treinadores, monitores e líderes religiosos, inclusive os voluntários que exercem essa função.</p>
+<p>Basta a suspeita para comunicar o Conselho Tutelar. Deixar de comunicar à autoridade pública a prática de violência contra criança ou adolescente é crime, com detenção de seis meses a três anos (Lei 14.344/2022, art. 26).</p>
+<h2>O aliciamento tem etapas</h2>
+<p>O aliciador costuma procurar a criança mais sozinha. Elogia, dá presentes dentro do jogo e leva a conversa para o privado. Depois pede segredo. A foto vem por último, e com ela a ameaça de mostrar tudo aos pais. Ceder não encerra a chantagem, e a culpa nunca é da criança.</p>
+<p>Uma frase ajuda a ensinar em casa: nenhum adulto de bem precisa de segredo com uma criança.</p>
+<h2>O que mudou em agosto de 2026</h2>
+<p>A Lei 15.487/2026, em vigor desde 7 de agosto, alterou os crimes do ECA. As penas novas só valem para fatos praticados a partir dessa data.</p>
+<ul>
+<li>Aliciar, por qualquer meio, menor de 14 anos para ato libidinoso: reclusão de três a cinco anos e multa, com aumento quando o autor usa perfil falso, jogo online, rede social ou aplicativo de mensagens (art. 241-D).</li>
+<li>Divulgar imagem de violência sexual contra criança ou adolescente: reclusão de quatro a dez anos e multa (art. 241-A).</li>
+<li>Guardar ou pedir esse material: reclusão de três a seis anos e multa (art. 241-B).</li>
+<li>Montar imagem desse tipo, até com inteligência artificial: reclusão de três a cinco anos e multa (art. 241-C).</li>
+</ul>
+<h2>O que as plataformas já devem fazer</h2>
+<p>O ECA Digital (Lei 15.211/2025) vale desde 17 de março de 2026 para aplicativos, jogos e redes que crianças e adolescentes usam ou provavelmente vão usar. Para acesso a conteúdo proibido a menores de 18 anos, a declaração do usuário não basta como prova da idade (art. 9º). Nas redes sociais, a conta de quem tem até 16 anos fica ligada à de um responsável (art. 24), e os pais devem ter ferramentas para limitar o uso e as compras (art. 18). Nos jogos dirigidos a esse público ou que ele provavelmente vai acessar, a caixa de recompensa é proibida (art. 20).</p>
+<p>A vítima ou a família pode pedir à plataforma a retirada do conteúdo sem ordem do juiz (art. 29). O pedido precisa identificar o conteúdo e quem o faz. A Agência Nacional de Proteção de Dados (ANPD) fiscaliza a lei e recebe denúncias em sua página.</p>
+<h2>Sinais de atenção</h2>
+<p>Isolamento repentino, segredo com o celular, presente sem explicação, medo de uma pessoa ou de um lugar. Nas crianças pequenas, também o comportamento sexual que não combina com a idade e a volta a hábitos de quando eram menores. Um sinal sozinho não prova nada, mas merece atenção.</p>
+<h2>Se a criança contar</h2>
+<ol>
+<li>Pare o que está fazendo e ouça com calma.</li>
+<li>Diga que ela fez bem em contar.</li>
+<li>Não interrogue a criança nem procure o suspeito.</li>
+<li>Anote as palavras dela, com data e hora.</li>
+<li>Comunique o Conselho Tutelar e a família, se ela não estiver envolvida.</li>
+</ol>
+<p>Não apague a conversa. Anote o perfil e o endereço da página. Imagem íntima de criança não deve ser copiada nem repassada, nem para provar o crime. Leve o aparelho à polícia.</p>
+<h2>Onde pedir ajuda em qualquer cidade do país</h2>
+<ul>
+<li>190, se há risco imediato.</li>
+<li>Disque 100, que atende 24 horas.</li>
+<li>Conselho Tutelar do município onde a criança mora. A prefeitura informa o endereço e o plantão.</li>
+<li>Delegacia de polícia, de preferência a especializada em crianças e adolescentes, onde houver.</li>
+<li>SaferNet e Take It Down, para conteúdo publicado na internet.</li>
+</ul>`,
+    fontes: "ECA (Lei 8.069/1990), arts. 4º, 13, 70-B e 241-A a 241-D, com a redação da Lei 15.487/2026, na versão atualizada da Câmara dos Deputados; Lei 14.344/2022, art. 26; Lei 15.211/2025 (ECA Digital), arts. 9º, 18, 20, 24 e 29; ANPD, página do ECA Digital.",
+  },
+  {
     arquivo: "artigo-devolucao-em-dobro-tema-929.html", tipo: "Notícia", data: "2026-11-30", area: ["consumidor.html", "Consumidor"],
     titulo: "Cobrança indevida: STJ define quando a devolução é em dobro",
     resumo: "No Tema 929, o tribunal dispensou a prova de má-fé. Vale se a conduta do fornecedor contrariou a boa-fé objetiva.",
