@@ -63,13 +63,6 @@
     scrollTo({ top: sec.offsetTop + (larga.matches ? sec.offsetHeight - innerHeight : caminho()), behavior: "smooth" });
   });
 
-  // tela estreita: a lista com as explicações continua disponível
-  var lista = document.getElementById("areas"), bl = sec.querySelector(".ver-lista");
-  bl.addEventListener("click", function () {
-    var ab = lista.classList.toggle("aberta");
-    bl.setAttribute("aria-expanded", ab); bl.textContent = ab ? "Fechar a lista" : "Ver as áreas em lista";
-    if (ab) { sec.after(lista); lista.scrollIntoView({ behavior: "smooth" }); }
-  });
   var padrao = legenda.textContent;
   tomos.forEach(function (a, i) {
     function diz() { legenda.textContent = a.getAttribute("data-texto"); }
@@ -282,7 +275,7 @@
     var b = hist && es && tomos.filter(function (x) { return x.pathname === es.p; })[0];
     try { sessionStorage.removeItem("sfEstante"); } catch (e) {}
     if (b) { history.scrollRestoration = "manual"; if (larga.matches) sai(b, pg && pg.p === es.p ? pg.y : 0, es.rel); else saiCel(b, es.rel); }
-    else if (a && direto && !hist) {
+    else if (a && direto && !hist && es && es.p === a.pathname) {
       history.scrollRestoration = "manual";
       // leva à prateleira do livro
       var rel = fundo;
@@ -290,7 +283,6 @@
       if (larga.matches) sai(a, pg.y, rel); else saiCel(a, rel);
     }
     else if (guardada) { desmonta(); atual = -1; toca(); }
-    else if (direto && !hist) addEventListener("load", function () { scrollTo(0, sec.offsetTop + fundo); });
   }
   arruma(); volta(false);
   addEventListener("pageshow", function (e) { if (e.persisted) volta(true); });

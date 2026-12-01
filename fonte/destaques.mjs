@@ -13,7 +13,6 @@ const trechos = {
   "transito.html": ["desde a primeira notificação", "anote o prazo impresso na notificação", "não tem efeito suspensivo", "o valor é devolvido"],
   "cumprimento-de-sentenca.html": ["15 dias", "multa de 10% e honorários de 10%", "penhora", "multa diária"],
   "imobiliario-e-condominio.html": ["os limites do que a construtora pode reter", "prestar contas à assembleia todos os anos"],
-  "agendar.html": ["O escritório não pede senha, código de aplicativo, PIX ou pagamento por link"],
   "artigo-13-salario-imposto-de-renda.html": ["o imposto é zero", "A contribuição ao INSS continua a ser descontada", "confira a linha do IRRF"],
   "artigo-golpe-no-pix-med.html": ["até 80 dias da transferência", "Avise o banco assim que perceber o golpe"],
   "artigo-devolucao-em-dobro-tema-929.html": ["não depende da intenção de quem cobrou", "indício suficiente para o pedido em dobro", "engano justificável", "Protocolo, e-mail ou mensagem da reclamação"],

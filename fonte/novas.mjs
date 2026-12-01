@@ -178,3 +178,31 @@ export const execucao = pagina({
 <p>Também atendo quem ganhou o processo com outro advogado e precisa de ajuda na fase de cobrança.</p>`,
   ref: "Referências: Código de Processo Civil, arts. 513 a 538; Lei 9.099/95, art. 52.",
 });
+
+export const empresas = pagina({
+  arquivo: "empresas.html",
+  titulo: "Advogado para empresas: defesa trabalhista, consumo e compliance | Santos Freitas",
+  descricao: "Defesa do empregador na Justiça do Trabalho, defesa em ações de consumidores, compliance, contratos e cobrança para pequenas e médias empresas. Atendimento online em todo o Brasil.",
+  trilha: "Empresas", h1: "Advocacia para empresas",
+  lead: "Defesa do empregador e em ações de consumidores, compliance, contratos e cobrança para pequenas e médias empresas, com atendimento online em todo o país.",
+  miolo: `<h2>Como o escritório atende empresas</h2>
+<h3>A empresa foi processada por um cliente</h3>
+<p>Contestação, audiência e recurso em ações de consumo, sobretudo nos Juizados Especiais. A defesa se apoia no que a empresa registrou: pedido, conversas, termos de serviço e comprovantes de entrega.</p>
+<h3>Defesa do empregador</h3>
+<p>Contestação, audiência e recurso em reclamações trabalhistas, com conferência de ponto, recibos, advertências e verbas pagas. Antes do processo, orientação sobre contratação, aplicação de advertência, suspensão e justa causa, rescisão e acordo.</p>
+<h3>Compliance</h3>
+<p>Código de conduta, política de proteção de dados (LGPD), regras de atendimento ao consumidor e canal de denúncias. A empresa com Cipa deve incluir regras contra o assédio nas normas internas e fixar procedimento para receber e apurar denúncias, com garantia do anonimato (Lei 14.457/2022, art. 23).</p>
+<h3>Contratos e termos</h3>
+<p>Elaboração e revisão de contratos com clientes, fornecedores e locadores, para deixar claros prazos, garantias, multas e formas de rescisão.</p>
+<h3>Valores em aberto</h3>
+<p>Notificação, acordo e ação para cobrar clientes inadimplentes, e cumprimento de sentença quando já existe decisão favorável.</p>
+<h2>Recebeu uma citação ou intimação</h2>
+<p>Anote a data em que a empresa recebeu, separe os documentos do atendimento e não apague conversas. No Juizado, a empresa ré pode ser representada por preposto com carta de preposição e poderes para fazer acordo, sem necessidade de vínculo de emprego (Lei 9.099/95, art. 9º, § 4º). Na Justiça do Trabalho, o preposto deve conhecer os fatos e também não precisa ser empregado (CLT, art. 843, §§ 1º e 3º). A falta da empresa à audiência pode levar à revelia (CLT, art. 844).</p>
+<p>As citações podem chegar por meio eletrônico. Deixar de confirmar o recebimento no prazo, sem justa causa, pode gerar multa de até 5% do valor da causa (CPC, art. 246, § 1º-C).</p>`,
+  ref: "Referências: Lei 9.099/95, art. 9º, § 4º; CLT, arts. 843 e 844; Lei 14.457/2022, art. 23; Lei 13.709/2018 (LGPD); Código de Processo Civil, art. 246, § 1º-C.",
+  perguntas: [
+    ["O escritório atende empresas de outros estados?", "Sim, de forma online. Os processos são eletrônicos, e a reunião, a análise dos documentos e a assinatura do contrato podem ser feitas à distância."],
+    ["Que documentos devo separar?", "A citação ou a intimação, o contrato social, o pedido ou contrato com o cliente, as conversas, as notas fiscais e os comprovantes de entrega ou de execução do serviço. Na ação trabalhista, o contrato de trabalho, os controles de ponto, os recibos de pagamento, as advertências e os documentos da rescisão."],
+    ["O escritório também atende consumidores e trabalhadores. Isso impede a defesa da minha empresa?", "Antes de aceitar o caso, o escritório verifica se há conflito de interesses com cliente atual ou anterior. Se houver, o caso não é aceito."],
+  ],
+});

@@ -8,9 +8,8 @@ import { fileURLToPath } from "node:url";
 import { paginas as base } from "./paginas.mjs";
 import { privacidade } from "./privacidade.mjs";
 import { voo } from "./voo.mjs";
-import { agendar } from "./agendar.mjs";
 import { destaca } from "./destaques.mjs";
-import { artigos, ultimas } from "./artigos.mjs";
+import { artigos } from "./artigos.mjs";
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SAIDA = join(RAIZ, "docs");
@@ -19,8 +18,22 @@ const DOMINIO = "https://santosfreitas.adv.br";
 const GA_ID = "G-2WJN9183TT";
 const ARQ_EMAIL = join(dirname(fileURLToPath(import.meta.url)), "email.txt");
 const EMAIL = (process.env.SITE_EMAIL || (existsSync(ARQ_EMAIL) ? readFileSync(ARQ_EMAIL, "utf8") : "")).trim();
-const ZAP = "https://wa.me/5571983387354?text=" +
-  encodeURIComponent("Olá, Dr. Renan. Vim pelo site e gostaria de falar sobre um caso.");
+// Mensagem pronta do WhatsApp, com o assunto da página. Violência doméstica usa a genérica de propósito (a conversa pode ser vista por terceiro).
+const assuntos = {
+  "consumidor.html": "Vim pela página de direito do consumidor e gostaria de falar sobre um problema com uma empresa.",
+  "voo-cancelado.html": "Vim pela página de voos: estou com problema no meu voo e gostaria de orientação.",
+  "bancario.html": "Vim pela página de bancos e consignados e gostaria de falar sobre um problema com banco.",
+  "plano-de-saude.html": "Vim pela página de plano de saúde e gostaria de falar sobre um problema com o meu plano.",
+  "familia.html": "Vim pela página de família e gostaria de falar sobre um assunto de família.",
+  "penal.html": "Vim pela página de direito penal e gostaria de falar sobre um caso.",
+  "trabalhista.html": "Vim pela página trabalhista e gostaria de falar sobre um problema no trabalho.",
+  "transito.html": "Vim pela página de trânsito e gostaria de falar sobre uma multa ou a minha CNH.",
+  "cumprimento-de-sentenca.html": "Vim pela página de cumprimento de sentença: já tenho uma decisão e gostaria de falar sobre o recebimento.",
+  "imobiliario-e-condominio.html": "Vim pela página de imóveis e condomínio e gostaria de falar sobre um caso.",
+  "empresas.html": "Vim pela página para empresas e gostaria de falar sobre um assunto da minha empresa.",
+};
+const zapDe = (arquivo) => "https://wa.me/5571983387354?text=" + encodeURIComponent("Olá, Dr. Renan. " + (assuntos[arquivo] ||
+  (arquivo.startsWith("artigo-") ? "Li um artigo no site e gostaria de falar sobre um caso." : "Vim pelo site e gostaria de falar sobre um caso.")));
 
 const iconeZap = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3Z"/></svg>`;
 
@@ -40,12 +53,6 @@ const V_CSS = marca(CSS);
 const V_JS = versao("js/site.js");
 const V_COOKIES = versao("js/consentimento.js");
 
-const menu = [
-  ["consumidor.html", "Consumidor"],
-  ["voo-cancelado.html", "Voo cancelado"],
-  ["trabalhista.html", "Trabalhista"],
-  ["familia.html", "Família"],
-];
 const todasAreas = [
   ["consumidor.html", "Consumidor"],
   ["voo-cancelado.html", "Voo cancelado ou atrasado"],
@@ -58,9 +65,10 @@ const todasAreas = [
   ["transito.html", "Multas de trânsito"],
   ["cumprimento-de-sentenca.html", "Cumprimento de sentença"],
   ["imobiliario-e-condominio.html", "Imobiliário e condomínio"],
+  ["empresas.html", "Empresas"],
 ];
 
-const _pags = [...base.slice(0, -1), voo, ...artigos, agendar, privacidade(EMAIL)];
+const _pags = [...base.slice(0, -1), voo, ...artigos, privacidade(EMAIL)];
 const mapa = {
   arquivo: "mapa-do-site.html",
   titulo: "Mapa do site | Santos Freitas",
@@ -83,10 +91,17 @@ const folhas = `<svg class="folhas" viewBox="-18 -18 276 236" aria-hidden="true"
 const voltar = (c) => `<a class="${c}" href="./#areas" data-voltar><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12H5M11 6l-6 6 6 6"/></svg><span>Voltar</span></a>`;
 
 // Páginas internas: a marca no cabeçalho e o índice lateral, tirado dos próprios títulos.
-function acaba(html, arquivo) {
-  html = html.replace("<!--folhas-->", folhas).replace("<!--novidades-->", ultimas);
+function acaba(html, arquivo, ZAP) {
+  const area = todasAreas.some(([h]) => h === arquivo);
+  // contato logo abaixo do título (a página de voo já tem o seu)
+  if ((area || arquivo.startsWith("artigo-")) && arquivo !== "voo-cancelado.html")
+    html = html.replace(/(<section class="cab-pagina">[\s\S]*?)(<\/div><\/section>)/, (_, a, b) =>
+      a + '<p><a class="btn" href="' + ZAP + '" target="_blank" rel="noopener">' + iconeZap + "Falar pelo WhatsApp</a></p>\n" + b);
+  html = html.replace("<!--folhas-->", folhas);
   html = html.replace('<p class="trilha">', (x) => voltar("voltar") + x);
   html = html.replace('<section class="cab-pagina"><div class="wrap">', (x) => x + folhas);
+  if (area) html = html.replace(/(<section class="cab-pagina">[\s\S]*?)(<\/div><\/section>)/, (_, a, b) => a +
+    '<div class="confianca"><img src="img/renan-rosto.webp" alt="Renan Freitas, advogado" width="72" height="72"><p><b>Renan Freitas</b>Advogado, OAB/BA 77.567</p></div>\n' + b);
   if ((html.match(/class="corpo"/g) || []).length !== 1) return html;
   const ini = html.indexOf('<section class="corpo">');
   const fim = html.indexOf("</section>", ini);
@@ -99,8 +114,7 @@ function acaba(html, arquivo) {
   });
   if (itens.length >= 2 && arquivo !== "artigos.html") corpo = corpo.replace('<section class="corpo"><div class="wrap">', (x) =>
     x.replace('"wrap"', '"wrap com-indice"') + '<aside class="indice"><nav aria-label="Nesta página"><p>Nesta página</p>' +
-    itens.map(([i, t]) => `<a href="#${i}">${t}</a>`).join("") + "</nav>" +
-    (/calendar\.google/.test(html) ? "" : '<div class="agenda"><span>Prefere conversar por vídeo? Terças e quintas, das 14h às 17h (horário de Brasília).</span><a href="agendar.html">Agendar uma conversa</a></div>') + "</aside>");
+    itens.map(([i, t]) => `<a href="#${i}">${t}</a>`).join("") + "</nav></aside>");
   return html.slice(0, ini) + corpo + html.slice(fim);
 }
 
@@ -108,12 +122,12 @@ const PAINEL = `<button type="button" class="ac-abre" aria-expanded="false" aria
 <div id="ac-painel" class="ac-painel" role="dialog" aria-labelledby="ac-tit" hidden><div class="ac-topo"><h2 id="ac-tit">Acessibilidade</h2><button type="button" data-ac="fecha" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="ac-texto" role="group" aria-label="Tamanho do texto"><button type="button" data-ac="menos" aria-label="Diminuir o texto">A−</button><span class="ac-tam">100%</span><button type="button" data-ac="mais" aria-label="Aumentar o texto">A+</button></div><button type="button" data-ac="contraste" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18Z" fill="currentColor"/></svg><span>Alto contraste</span></button><button type="button" data-ac="leitura" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Leitura facilitada</span></button><button type="button" data-ac="links" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.7L12 7M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.7 5.7L12 17"/></svg><span>Destacar links</span></button><button type="button" data-ac="parado" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg><span>Parar animações</span></button><button type="button" data-ac="ouvir" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10H4ZM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg><span>Ouvir a página</span></button><button type="button" data-ac="libras"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V6.5a1.5 1.5 0 0 1 3 0V11M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V12M16 9.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1.5a6 6 0 0 1-4.6-2.2L4 15.2a1.6 1.6 0 0 1 2.4-2L8 14.6"/></svg><span>Libras (VLibras)</span></button><button type="button" class="ac-limpa" data-ac="limpa">Desfazer ajustes</button><p class="ac-aviso" role="status"></p></div>`;
 
 function layout(p) {
+  const ZAP = zapDe(p.arquivo);
   const url = p.arquivo === "index.html" ? DOMINIO + "/" : `${DOMINIO}/${p.arquivo}`;
   const cur = (h) => (h === p.arquivo ? ' aria-current="page"' : "");
   const lista = todasAreas.map(([h, t]) => `<a href="${h}"${cur(h)}>${t}</a>`).join("");
-  const nav = menu.map(([h, t]) => `<a href="${h}"${cur(h)}>${t}</a>`).join("") +
-    `<details class="sub"><summary>Todas as áreas</summary><div class="sub-lista">${lista}</div></details>` +
-    `<a href="./#como-funciona">Como funciona</a><a href="artigos.html"${cur("artigos.html")}>Artigos</a><a href="agendar.html"${cur("agendar.html")}>Agendar</a>`;
+  const nav = `<details class="sub"><summary>Áreas de atuação</summary><div class="sub-lista">${lista}</div></details>` +
+    `<a href="empresas.html"${cur("empresas.html")}>Empresas</a><a href="artigos.html"${cur("artigos.html")}>Artigos</a>`;
   const linhaEmail = EMAIL ? `<br>E-mail: <a href="mailto:${EMAIL}">${EMAIL}</a>` : "";
   return `<!doctype html>
 <html lang="pt-BR"${GA_ID ? ` data-ga="${GA_ID}"` : ""}>
@@ -143,25 +157,24 @@ ${p.schema ? `<script type="application/ld+json">${JSON.stringify(p.schema)}</sc
   <a class="marca" href="./"><img src="img/marca.png" alt="" width="76" height="64"><div><b>Santos Freitas</b><span>Advocacia e Consultoria</span></div></a>
   <i class="fio" aria-hidden="true"></i>
   <nav class="menu" aria-label="Principal">${nav}</nav>
-  <details class="menu-cel"><summary aria-label="Abrir menu"><span></span><span></span><span></span></summary><nav aria-label="Menu do celular">${lista}<a href="./#como-funciona">Como funciona</a><a href="artigos.html">Notícias e artigos</a><a href="agendar.html">Agendar</a><a href="privacidade.html">Privacidade</a></nav></details>
+  <details class="menu-cel"><summary aria-label="Abrir menu"><span></span><span></span><span></span></summary><nav aria-label="Menu do celular">${lista}<a href="./#como-funciona">Como funciona</a><a href="artigos.html">Notícias e artigos</a><a href="privacidade.html">Privacidade</a></nav></details>
   <a class="btn" href="${ZAP}" target="_blank" rel="noopener">${iconeZap}WhatsApp</a>
 </div></header>
 <main id="conteudo" tabindex="-1">
-${destaca(acaba(p.corpo({ ZAP, iconeZap }), p.arquivo), p.arquivo)}
+${destaca(acaba(p.corpo({ ZAP, iconeZap }), p.arquivo, ZAP), p.arquivo)}
 <section class="chamada"><div class="wrap">
   <div>
   <h2>Este conteúdo fez sentido para você?</h2>
   <p>Se a sua situação é parecida com o que leu aqui, entre em contato pelo WhatsApp com um breve relato. O atendimento é online, com sigilo profissional.</p>
-  <div class="botoes"><a class="btn" href="${ZAP}" target="_blank" rel="noopener">${iconeZap}Conversar pelo WhatsApp</a>
-  <a class="btn btn-claro" href="agendar.html">Agendar uma conversa</a>
-  <a class="btn btn-claro" href="https://www.instagram.com/renansfreitas.adv/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Siga no Instagram</a></div>
+  <div class="botoes"><a class="btn" href="${ZAP}" target="_blank" rel="noopener">${iconeZap}Conversar pelo WhatsApp</a></div>
   </div>
 </div></section>
+${p.depois || ""}
 </main>
 <footer class="rodape"><div class="wrap">
   <div><a class="logo-rodape" href="./"><img src="img/marca.png" alt="" width="240" height="200" loading="lazy"><b>Santos Freitas</b><span>Advocacia e Consultoria</span></a><br><strong>Renan da Silva Santos Freitas</strong><br>Advogado, OAB/BA 77.567<br>Atendimento online em todo o Brasil. Presencial com hora marcada em Salvador e Região Metropolitana.</div>
-  <div>WhatsApp: <a href="${ZAP}" target="_blank" rel="noopener">(71) 98338-7354</a>${linhaEmail}<br>Instagram: <a href="https://www.instagram.com/renansfreitas.adv/" target="_blank" rel="noopener">@renansfreitas.adv</a><br>Confira a identidade do advogado: <a href="https://confirmadv.oab.org.br" target="_blank" rel="noopener">ConfirmADV (OAB)</a></div>
-  <nav class="mapa-rodape" aria-label="Mapa do site"><a href="./">Início</a>${todasAreas.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}<a href="./#como-funciona">Como funciona</a><a href="artigos.html">Notícias e artigos</a><a href="agendar.html">Agendar uma conversa</a><a href="privacidade.html">Política de Privacidade</a><a href="mapa-do-site.html">Mapa do site</a></nav>
+  <div><strong class="canais">Canais oficiais</strong><br>Site: <a href="./">santosfreitas.adv.br</a><br>WhatsApp: <a href="${ZAP}" target="_blank" rel="noopener">(71) 98338-7354</a>${linhaEmail}<br>Instagram: <a href="https://www.instagram.com/renansfreitas.adv/" target="_blank" rel="noopener">@renansfreitas.adv</a><br>Confira a identidade do advogado: <a href="https://confirmadv.oab.org.br" target="_blank" rel="noopener">ConfirmADV (OAB)</a><br>Desconfie de contato em nome do escritório por outro número ou endereço.</div>
+  <nav class="mapa-rodape" aria-label="Mapa do site"><a href="./">Início</a>${todasAreas.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}<a href="./#como-funciona">Como funciona</a><a href="artigos.html">Notícias e artigos</a><a href="privacidade.html">Política de Privacidade</a><a href="mapa-do-site.html">Mapa do site</a></nav>
   <p class="aviso"> Conteúdo de caráter informativo, conforme o Provimento 205/2021 do Conselho Federal da OAB. Cada caso depende de análise individual dos fatos e documentos.</p>
 </div></footer>
 ${PAINEL}
@@ -170,7 +183,7 @@ ${PAINEL}
 <script src="js/consentimento.js${V_COOKIES}" defer></script>
 ${[...(p.js || [])].map((s) => `<script src="${s}${versao(s)}" defer${s === "js/biblioteca.js" ? ' blocking="render"' : ""}></script>`).join("\n")}
 ${p.arquivo === "index.html" ? "" : voltar("voltar voltar-fixo")}
-<a class="zap-flutuante" href="${ZAP}" target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp">${iconeZap}</a>
+<a class="zap-flutuante" href="${ZAP}" target="_blank" rel="noopener" aria-label="Conte o que aconteceu: falar com o advogado no WhatsApp">${iconeZap}<span>Conte o que aconteceu</span></a>
 </body>
 </html>
 `;

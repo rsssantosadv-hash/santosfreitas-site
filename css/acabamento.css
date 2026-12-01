@@ -40,7 +40,6 @@ details.sub,details.sub:last-of-type{border:0;padding:0}
 .topo .btn svg{width:18px;height:18px}
 .menu-cel[open] summary::after{content:none}
 .menu-cel nav{top:96px;max-height:calc(100dvh - 96px)}
-@media (max-width:1460px){.menu>a[href$="#como-funciona"]{display:none}}
 @media (max-width:1180px){.menu{display:none}.menu-cel{display:block;margin-left:auto}}
 @media (min-width:861px) and (max-width:1180px){.menu-cel{order:3;margin-left:0}.topo .btn{margin-left:auto}}
 @media (max-width:860px){
@@ -202,9 +201,6 @@ details.sub,details.sub:last-of-type{border:0;padding:0}
 .indice a{display:block;padding:.45rem 0;line-height:1.4;color:var(--tinta-2);text-decoration:none}
 .indice a:hover{color:var(--marinho);text-decoration:underline}
 .indice a[aria-current]{color:var(--marinho);font-weight:700}
-.indice .agenda{margin-top:1.4rem;padding:1.3rem;background:var(--azul);color:var(--marinho)}
-.indice .agenda span{display:block;line-height:1.45;margin-bottom:.7rem}
-.indice .agenda a{color:var(--marinho);font-weight:700;text-decoration:underline;padding:0}
 @media (max-width:1060px){
   .corpo .wrap.com-indice{display:block}
   .indice{display:none}
@@ -310,8 +306,7 @@ details[open]>p{animation:surgeIn .35s ease}
 /* ===== passeio pela biblioteca ===== */
 .passeio{display:none}
 @media (min-width:1000px){
-  .vivo .so-lista{display:none}
-  .vivo .passeio{display:block;position:relative;height:400vh;background:#0A1322}
+  .vivo .passeio{display:block;position:relative;height:220vh;background:#0A1322}
   .passeio.entrando{z-index:50}
   .palco-bib{position:sticky;top:0;height:100vh;overflow:hidden;background:#0A1322}
   .lente{position:absolute;inset:0}
@@ -383,8 +378,6 @@ body:has(.cookies) .voltar-fixo{display:none}
 /* ===== passeio no celular: estante em pé, dois livros por prateleira ===== */
 .cornija,.pe-estante{display:none}
 @media (max-width:999px){
-  .vivo .so-lista{display:none}
-  .vivo .so-lista.aberta{display:block}
   .vivo .passeio{display:block;position:relative;background:#0A1322;overflow-x:clip}
   .vivo .passeio.entrando{z-index:50;overflow:visible}
   .palco-bib,.lente{display:grid;grid-template-columns:100%}
@@ -508,7 +501,6 @@ main:focus{outline:none}
 .ac-contraste body :is(*)::before,.ac-contraste body :is(*)::after{background-image:none!important}
 .ac-contraste .sobre picture::before,.ac-contraste .sobre picture::after{display:none}
 .ac-contraste .passeio{display:none!important}
-.ac-contraste .so-lista{display:block!important}
 
 /* texto grande: o menu vira o botão de abrir, a marca mantém o tamanho do quadro */
 .ac-grande .menu{display:none}
@@ -605,3 +597,43 @@ main:focus{outline:none}
   .tomo{z-index:1}
 }
 .ac-parado .prat{opacity:0}
+
+/* ===== WhatsApp sempre à mão (01/12): botão verde no canto inferior direito, em toda página; o aviso de cookies fica acima dele ===== */
+.zap-flutuante,body:has(.cookies) .zap-flutuante{display:inline-flex;align-items:center;justify-content:center;z-index:65;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:54px;height:54px;background:#1DA851;box-shadow:0 0 0 3px #fff,0 12px 28px rgba(0,0,0,.38)}
+.zap-flutuante:hover,.zap-flutuante:focus-visible{background:#168A42}
+.zap-flutuante svg{width:29px;height:29px}
+/* mensagem ao lado e brilho por trás (sombra: não cobre o verde) */
+.zap-flutuante span{position:absolute;right:calc(100% + 12px);top:50%;transform:translateY(-50%);white-space:nowrap;background:#fff;color:var(--marinho);font-size:.75rem;font-weight:700;line-height:1;padding:.5rem .7rem;border-radius:999px;box-shadow:0 0 0 1px rgba(20,32,58,.1),0 0 26px 4px rgba(37,211,102,.42),0 10px 24px rgba(0,0,0,.28);transition:opacity .3s ease,visibility .3s}
+.zap-flutuante::before{content:"";position:absolute;inset:-3px;border-radius:50%;pointer-events:none;box-shadow:0 0 18px 6px rgba(37,211,102,.75),0 0 48px 17px rgba(37,211,102,.42);opacity:.8}
+.vivo .zap-flutuante::before{animation:brilhoZap 3s ease-in-out infinite}
+/* uma tremida curta a cada 7 segundos (não roda com "Parar animações" nem com movimento reduzido no aparelho) */
+.vivo .zap-flutuante{animation:tremeZap 7s linear infinite}
+.vivo .zap-flutuante svg{animation:giraZap 7s linear infinite}
+.vivo .zap-flutuante:hover,.vivo .zap-flutuante:hover svg{animation-play-state:paused}
+@keyframes tremeZap{0%,92%,100%{transform:none}93%,96%,99%{transform:translateX(-3px)}94.5%,97.5%{transform:translateX(3px)}}
+@keyframes giraZap{0%,92%,100%{transform:none}93%,96%,99%{transform:rotate(-12deg)}94.5%,97.5%{transform:rotate(12deg)}}
+@keyframes brilhoZap{0%,100%{opacity:.5}50%{opacity:1}}
+@media (max-width:860px){.zap-flutuante.desceu span{opacity:0;visibility:hidden}}
+@media (max-width:860px){.zap-flutuante span{font-size:.72rem;padding:.48rem .65rem}}
+.cookies{bottom:92px}
+@media (max-width:860px){
+  .cookies{left:12px;right:12px;padding:.7rem 14px;gap:.5rem;font-size:.82rem;bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+  .rodape{padding-bottom:104px}
+  .ac-painel{bottom:100px;max-height:calc(100dvh - 124px)}
+  .menu-cel nav{padding-bottom:104px}
+}
+
+/* faixa de confiança sob o botão das páginas de área (01/12) */
+.confianca{display:flex;gap:1rem;align-items:center;margin-top:1.6rem;max-width:620px}
+.confianca img{display:block;flex:none;max-width:none;width:72px;height:72px;object-fit:cover;border-radius:50%;border:2px solid var(--acento)}
+.cab-pagina .confianca p{margin:0;font-size:.92rem;line-height:1.5;color:#CFD8E6}
+.confianca b{display:block;color:#fff}
+
+/* cabeçalho mais limpo (01/12): três itens e o WhatsApp */
+.menu{gap:clamp(1.6rem,2.6vw,2.6rem)}
+
+/* celular: caminho curto até o WhatsApp (01/12) */
+@media (max-width:860px){
+  .voltar-fixo{display:none}
+  .folha-areas li span{display:none}
+}

@@ -28,7 +28,7 @@
   function aviso() {
     var d = document.createElement("div");
     d.className = "cookies"; d.setAttribute("role", "region"); d.setAttribute("aria-label", "Cookies");
-    d.innerHTML = '<p>Usamos cookies de estatística (Google Analytics) para saber quantas pessoas visitam o site, de onde vêm e se um anúncio nosso gerou contato. Não fazemos anúncio personalizado. <a href="privacidade.html">Saiba mais</a>.</p>' +
+    d.innerHTML = '<p>Cookies do Google Analytics medem as visitas, a origem e se um anúncio gerou contato. Sem anúncio personalizado. <a href="privacidade.html">Saiba mais</a>.</p>' +
       '<div><button type="button" data-v="nao" class="btn btn-claro">Recusar</button><button type="button" data-v="sim" class="btn">Aceitar</button></div>';
     d.addEventListener("click", function (e) {
       var v = e.target.getAttribute("data-v"); if (!v) return;

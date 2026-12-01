@@ -92,3 +92,11 @@ if (window.top === window) (function () {
   mede(); addEventListener("resize", mede); addEventListener("load", mede);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(mede);
 })();
+
+// No celular, a mensagem ao lado do WhatsApp se recolhe na leitura; o botão fica.
+(function () {
+  var z = document.querySelector(".zap-flutuante");
+  if (!z) return;
+  function ve() { z.classList.toggle("desceu", scrollY > 420); }
+  addEventListener("scroll", ve, { passive: true }); ve();
+})();

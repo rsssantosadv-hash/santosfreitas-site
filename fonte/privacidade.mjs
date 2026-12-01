@@ -16,11 +16,9 @@ export const privacidade = (email) => ({
   <h2>O que o site coleta</h2>
   <p>A navegação no site não exige cadastro. Sem a sua autorização no aviso de cookies, nenhum cookie de estatística ou de medição de anúncio é usado. O serviço de hospedagem registra, por segurança, dados técnicos de acesso, como o endereço IP e o navegador utilizado.</p>
 
-  <h2>Agendamento de conversa</h2>
-  <p>Na página <a href="agendar.html">Agendar uma conversa</a>, a marcação é feita na agenda do escritório, pela ferramenta de agendamento do Google Agenda. Para reservar um horário são pedidos <strong>nome, e-mail, telefone e o assunto</strong>, e é oferecido um campo opcional para um resumo breve do que aconteceu.</p>
-  <p>Esses dados são usados apenas para confirmar o horário, enviar o link da videochamada e preparar o atendimento. Ficam registrados na agenda e na caixa de e-mail do escritório, protegidos pelo sigilo profissional do advogado (Lei 8.906/94, art. 7º, II e XIX), e não são usados para publicidade nem repassados a terceiros.</p>
-  <p>O formulário não pede e não deve receber senha, dado bancário, número de documento ou informação de saúde. Se você enviar um desses dados por engano, avise pelo WhatsApp do escritório para que seja apagado.</p>
-  <p>Marcações que não resultem em contratação são descartadas depois de concluído o atendimento, salvo quando houver obrigação legal de manter o registro.</p>
+  <h2>Agendamentos anteriores</h2>
+  <p>O site não oferece mais agendamento online. Os dados de quem reservou horário pela agenda do escritório (nome, e-mail, telefone, assunto e o resumo opcional) são usados apenas para esse atendimento, ficam registrados na agenda e na caixa de e-mail do escritório, protegidos pelo sigilo profissional do advogado (Lei 8.906/94, art. 7º, II e XIX), e não são usados para publicidade nem repassados a terceiros. Marcações que não resultem em contratação são descartadas depois de concluído o atendimento, salvo quando houver obrigação legal de manter o registro.</p>
+
   <h2>Cookies de estatística e medição de anúncios</h2>
   <p>Somente se você clicar em Aceitar no aviso de cookies, o site usa o Google Analytics para medir visitas de forma agregada: quantas pessoas acessaram, de qual cidade ou estado, por qual página e de qual origem (busca, Instagram, link direto). Com a mesma autorização, o Google Ads recebe a informação de que um clique em anúncio do escritório resultou em visita ou em clique no botão do WhatsApp. O conteúdo da conversa, o nome e o telefone não são enviados. Não há anúncio personalizado nem remarketing, que é a exibição de anúncios a quem já visitou o site. Se você recusar, nada disso é registrado. Para mudar a escolha, apague os dados deste site no seu navegador.</p>
 
@@ -37,6 +35,6 @@ export const privacidade = (email) => ({
   <h2>Seus direitos</h2>
   <p>A Lei Geral de Proteção de Dados (Lei 13.709/2018, art. 18) garante a você, entre outros direitos, confirmar se tratamos seus dados, acessá-los, corrigi-los e pedir a eliminação daqueles que não precisem ser mantidos por obrigação legal.${email ? ` Para exercer esses direitos, escreva para <a href="mailto:${email}">${email}</a>.` : ""}</p>
 
-  <p class="lei">Última atualização: novembro de 2026.</p>
+  <p class="lei">Última atualização: dezembro de 2026.</p>
 </div></div></section>`,
 });
