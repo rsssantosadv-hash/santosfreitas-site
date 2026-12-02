@@ -637,3 +637,9 @@ main:focus{outline:none}
   .voltar-fixo{display:none}
   .folha-areas li span{display:none}
 }
+
+/* botão discreto para a área restrita (painel da equipe) */
+.btn-painel{flex:none;display:inline-flex;align-items:center;gap:.45rem;white-space:nowrap;font-size:.85rem;font-weight:600;color:#E6EAF2;text-decoration:none;border:1px solid rgba(227,184,119,.55);border-radius:999px;padding:.45rem .9rem;margin-left:.4rem}
+.btn-painel svg{width:16px;height:16px}
+.btn-painel:hover,.btn-painel:focus-visible{border-color:#E3B877;color:#fff}
+@media (max-width:860px){.btn-painel{display:none}}

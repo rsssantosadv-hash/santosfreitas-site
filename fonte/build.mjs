@@ -147,7 +147,8 @@ ${p.schema ? `<script type="application/ld+json">${JSON.stringify(p.schema)}</sc
   <a class="marca" href="./"><img src="img/marca.png" alt="" width="76" height="64"><div><b>Santos Freitas</b><span>Advocacia e Consultoria</span></div></a>
   <i class="fio" aria-hidden="true"></i>
   <nav class="menu" aria-label="Principal">${nav}</nav>
-  <details class="menu-cel"><summary aria-label="Abrir menu"><span></span><span></span><span></span></summary><nav aria-label="Menu do celular">${lista}<a href="./#como-funciona">Como funciona</a><a href="artigos.html">Notícias e artigos</a><a href="privacidade.html">Privacidade</a></nav></details>
+  <details class="menu-cel"><summary aria-label="Abrir menu"><span></span><span></span><span></span></summary><nav aria-label="Menu do celular">${lista}<a href="./#como-funciona">Como funciona</a><a href="artigos.html">Notícias e artigos</a><a href="privacidade.html">Privacidade</a><a href="https://painel.santosfreitas.adv.br" rel="nofollow">Área do escritório</a></nav></details>
+  <a class="btn-painel" href="https://painel.santosfreitas.adv.br" rel="nofollow" title="Acesso restrito à equipe do escritório"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Área do escritório</a>
   <a class="btn" href="${ZAP}" target="_blank" rel="noopener">${iconeZap}WhatsApp</a>
 </div></header>
 <main id="conteudo" tabindex="-1">
@@ -164,7 +165,7 @@ ${p.depois || ""}
 <footer class="rodape"><div class="wrap">
   <div><a class="logo-rodape" href="./"><img src="img/marca.png" alt="" width="240" height="200" loading="lazy"><b>Santos Freitas</b><span>Advocacia e Consultoria</span></a><br><strong>Renan da Silva Santos Freitas</strong><br>Advogado, OAB/BA 77.567<br>Atendimento online em todo o Brasil. Presencial com hora marcada em Salvador e Região Metropolitana.</div>
   <div><strong class="canais">Canais oficiais</strong><br>Site: <a href="./">santosfreitas.adv.br</a><br>WhatsApp: <a href="${ZAP}" target="_blank" rel="noopener">(71) 98338-7354</a>${linhaEmail}<br>Instagram: <a href="https://www.instagram.com/renansfreitas.adv/" target="_blank" rel="noopener">@renansfreitas.adv</a><br>Confira a identidade do advogado: <a href="https://confirmadv.oab.org.br" target="_blank" rel="noopener">ConfirmADV (OAB)</a><br>Desconfie de contato em nome do escritório por outro número ou endereço.</div>
-  <nav class="mapa-rodape" aria-label="Mapa do site"><a href="./">Início</a>${todasAreas.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}<a href="./#como-funciona">Como funciona</a><a href="artigos.html">Notícias e artigos</a><a href="privacidade.html">Política de Privacidade</a><a href="mapa-do-site.html">Mapa do site</a></nav>
+  <nav class="mapa-rodape" aria-label="Mapa do site"><a href="./">Início</a>${todasAreas.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}<a href="./#como-funciona">Como funciona</a><a href="artigos.html">Notícias e artigos</a><a href="privacidade.html">Política de Privacidade</a><a href="mapa-do-site.html">Mapa do site</a><a href="https://painel.santosfreitas.adv.br" rel="nofollow">Área do escritório</a></nav>
   <p class="aviso"> Conteúdo de caráter informativo, conforme o Provimento 205/2021 do Conselho Federal da OAB. Cada caso depende de análise individual dos fatos e documentos.</p>
 </div></footer>
 ${PAINEL}
