@@ -3,6 +3,69 @@
 // tipo: "Notícia" (fato com data) ou "Artigo" (orientação). Só entra texto com fonte conferida.
 const textos = [
   {
+    arquivo: "artigo-assedio-moral-no-trabalho.html", tipo: "Artigo", data: "2026-12-02", area: ["trabalhista.html", "Trabalhista"],
+    titulo: "Sem tarefa, sem sistema, sem grupo: quando o trabalho vira assédio",
+    resumo: "Os tipos de abuso que a Justiça do Trabalho reconhece, o que a lei garante a quem sofre e como reunir a prova sem se expor.",
+    corpo: `
+<p>Primeiro some o acesso ao sistema. Depois a funcionária sai do grupo de mensagens da equipe. As tarefas dela passam para outra pessoa, e ela fica o expediente inteiro diante de um computador que não abre. Quando reclama, ouve que está sendo insubordinada. Semanas depois, chega ao posto de saúde com uma crise de ansiedade e sai de lá com atestado.</p>
+<p>A cena é comum, e cada etapa dela tem nome no direito do trabalho.</p>
+<h2>O que é assédio moral</h2>
+<p>Nenhuma lei federal define o assédio moral no emprego privado. A Justiça do Trabalho o reconhece a partir da Constituição, que protege a dignidade da pessoa (art. 1º, III), a honra e a intimidade (art. 5º, X), e da CLT, que trata do dano extrapatrimonial nos arts. 223-A a 223-G. Os tribunais costumam procurar três elementos: conduta abusiva, repetição ao longo do tempo e ofensa à dignidade ou à saúde de quem trabalha.</p>
+<p>Um ato isolado e grave, como uma humilhação diante dos colegas, também pode gerar indenização por dano moral, ainda que não se repita.</p>
+<h2>Quem pratica</h2>
+<ul>
+<li><strong>De cima para baixo:</strong> do chefe contra o subordinado. É a forma que mais aparece nos processos trabalhistas.</li>
+<li><strong>De baixo para cima:</strong> de subordinados contra quem chefia, por exemplo com boicote combinado.</li>
+<li><strong>Entre colegas:</strong> do mesmo nível, com apelidos, exclusão e boatos.</li>
+<li><strong>Misto:</strong> a pessoa é atacada ao mesmo tempo pela chefia e pelos colegas.</li>
+</ul>
+<p>Em todos os casos a empresa responde pelo que seus empregados e prepostos fazem no trabalho, ainda que não tenha culpa (Código Civil, arts. 932, III, e 933). Se a chefia sabe do assédio entre colegas e não age, a omissão pesa contra a empresa.</p>
+<h2>Os abusos que a Justiça do Trabalho reconhece</h2>
+<p><strong>Ócio forçado.</strong> Tirar as tarefas e deixar a pessoa sem nada para fazer, à vista de todos, a chamada geladeira. O Tribunal Superior do Trabalho (TST) tem condenado empresas por essa prática, e quanto mais tempo dura o esvaziamento, maior tende a ser a indenização.</p>
+<p><strong>Isolamento.</strong> Excluir de reuniões, do e-mail, do sistema e dos grupos de mensagens; proibir colegas de conversar com a pessoa; mudá-la de sala sem motivo.</p>
+<p><strong>Rigor excessivo e ameaça.</strong> Advertência por qualquer coisa, grito, cobrança em público, ameaça diária de demissão. A CLT autoriza o empregado a considerar o contrato rescindido quando é tratado com rigor excessivo (art. 483, b).</p>
+<p><strong>Ordem fora do contrato.</strong> Exigir serviço alheio à função, contrário aos bons costumes ou superior às forças do empregado (art. 483, a). Mandar a funcionária resolver um conflito pessoal da chefia com terceiros e chamar a recusa de insubordinação é um exemplo.</p>
+<p><strong>Acusação sem prova.</strong> Acusar de furto, desvio ou desonestidade sem apuração séria. Qualquer pessoa pode registrar ocorrência, mas a acusação leviana ofende a honra e gera dever de indenizar (Código Civil, arts. 186 e 187). Ofender a honra e a boa fama do empregado também autoriza a rescisão indireta (CLT, art. 483, e). Se a empresa aplica justa causa por improbidade e não a prova, o TST fixou em recurso repetitivo que o dano moral é presumido (Tema 62, julgado em 2025).</p>
+<p><strong>Assédio pela forma de gestão.</strong> Metas impossíveis, ranking no mural, prenda vexatória para quem não bate a meta, controle das idas ao banheiro. Aqui o abuso vem do método de trabalho, e por isso atinge a equipe inteira.</p>
+<p><strong>Assédio sexual.</strong> Constranger alguém para obter vantagem sexual, valendo-se da posição de chefe, é crime (Código Penal, art. 216-A). Ato libidinoso sem consentimento, como toque ou beijo forçado, é importunação sexual (art. 215-A). Cantada insistente de colega, comentário sobre o corpo e convite com ameaça velada podem não chegar a crime, mas geram indenização e rescisão indireta.</p>
+<p><strong>Discriminação.</strong> A Lei 9.029/1995 proíbe prática discriminatória por sexo, origem, raça, cor, estado civil, situação familiar, deficiência ou idade, entre outros motivos (art. 1º). Na dispensa discriminatória, o empregado escolhe entre a reintegração, com os salários do período afastado, e o pagamento em dobro desse período, além do dano moral (art. 4º). O TST presume discriminatória a dispensa de quem tem HIV ou outra doença grave que cause estigma ou preconceito (Súmula 443).</p>
+<p><strong>Revista íntima.</strong> É proibida nas empregadas (CLT, art. 373-A, VI; Lei 13.271/2016).</p>
+<p><strong>Jornada exaustiva.</strong> Horas extras habituais que tiram o descanso e o convívio com a família podem gerar dano existencial, expressão que a própria CLT usa (art. 223-B). Mensagens e cobranças constantes fora do horário entram no mesmo campo.</p>
+<p><strong>Retaliação.</strong> Perseguir quem reclamou, testemunhou em processo ou apresentou atestado repete o assédio e agrava a indenização.</p>
+<h2>Quando o assédio adoece</h2>
+<p>Ansiedade, depressão, transtorno de adaptação e esgotamento profissional (burnout) aparecem com frequência nesses casos. O burnout consta da Lista de Doenças Relacionadas ao Trabalho do Ministério da Saúde (Portaria GM/MS 1.999/2023).</p>
+<p>A doença adquirida ou desencadeada pelas condições de trabalho equipara-se a acidente do trabalho (Lei 8.213/1991, art. 20, II). A empresa deve emitir a Comunicação de Acidente de Trabalho (CAT). Se não emitir, o próprio trabalhador, o sindicato ou o médico que o atendeu podem fazê-lo (art. 22, § 2º). Quem fica afastado por mais de 15 dias e recebe o benefício acidentário tem estabilidade de 12 meses após a volta (art. 118; TST, Súmula 378).</p>
+<h2>O que a lei garante a quem sofre</h2>
+<ul>
+<li><strong>Indenização por dano moral.</strong> A CLT protege, entre outros bens, a honra, a imagem, a intimidade, a autoestima e a saúde (art. 223-C). O Supremo Tribunal Federal decidiu que a tabela do art. 223-G serve de orientação, e o juiz pode fixar valor acima dela (ADIs 6050, 6069 e 6082, junho de 2023).</li>
+<li><strong>Rescisão indireta.</strong> O empregado deixa o emprego e recebe as verbas como se tivesse sido dispensado sem justa causa: aviso prévio, 13º e férias proporcionais, saque do FGTS com multa de 40% e, preenchidos os requisitos, seguro-desemprego. Se o pedido for negado, a saída pode ser tratada como pedido de demissão. Por isso a decisão de parar de trabalhar deve ser avaliada antes.</li>
+<li><strong>Danos materiais.</strong> Despesas com tratamento e remédios e, se houver perda da capacidade de trabalho, pensão (Código Civil, art. 950).</li>
+<li><strong>Prazo.</strong> Cinco anos para os créditos, limitado a dois anos após o fim do contrato (Constituição, art. 7º, XXIX).</li>
+</ul>
+<h2>Como reunir a prova</h2>
+<ol>
+<li>Anote cada episódio no mesmo dia: data, hora, local, quem falou e quem viu.</li>
+<li>Guarde prints, e-mails e áudios com a data visível. Exporte a conversa inteira, e não só o trecho.</li>
+<li>Gravar conversa de que você participa é prova lícita, mesmo sem avisar o outro (STF, Tema 237). Gravar conversa alheia é outra situação.</li>
+<li>Liste os colegas que presenciaram. No rito sumaríssimo, cada parte leva até duas testemunhas (CLT, art. 852-H, § 2º); no ordinário, até três (art. 821).</li>
+<li>Procure atendimento de saúde e conte ao médico o que acontece no trabalho. Guarde atestados, receitas e relatórios.</li>
+<li>Faça a denúncia interna por escrito e guarde o comprovante.</li>
+</ol>
+<h2>O que a empresa já deve fazer</h2>
+<p>A empresa que tem CIPA, hoje Comissão Interna de Prevenção de Acidentes e de Assédio, deve ter regras de conduta divulgadas, canal de denúncia com anonimato, apuração com punição dos responsáveis e treinamento de todos os níveis ao menos a cada 12 meses (Lei 14.457/2022, art. 23). A denúncia interna não substitui a polícia quando há crime (art. 23, § 1º).</p>
+<p>Desde maio de 2026, a Norma Regulamentadora nº 1 (NR-1) exige que os riscos psicossociais, entre eles o assédio, entrem no gerenciamento de riscos ocupacionais (Portaria MTE 1.419/2024). A Convenção 190 da Organização Internacional do Trabalho (OIT), sobre violência e assédio no trabalho, ainda não foi ratificada pelo Brasil e tramita no Congresso.</p>
+<h2>Onde pedir ajuda</h2>
+<ul>
+<li>Sindicato da categoria.</li>
+<li>Ministério Público do Trabalho, que recebe denúncias pelo site e atua sobretudo quando a prática atinge um grupo de trabalhadores.</li>
+<li>Auditoria-Fiscal do Trabalho, pelo canal de denúncias do Ministério do Trabalho e Emprego no gov.br.</li>
+<li>Unidade Básica de Saúde ou Centro de Atenção Psicossocial (CAPS), para cuidar da saúde.</li>
+<li>Polícia, quando há crime, como assédio sexual, importunação ou ameaça.</li>
+<li>Advogado trabalhista, para avaliar a prova e a rescisão indireta antes de deixar o emprego.</li>
+</ul>`,
+    fontes: "Constituição, arts. 1º, III, 5º, X, e 7º, XXIX; CLT, arts. 223-A a 223-G, 373-A, VI, 483, 821 e 852-H; Código Civil, arts. 186, 187, 932, III, 933 e 950; Código Penal, arts. 215-A e 216-A; Lei 8.213/1991, arts. 20, 22 e 118; Lei 9.029/1995, arts. 1º e 4º; Lei 13.271/2016; Lei 14.457/2022, art. 23; Portaria GM/MS 1.999/2023; Portaria MTE 1.419/2024 (NR-1); STF, ADIs 6050, 6069 e 6082 e Tema 237; TST, Súmulas 378 e 443 e Tema 62 de recursos repetitivos.",
+  },
+  {
     arquivo: "artigo-eca-protecao-digital.html", tipo: "Artigo", data: "2026-12-01", area: ["familia.html", "Família"],
     titulo: "Na tela não existe portão: o dever de quem cuida de crianças",
     resumo: "O que o ECA e o ECA Digital exigem de famílias, escolas, clubes e igrejas, o que mudou em agosto de 2026 e onde pedir ajuda em todo o Brasil.",
@@ -201,7 +264,7 @@ const pagina = (t) => ({
   <p class="trilha"><a href="./">Início</a> / <a href="artigos.html">Notícias e artigos</a></p>
   <h1>${t.titulo}</h1>
   <p>${t.resumo}</p>
-  <p class="n-data">${t.tipo} · <time datetime="${t.data}">${dia(t.data)}</time> · Renan Freitas, OAB/BA 77.567</p>
+  <div class="confianca autoria"><img src="img/renan-rosto.webp" alt="Renan Freitas, advogado" width="72" height="72"><p><b>Por Renan Freitas</b>Advogado, OAB/BA 77.567<br>${t.tipo} · <time datetime="${t.data}">${dia(t.data)}</time></p></div>
 </div></section>
 <section class="corpo"><div class="wrap"><div class="texto">${t.corpo}
 <p class="lei">Fontes: ${t.fontes} Texto informativo, atualizado até ${dia(t.data)}.</p>
