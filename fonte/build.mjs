@@ -134,7 +134,10 @@ function layout(p) {
 <meta property="og:image" content="${DOMINIO}/img/logo-santos-freitas.png">
 <meta name="theme-color" content="#14203A">
 <script>var ac={};try{ac=JSON.parse(localStorage.getItem("sf-acesso"))||{}}catch(e){}["contraste","leitura","links","parado"].forEach(function(k){if(ac[k])document.documentElement.classList.add("ac-"+k)});if(ac.texto>1)document.documentElement.classList.add("ac-grande");if(ac.texto)document.documentElement.style.fontSize=[100,112.5,125,150,175][ac.texto]+"%";if(!ac.parado&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("vivo");document.documentElement.classList.add("estreia")}</script>
-<link rel="icon" href="img/marca.png" type="image/png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/img/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="/img/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
@@ -196,6 +199,7 @@ writeFileSync(join(SAIDA, "sitemap.xml"),
     `  <url><loc>${p.arquivo === "index.html" ? DOMINIO + "/" : DOMINIO + "/" + p.arquivo}</loc><lastmod>${hoje}</lastmod></url>`).join("\n") +
   `\n</urlset>\n`);
 writeFileSync(join(SAIDA, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${DOMINIO}/sitemap.xml\n`);
+copyFileSync(join(RAIZ, "img", "favicon.ico"), join(SAIDA, "favicon.ico"));
 writeFileSync(join(SAIDA, "CNAME"), "santosfreitas.adv.br\n");
 writeFileSync(join(SAIDA, ".nojekyll"), "");
 console.log("ok:", paginas.map(p => p.arquivo).join(", "));
