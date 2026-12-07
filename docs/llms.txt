@@ -4,6 +4,8 @@
 
 Atua principalmente em direito do consumidor (Juizados Especiais e varas de relações de consumo de Salvador e Lauro de Freitas), família (pensão alimentícia, divórcio, guarda), violência doméstica, trabalhista, trânsito, cumprimento de sentença, imobiliário e condomínio. Conteúdo informativo, conforme o Provimento 205/2021 da OAB: sem promessa de resultado e sem divulgação de honorários.
 
+Em todas as páginas, o botão do WhatsApp fica fixo no topo da tela e, no celular, também no canto inferior. As páginas de área têm perguntas frequentes com marcação FAQPage (schema.org). PageSpeed Insights (07/12/2026), página inicial: celular 92 de desempenho e 100 em acessibilidade, práticas recomendadas e SEO; computador 100 nas quatro.
+
 ## Contato e identidade
 - WhatsApp: https://wa.me/5571983387354
 - Site: https://santosfreitas.adv.br/

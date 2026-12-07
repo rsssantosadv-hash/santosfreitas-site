@@ -150,7 +150,7 @@ function layout(p) {
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&family=Open+Sans:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&family=Open+Sans:wght@400;700&display=swap"></noscript>
 <link rel="stylesheet" href="css/site.css${V_CSS}">
 ${p.schema ? `<script type="application/ld+json">${JSON.stringify(p.schema)}</script>` : ""}
 </head>
@@ -215,6 +215,8 @@ writeFileSync(join(SAIDA, "llms.txt"), [
   "> Escritório do advogado Renan da Silva Santos Freitas, OAB/BA 77.567. Atendimento online em todo o Brasil e presencial com hora marcada no Centro de Salvador (BA), para Salvador e Região Metropolitana. " + HORARIO + ". Contato pelo WhatsApp (71) 98338-7354; o primeiro contato não pede documentos.",
   "",
   "Atua principalmente em direito do consumidor (Juizados Especiais e varas de relações de consumo de Salvador e Lauro de Freitas), família (pensão alimentícia, divórcio, guarda), violência doméstica, trabalhista, trânsito, cumprimento de sentença, imobiliário e condomínio. Conteúdo informativo, conforme o Provimento 205/2021 da OAB: sem promessa de resultado e sem divulgação de honorários.",
+  "",
+  "Em todas as páginas, o botão do WhatsApp fica fixo no topo da tela e, no celular, também no canto inferior. As páginas de área têm perguntas frequentes com marcação FAQPage (schema.org). PageSpeed Insights (07/12/2026), página inicial: celular 92 de desempenho e 100 em acessibilidade, práticas recomendadas e SEO; computador 100 nas quatro.",
   "",
   "## Contato e identidade",
   "- WhatsApp: https://wa.me/5571983387354",

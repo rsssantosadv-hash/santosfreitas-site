@@ -79,6 +79,12 @@ export const violencia = pagina({
 <li>Conduzir, ao mesmo tempo, as questões de família: guarda dos filhos, pensão e divórcio.</li>
 </ul>`,
   ref: "Referência: Lei 11.340/06 (Lei Maria da Penha).",
+  perguntas: [
+    ["Preciso fazer boletim de ocorrência para pedir medida protetiva?", "Não necessariamente. As medidas protetivas são concedidas independentemente de inquérito policial, de processo e do registro de boletim de ocorrência (Lei 11.340/06, art. 19, § 5º). O pedido pode ser feito na delegacia, ao Ministério Público ou diretamente ao juiz, com advogado."],
+    ["Em quanto tempo o juiz decide o pedido?", "A lei dá ao juiz 48 horas, contadas do recebimento do pedido, para decidir sobre as medidas protetivas (art. 18)."],
+    ["A medida protetiva tem prazo de validade?", "Não há prazo fixo. A medida vale enquanto existir risco à integridade da mulher ou de seus dependentes (art. 19, § 6º)."],
+    ["E se o agressor descumprir a medida?", "Descumprir medida protetiva é crime, com pena de reclusão de 2 a 5 anos e multa (art. 24-A), e pode levar à prisão preventiva. Registre cada descumprimento e comunique a polícia e o advogado."],
+  ],
 });
 
 export const imobiliario = pagina({
@@ -92,6 +98,12 @@ export const imobiliario = pagina({
 <h2>Condomínio</h2>
 <p>O síndico deve prestar contas à assembleia todos os anos e sempre que exigidas (Código Civil, art. 1.348, VIII). A auditoria das contas, feita em parceria com contador, identifica despesas sem comprovação, contratos irregulares e cobranças indevidas, e embasa as medidas cabíveis.</p>`,
   ref: "Referências: Código Civil, arts. 1.331 a 1.358; Lei 8.245/91 (Locações); Lei 13.786/2018.",
+  perguntas: [
+    ["Desisti do imóvel na planta. Quanto a construtora pode reter?", "Pela Lei 13.786/2018, a multa pela desistência é de até 25% do valor pago, ou de até 50% quando o empreendimento está em patrimônio de afetação, além de outras deduções previstas em lei (Lei 4.591/64, art. 67-A). Cláusulas acima desses limites podem ser discutidas."],
+    ["A obra atrasou. Tenho direito a quê?", "A construtora tem uma tolerância de até 180 dias, se prevista no contrato. Passado esse prazo, o comprador pode desfazer o negócio e receber de volta tudo o que pagou, com multa, ou manter o contrato e receber indenização de 1% do valor pago por mês de atraso (Lei 4.591/64, art. 43-A)."],
+    ["O inquilino pode devolver o imóvel antes do fim do contrato?", "Pode, pagando a multa prevista no contrato, proporcional ao tempo que falta. Fica dispensado da multa se a mudança decorre de transferência determinada pelo empregador, com aviso de 30 dias (Lei 8.245/91, art. 4º)."],
+    ["O síndico não presta contas. O que os condôminos podem fazer?", "O síndico deve prestar contas à assembleia todo ano e quando exigido (Código Civil, art. 1.348, VIII). Se ele não convocar a assembleia, um quarto dos condôminos pode convocá-la (art. 1.350, § 1º, e art. 1.355). A auditoria das contas dá base técnica para as medidas seguintes."],
+  ],
 });
 
 export const trabalhista = pagina({
@@ -160,6 +172,12 @@ export const penal = pagina({
 <h3>Assistência à vítima</h3>
 <p>A vítima pode atuar no processo como assistente de acusação, ao lado do Ministério Público, e pedir a reparação dos danos.</p>`,
   ref: "Referências: Código Penal; Código de Processo Penal; Lei 9.099/95.",
+  perguntas: [
+    ["Fui chamado para depor na delegacia. Preciso ir com advogado?", "Não é obrigatório, mas é recomendável. O investigado tem direito de ser assistido por advogado no depoimento (Lei 8.906/94, art. 7º, XXI) e de permanecer em silêncio (Constituição Federal, art. 5º, LXIII). O que for dito ali pode ser usado no processo."],
+    ["O que é a transação penal?", "É um acordo proposto pelo Ministério Público nas infrações de menor potencial ofensivo: em vez do processo, cumpre-se uma pena alternativa ou paga-se multa. Não gera reincidência nem aparece na certidão de antecedentes; só impede novo benefício igual por cinco anos (Lei 9.099/95, art. 76, §§ 4º e 6º)."],
+    ["O que é o acordo de não persecução penal?", "É um acordo com o Ministério Público para crimes sem violência ou grave ameaça com pena mínima inferior a quatro anos, que exige a confissão formal e o cumprimento de condições. Cumprido o acordo, extingue-se a punibilidade (Código de Processo Penal, art. 28-A)."],
+    ["A vítima de calúnia, difamação ou injúria precisa de advogado?", "Sim. A queixa-crime é apresentada por advogado, com procuração com poderes especiais (Código de Processo Penal, art. 44), dentro de seis meses contados do dia em que a vítima soube quem é o autor."],
+  ],
 });
 
 export const execucao = pagina({
@@ -177,6 +195,12 @@ export const execucao = pagina({
 </ul>
 <p>Também atendo quem ganhou o processo com outro advogado e precisa de ajuda na fase de cobrança.</p>`,
   ref: "Referências: Código de Processo Civil, arts. 513 a 538; Lei 9.099/95, art. 52.",
+  perguntas: [
+    ["Ganhei no Juizado Especial. Onde cobro?", "No próprio Juizado, no mesmo processo (Lei 9.099/95, art. 52). Não é preciso entrar com uma nova ação."],
+    ["E se o devedor não tiver dinheiro na conta?", "Há outros caminhos: restrição e penhora de veículos e imóveis, protesto da sentença em cartório (Código de Processo Civil, art. 517) e inclusão do nome do devedor em cadastro de inadimplentes (art. 782, §§ 3º e 5º)."],
+    ["A multa diária por descumprimento pode ser cobrada?", "Pode. Se a empresa não cumpriu a ordem do juiz no prazo, a multa acumulada pode ser cobrada no cumprimento de sentença (Código de Processo Civil, art. 537)."],
+    ["Existe prazo para começar a cobrança?", "Existe. O prazo para cobrar a sentença é o mesmo que a lei dava para entrar com a ação (Súmula 150 do STF), contado do fim do processo. Por isso não convém deixar a cobrança parada."],
+  ],
 });
 
 export const empresas = pagina({
