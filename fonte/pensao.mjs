@@ -94,6 +94,7 @@ export const pensao = {
         <dt>WhatsApp</dt><dd><a href="${ZAP}" target="_blank" rel="noopener">(71) 98338-7354</a></dd>
         <dt>Site</dt><dd><a href="./">santosfreitas.adv.br</a></dd>
         <dt>Instagram</dt><dd><a href="https://www.instagram.com/renansfreitas.adv/" target="_blank" rel="noopener">@renansfreitas.adv</a></dd>
+        <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/renansfreitasadv/" target="_blank" rel="noopener">Renan Freitas</a></dd>
         <dt>Identidade</dt><dd><a href="https://confirmadv.oab.org.br" target="_blank" rel="noopener">Confira no ConfirmADV (OAB)</a></dd>
       </dl>
     </div>

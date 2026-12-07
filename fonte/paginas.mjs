@@ -17,7 +17,7 @@ const escritorio = {
   ],
   knowsAbout: ["Direito do consumidor", "Pensão alimentícia", "Divórcio", "Guarda de filhos", "Violência doméstica", "Direito do trabalho", "Multas de trânsito", "Cumprimento de sentença", "Direito imobiliário", "Direito penal"],
   founder: { "@type": "Person", name: "Renan da Silva Santos Freitas", jobTitle: "Advogado, OAB/BA 77.567" },
-  sameAs: ["https://www.instagram.com/renansfreitas.adv/"],
+  sameAs: ["https://www.instagram.com/renansfreitas.adv/", "https://www.linkedin.com/in/renansfreitasadv/"],
 };
 
 const cab = (trilha, h1, lead) => `

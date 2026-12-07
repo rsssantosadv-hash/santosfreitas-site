@@ -179,7 +179,7 @@ ${p.depois || ""}
 </main>
 <footer class="rodape"><div class="wrap">
   <div><a class="logo-rodape" href="./"><img src="img/marca.png" alt="" width="240" height="200" loading="lazy"><b>Santos Freitas</b><span>Advocacia e Consultoria</span></a><br><strong>Renan da Silva Santos Freitas</strong><br>Advogado, OAB/BA 77.567<br>Atendimento online em todo o Brasil. Presencial com hora marcada no Centro de Salvador, para Salvador e Região Metropolitana.<br>${HORARIO}.</div>
-  <div><strong class="canais">Canais oficiais</strong><br>Site: <a href="./">santosfreitas.adv.br</a><br>WhatsApp: <a href="${ZAP}" target="_blank" rel="noopener">(71) 98338-7354</a>${linhaEmail}<br>Instagram: <a href="https://www.instagram.com/renansfreitas.adv/" target="_blank" rel="noopener">@renansfreitas.adv</a><br>Confira a identidade do advogado: <a href="https://confirmadv.oab.org.br" target="_blank" rel="noopener">ConfirmADV (OAB)</a><br>Desconfie de contato em nome do escritório por outro número ou endereço.</div>
+  <div><strong class="canais">Canais oficiais</strong><br>Site: <a href="./">santosfreitas.adv.br</a><br>WhatsApp: <a href="${ZAP}" target="_blank" rel="noopener">(71) 98338-7354</a>${linhaEmail}<br>Instagram: <a href="https://www.instagram.com/renansfreitas.adv/" target="_blank" rel="noopener">@renansfreitas.adv</a><br>LinkedIn: <a href="https://www.linkedin.com/in/renansfreitasadv/" target="_blank" rel="noopener">Renan Freitas</a><br>Confira a identidade do advogado: <a href="https://confirmadv.oab.org.br" target="_blank" rel="noopener">ConfirmADV (OAB)</a><br>Desconfie de contato em nome do escritório por outro número ou endereço.</div>
   <nav class="mapa-rodape" aria-label="Mapa do site"><a href="./">Início</a>${todasAreas.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}<a href="./#como-funciona">Como funciona</a><a href="artigos.html">Notícias e artigos</a><a href="privacidade.html">Política de Privacidade</a><a href="mapa-do-site.html">Mapa do site</a><a href="https://painel.santosfreitas.adv.br" rel="nofollow">Área do escritório</a></nav>
   <p class="aviso"> Conteúdo de caráter informativo, conforme o Provimento 205/2021 do Conselho Federal da OAB. Cada caso depende de análise individual dos fatos e documentos.</p>
 </div></footer>
@@ -224,6 +224,7 @@ writeFileSync(join(SAIDA, "llms.txt"), [
   "- WhatsApp: https://wa.me/5571983387354",
   "- Site: https://santosfreitas.adv.br/",
   "- Instagram: https://www.instagram.com/renansfreitas.adv/",
+  "- LinkedIn: https://www.linkedin.com/in/renansfreitasadv/",
   "- Confirmação da inscrição na OAB: https://confirmadv.oab.org.br",
   "",
   "## Páginas por área e por problema",
