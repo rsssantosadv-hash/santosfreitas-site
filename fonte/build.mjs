@@ -33,7 +33,7 @@ const zapCom = (frase) => "https://wa.me/5571983387354?text=" + encodeURICompone
   "Meu caso: ",
 ].join("\n"));
 // Última medição do PageSpeed Insights (página inicial)
-const PAGESPEED = "celular 92 de desempenho e 100 em acessibilidade, práticas recomendadas e SEO; computador 100 nas quatro";
+const PAGESPEED = "celular 95 de desempenho e 100 em acessibilidade, práticas recomendadas e SEO; computador 100 nas quatro";
 // Horário de atendimento (07/12/2026): comercial, sem fim de semana, sexta até as 16h.
 const HORARIO = "Segunda a quinta, das 9h às 17h; sexta, das 9h às 16h";
 
