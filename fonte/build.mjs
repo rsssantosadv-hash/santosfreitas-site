@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import { paginas as base } from "./paginas.mjs";
 import { privacidade } from "./privacidade.mjs";
 import { voo } from "./voo.mjs";
+import { pensao } from "./pensao.mjs";
 import { destaca } from "./destaques.mjs";
 import { artigos } from "./artigos.mjs";
 
@@ -25,6 +26,14 @@ const ZAP = "https://wa.me/5571983387354?text=" + encodeURIComponent([
   "Canais oficiais:", "Site: santosfreitas.adv.br", "Instagram: @renansfreitas.adv", ...(EMAIL ? ["E-mail: " + EMAIL] : []), "",
   "Meu caso: ",
 ].join("\n"));
+// Mensagem com assunto, só nas páginas de um problema (pensão): mesmos canais oficiais.
+const zapCom = (frase) => "https://wa.me/5571983387354?text=" + encodeURIComponent([
+  "Olá, Dr. Renan. Vim pelo site e " + frase, "",
+  "Canais oficiais:", "Site: santosfreitas.adv.br", "Instagram: @renansfreitas.adv", ...(EMAIL ? ["E-mail: " + EMAIL] : []), "",
+  "Meu caso: ",
+].join("\n"));
+// Horário de atendimento (07/12/2026): comercial, sem fim de semana, sexta até as 16h.
+const HORARIO = "Segunda a quinta, das 9h às 17h; sexta, das 9h às 16h";
 
 const iconeZap = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3Z"/></svg>`;
 
@@ -50,6 +59,7 @@ const todasAreas = [
   ["bancario.html", "Bancos e consignados"],
   ["plano-de-saude.html", "Plano de saúde"],
   ["familia.html", "Família"],
+  ["pensao-alimenticia.html", "Pensão alimentícia"],
   ["violencia-domestica.html", "Violência doméstica"],
   ["penal.html", "Penal"],
   ["trabalhista.html", "Trabalhista"],
@@ -59,7 +69,7 @@ const todasAreas = [
   ["empresas.html", "Empresas"],
 ];
 
-const _pags = [...base.slice(0, -1), voo, ...artigos, privacidade(EMAIL)];
+const _pags = [...base.slice(0, -1), voo, pensao, ...artigos, privacidade(EMAIL)];
 const mapa = {
   arquivo: "mapa-do-site.html",
   titulo: "Mapa do site | Santos Freitas",
@@ -85,13 +95,13 @@ const voltar = (c) => `<a class="${c}" href="./#areas" data-voltar><svg viewBox=
 function acaba(html, arquivo) {
   const area = todasAreas.some(([h]) => h === arquivo);
   // contato logo abaixo do título (a página de voo já tem o seu)
-  if ((area || arquivo.startsWith("artigo-")) && arquivo !== "voo-cancelado.html")
+  if ((area || arquivo.startsWith("artigo-")) && arquivo !== "voo-cancelado.html" && arquivo !== "pensao-alimenticia.html")
     html = html.replace(/(<section class="cab-pagina">[\s\S]*?)(<\/div><\/section>)/, (_, a, b) =>
       a + '<p><a class="btn" href="' + ZAP + '" target="_blank" rel="noopener">' + iconeZap + "Falar pelo WhatsApp</a></p>\n" + b);
   html = html.replace("<!--folhas-->", folhas);
   html = html.replace('<p class="trilha">', (x) => voltar("voltar") + x);
   html = html.replace('<section class="cab-pagina"><div class="wrap">', (x) => x + folhas);
-  if (area) html = html.replace(/(<section class="cab-pagina">[\s\S]*?)(<\/div><\/section>)/, (_, a, b) => a +
+  if (area && arquivo !== "pensao-alimenticia.html") html = html.replace(/(<section class="cab-pagina">[\s\S]*?)(<\/div><\/section>)/, (_, a, b) => a +
     '<div class="confianca"><img src="img/renan-rosto.webp" alt="Renan Freitas, advogado" width="72" height="72"><p><b>Renan Freitas</b>Advogado, OAB/BA 77.567</p></div>\n' + b);
   if ((html.match(/class="corpo"/g) || []).length !== 1) return html;
   const ini = html.indexOf('<section class="corpo">');
@@ -155,7 +165,7 @@ ${p.schema ? `<script type="application/ld+json">${JSON.stringify(p.schema)}</sc
   <a class="btn" href="${ZAP}" target="_blank" rel="noopener">${iconeZap}WhatsApp</a>
 </div></header>
 <main id="conteudo" tabindex="-1">
-${destaca(acaba(p.corpo({ ZAP, iconeZap }), p.arquivo), p.arquivo)}
+${destaca(acaba(p.corpo({ ZAP, iconeZap, zapCom, HORARIO }), p.arquivo), p.arquivo)}
 <section class="chamada"><div class="wrap">
   <div>
   <h2>Este conteúdo fez sentido para você?</h2>
@@ -166,7 +176,7 @@ ${destaca(acaba(p.corpo({ ZAP, iconeZap }), p.arquivo), p.arquivo)}
 ${p.depois || ""}
 </main>
 <footer class="rodape"><div class="wrap">
-  <div><a class="logo-rodape" href="./"><img src="img/marca.png" alt="" width="240" height="200" loading="lazy"><b>Santos Freitas</b><span>Advocacia e Consultoria</span></a><br><strong>Renan da Silva Santos Freitas</strong><br>Advogado, OAB/BA 77.567<br>Atendimento online em todo o Brasil. Presencial com hora marcada em Salvador e Região Metropolitana.</div>
+  <div><a class="logo-rodape" href="./"><img src="img/marca.png" alt="" width="240" height="200" loading="lazy"><b>Santos Freitas</b><span>Advocacia e Consultoria</span></a><br><strong>Renan da Silva Santos Freitas</strong><br>Advogado, OAB/BA 77.567<br>Atendimento online em todo o Brasil. Presencial com hora marcada no Centro de Salvador, para Salvador e Região Metropolitana.<br>${HORARIO}.</div>
   <div><strong class="canais">Canais oficiais</strong><br>Site: <a href="./">santosfreitas.adv.br</a><br>WhatsApp: <a href="${ZAP}" target="_blank" rel="noopener">(71) 98338-7354</a>${linhaEmail}<br>Instagram: <a href="https://www.instagram.com/renansfreitas.adv/" target="_blank" rel="noopener">@renansfreitas.adv</a><br>Confira a identidade do advogado: <a href="https://confirmadv.oab.org.br" target="_blank" rel="noopener">ConfirmADV (OAB)</a><br>Desconfie de contato em nome do escritório por outro número ou endereço.</div>
   <nav class="mapa-rodape" aria-label="Mapa do site"><a href="./">Início</a>${todasAreas.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}<a href="./#como-funciona">Como funciona</a><a href="artigos.html">Notícias e artigos</a><a href="privacidade.html">Política de Privacidade</a><a href="mapa-do-site.html">Mapa do site</a><a href="https://painel.santosfreitas.adv.br" rel="nofollow">Área do escritório</a></nav>
   <p class="aviso"> Conteúdo de caráter informativo, conforme o Provimento 205/2021 do Conselho Federal da OAB. Cada caso depende de análise individual dos fatos e documentos.</p>
@@ -198,6 +208,27 @@ writeFileSync(join(SAIDA, "sitemap.xml"),
   paginas.filter(p => p.arquivo !== "404.html").map(p =>
     `  <url><loc>${p.arquivo === "index.html" ? DOMINIO + "/" : DOMINIO + "/" + p.arquivo}</loc><lastmod>${hoje}</lastmod></url>`).join("\n") +
   `\n</urlset>\n`);
+// Resumo para assistentes de IA (llms.txt): quem é, onde atende, horário, contato e uma linha por página.
+writeFileSync(join(SAIDA, "llms.txt"), [
+  "# Santos Freitas Advocacia e Consultoria",
+  "",
+  "> Escritório do advogado Renan da Silva Santos Freitas, OAB/BA 77.567. Atendimento online em todo o Brasil e presencial com hora marcada no Centro de Salvador (BA), para Salvador e Região Metropolitana. " + HORARIO + ". Contato pelo WhatsApp (71) 98338-7354; o primeiro contato não pede documentos.",
+  "",
+  "Atua principalmente em direito do consumidor (Juizados Especiais e varas de relações de consumo de Salvador e Lauro de Freitas), família (pensão alimentícia, divórcio, guarda), violência doméstica, trabalhista, trânsito, cumprimento de sentença, imobiliário e condomínio. Conteúdo informativo, conforme o Provimento 205/2021 da OAB: sem promessa de resultado e sem divulgação de honorários.",
+  "",
+  "## Contato e identidade",
+  "- WhatsApp: https://wa.me/5571983387354",
+  "- Site: https://santosfreitas.adv.br/",
+  "- Instagram: https://www.instagram.com/renansfreitas.adv/",
+  "- Confirmação da inscrição na OAB: https://confirmadv.oab.org.br",
+  "",
+  "## Páginas por área e por problema",
+  ...todasAreas.map(([h, t]) => { const q = paginas.find((x) => x.arquivo === h); return `- [${t}](${DOMINIO}/${h})${q ? ": " + q.descricao : ""}`; }),
+  "",
+  "## Artigos",
+  ...artigos.map((q) => `- [${q.titulo.split(" | ")[0]}](${DOMINIO}/${q.arquivo})`),
+  "",
+].join("\n"));
 writeFileSync(join(SAIDA, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${DOMINIO}/sitemap.xml\n`);
 copyFileSync(join(RAIZ, "img", "favicon.ico"), join(SAIDA, "favicon.ico"));
 writeFileSync(join(SAIDA, "CNAME"), "santosfreitas.adv.br\n");

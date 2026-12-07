@@ -1095,3 +1095,21 @@ main:focus{outline:none}
 .btn-painel svg{width:16px;height:16px}
 .btn-painel:hover,.btn-painel:focus-visible{border-color:#E3B877;color:#fff}
 @media (max-width:860px){.btn-painel{display:none}}
+
+/* Página de pensão alimentícia (07/12/2026) */
+.cab-pagina .botoes{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.cab-pagina .nota-contato{font-size:.9rem;opacity:.85;max-width:60ch}
+.situacoes{list-style:none;padding:0;margin:1.5rem 0 3rem;display:grid;grid-template-columns:repeat(2,1fr);gap:0 2.5rem;border-top:1px solid var(--linha)}
+.situacoes li{padding:1.4rem 0 1.5rem;border-bottom:1px solid var(--linha)}
+.situacoes h3{margin:0 0 .45rem;font-size:1.15rem;color:var(--marinho)}
+.situacoes p{margin:0 0 .8rem;color:var(--tinta-2)}
+.situacoes a{font-weight:700;color:var(--zap);text-decoration:none;text-underline-offset:3px}
+.situacoes a:hover,.situacoes a:focus-visible{text-decoration:underline}
+@media (max-width:760px){.situacoes{grid-template-columns:1fr}}
+.checklist .copiado{font-size:.9rem;color:var(--zap);margin-left:.5rem}
+.quem-atende{display:grid;grid-template-columns:120px 1fr;gap:1.5rem;align-items:start;margin:1.2rem 0 1.5rem}
+.quem-atende img{width:120px;height:120px;object-fit:cover;border-radius:50%}
+.quem-atende dl{display:grid;grid-template-columns:max-content 1fr;gap:.45rem 1.2rem;margin:1rem 0 0;padding-top:1rem;border-top:1px solid var(--linha)}
+.quem-atende dt{color:var(--tinta-2);font-size:.92rem}
+.quem-atende dd{margin:0;font-weight:600}
+@media (max-width:560px){.quem-atende{grid-template-columns:1fr}.quem-atende dl{grid-template-columns:1fr;gap:.1rem}.quem-atende dd{margin-bottom:.5rem}}

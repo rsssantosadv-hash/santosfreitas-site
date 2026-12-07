@@ -9,8 +9,13 @@ const escritorio = {
   url: "https://santosfreitas.adv.br/",
   logo: "https://santosfreitas.adv.br/img/logo-santos-freitas.png",
   telephone: "+55-71-98338-7354",
-  areaServed: [{ "@type": "Country", name: "Brasil" }, { "@type": "City", name: "Salvador" }],
-  address: { "@type": "PostalAddress", addressLocality: "Salvador", addressRegion: "BA", addressCountry: "BR" },
+  areaServed: [{ "@type": "Country", name: "Brasil" }, { "@type": "City", name: "Salvador" }, { "@type": "AdministrativeArea", name: "Região Metropolitana de Salvador" }],
+  address: { "@type": "PostalAddress", streetAddress: "Centro", addressLocality: "Salvador", addressRegion: "BA", addressCountry: "BR" },
+  openingHoursSpecification: [
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday"], opens: "09:00", closes: "17:00" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: "Friday", opens: "09:00", closes: "16:00" },
+  ],
+  knowsAbout: ["Direito do consumidor", "Pensão alimentícia", "Divórcio", "Guarda de filhos", "Violência doméstica", "Direito do trabalho", "Multas de trânsito", "Cumprimento de sentença", "Direito imobiliário", "Direito penal"],
   founder: { "@type": "Person", name: "Renan da Silva Santos Freitas", jobTitle: "Advogado, OAB/BA 77.567" },
   sameAs: ["https://www.instagram.com/renansfreitas.adv/"],
 };
@@ -108,7 +113,7 @@ const familia = {
   <h3>Guarda e convivência</h3>
   <p>Definição da guarda, do lar de referência da criança e do calendário de convivência, inclusive em casos de mudança de cidade e de alienação parental.</p>
   <h3>Pensão alimentícia</h3>
-  <p>Pedido, revisão para mais ou para menos, exoneração e cobrança de pensão atrasada, com as medidas de execução previstas em lei.</p>
+  <p>Pedido, revisão para mais ou para menos, exoneração e cobrança de pensão atrasada, com as medidas de execução previstas em lei. <a href="pensao-alimenticia.html">Veja a página só sobre pensão alimentícia</a>.</p>
   <h3>Violência doméstica e medidas protetivas</h3>
   <p>A Lei Maria da Penha (Lei 11.340/06) permite pedir medidas protetivas de urgência, como o afastamento do agressor do lar e a proibição de contato. O pedido pode ser feito com rapidez, e o acompanhamento jurídico ajuda a reunir as provas e a conduzir as questões de família que costumam vir junto.</p>
 
