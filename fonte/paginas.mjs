@@ -154,12 +154,24 @@ const transito = {
 };
 
 // ---------- Início ----------
+// Perguntas gerais da página inicial (07/12/2026).
+const faqInicio = [
+  ["O atendimento online vale para qualquer estado?",
+   "Sim. A conversa, o contrato e a procuração são feitos à distância, e o processo eletrônico permite acompanhar casos em todo o Brasil. Quando algum ato precisa ser presencial em outra cidade, isso é combinado com você antes."],
+  ["Preciso ir ao escritório?",
+   "Não. O atendimento pode ser todo pelo WhatsApp e por videochamada. Para quem prefere, há atendimento presencial com hora marcada no Centro de Salvador. Horário: segunda a quinta, das 9h às 17h; sexta, das 9h às 16h."],
+  ["Preciso ter todos os documentos para começar?",
+   "Não. A primeira mensagem é só para contar o que aconteceu. Os documentos necessários são pedidos depois, conforme o caso, e somente pelos canais oficiais."],
+  ["Como sei que estou falando com o advogado de verdade?",
+   "Confira a inscrição no ConfirmADV, o sistema da OAB, e use só os canais oficiais: WhatsApp (71) 98338-7354, site santosfreitas.adv.br e Instagram @renansfreitas.adv. Desconfie de contato em nome do escritório por outro número."],
+];
+
 const inicio = {
   arquivo: "index.html",
   js: ["js/biblioteca.js"],
   titulo: "Santos Freitas Advocacia | Advogado do consumidor e de família, online em todo o Brasil",
   descricao: "Advocacia em direito do consumidor, bancário, plano de saúde, família, penal, trabalhista, trânsito e imobiliário. Atendimento online em todo o Brasil e presencial em Salvador. Renan Freitas, OAB/BA 77.567.",
-  schema: escritorio,
+  schema: [escritorio, faqSchema(faqInicio)],
   corpo: ({ ZAP, iconeZap }) => `
 <section class="abertura"><div class="wrap">
   <div>
@@ -210,6 +222,11 @@ const inicio = {
     <li><h3>Contrato e acompanhamento</h3><p>Contrato e procuração assinados digitalmente. Você recebe notícias de cada etapa do processo.</p></li>
   </ol>
 </div></section>
+
+<section id="perguntas" class="secao"><div class="wrap"><div class="texto">
+  <h2>Perguntas frequentes</h2>
+  ${faq(faqInicio)}
+</div></div></section>
 
 <section class="sobre"><div class="wrap">
   <picture><source srcset="img/renan-freitas.webp" type="image/webp"><img src="img/renan-freitas.jpg" alt="Renan Freitas, advogado" width="800" height="1000"></picture>

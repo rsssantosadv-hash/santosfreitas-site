@@ -32,6 +32,8 @@ const zapCom = (frase) => "https://wa.me/5571983387354?text=" + encodeURICompone
   "Canais oficiais:", "Site: santosfreitas.adv.br", "Instagram: @renansfreitas.adv", ...(EMAIL ? ["E-mail: " + EMAIL] : []), "",
   "Meu caso: ",
 ].join("\n"));
+// Última medição do PageSpeed Insights (página inicial)
+const PAGESPEED = "celular 92 de desempenho e 100 em acessibilidade, práticas recomendadas e SEO; computador 100 nas quatro";
 // Horário de atendimento (07/12/2026): comercial, sem fim de semana, sexta até as 16h.
 const HORARIO = "Segunda a quinta, das 9h às 17h; sexta, das 9h às 16h";
 
@@ -216,7 +218,7 @@ writeFileSync(join(SAIDA, "llms.txt"), [
   "",
   "Atua principalmente em direito do consumidor (Juizados Especiais e varas de relações de consumo de Salvador e Lauro de Freitas), família (pensão alimentícia, divórcio, guarda), violência doméstica, trabalhista, trânsito, cumprimento de sentença, imobiliário e condomínio. Conteúdo informativo, conforme o Provimento 205/2021 da OAB: sem promessa de resultado e sem divulgação de honorários.",
   "",
-  "Em todas as páginas, o botão do WhatsApp fica fixo no topo da tela e, no celular, também no canto inferior. As páginas de área têm perguntas frequentes com marcação FAQPage (schema.org). PageSpeed Insights (07/12/2026), página inicial: celular 92 de desempenho e 100 em acessibilidade, práticas recomendadas e SEO; computador 100 nas quatro.",
+  "Em todas as páginas, o botão do WhatsApp fica fixo no topo da tela e, no celular, também no canto inferior. As páginas com perguntas frequentes têm marcação FAQPage (schema.org): " + paginas.filter((q) => JSON.stringify(q.schema || "").includes("FAQPage")).map((q) => q.arquivo).join(", ") + ". PageSpeed Insights (07/12/2026), página inicial: " + PAGESPEED + ".",
   "",
   "## Contato e identidade",
   "- WhatsApp: https://wa.me/5571983387354",
