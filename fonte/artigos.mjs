@@ -3,6 +3,48 @@
 // tipo: "Notícia" (fato com data) ou "Artigo" (orientação). Só entra texto com fonte conferida.
 const textos = [
   {
+    arquivo: "artigo-13-salario-atrasado.html", tipo: "Artigo", data: "2026-12-09", area: ["trabalhista.html", "Trabalhista"],
+    titulo: "A empresa não pagou o 13º salário? O que fazer, passo a passo",
+    resumo: "Os prazos de 2026, como conferir se houve atraso de verdade, como cobrar a empresa, onde denunciar e quando vale ir à Justiça do Trabalho.",
+    corpo: `
+<p>A primeira parcela do 13º salário de 2026 venceu em 30 de novembro. Se ela não chegou à sua conta, o prazo já passou e você pode cobrar. A segunda vence em 18 de dezembro. Este texto explica os prazos, como conferir o valor e o que fazer se a empresa não pagar.</p>
+<h2>Os prazos em 2026</h2>
+<p>O 13º é pago em duas parcelas, pela Lei 4.749/1965:</p>
+<ul>
+<li><strong>1ª parcela, até 30 de novembro:</strong> metade do salário, sem desconto de INSS e de Imposto de Renda.</li>
+<li><strong>2ª parcela, até 20 de dezembro:</strong> o restante, já com os descontos, quando houver.</li>
+</ul>
+<p>Em 2026, 20 de dezembro cai num domingo. Por isso o pagamento deve ser feito até sexta-feira, 18 de dezembro. A empresa também pode pagar o 13º inteiro de uma só vez até 30 de novembro, e nesse caso cumpre os dois prazos.</p>
+<p>O valor corresponde a 1/12 da remuneração por mês trabalhado no ano. Quem trabalhou o ano todo recebe o valor integral, e quem trabalhou só parte dele recebe o proporcional. A conta do imposto na segunda parcela está em <a href="artigo-13-salario-imposto-de-renda.html">13º de até R$ 5 mil sai sem Imposto de Renda em 2026</a>.</p>
+<h2>Antes de cobrar, confira se houve atraso</h2>
+<ul>
+<li><strong>Extrato bancário:</strong> vale a data em que o dinheiro ficou disponível na conta, e não a data em que a empresa diz que enviou.</li>
+<li><strong>Férias:</strong> se você pediu o adiantamento do 13º junto com as férias, a primeira parcela já veio naquele pagamento.</li>
+<li><strong>Contracheque:</strong> confira se a parcela veio com outro nome no holerite e se o valor está certo.</li>
+</ul>
+<h2>O que fazer se a empresa não pagou</h2>
+<ol>
+<li><strong>Cobre o RH por escrito.</strong> Mande e-mail ou mensagem informando qual parcela não chegou e qual era o prazo. Peça a data do pagamento e uma resposta por escrito.</li>
+<li><strong>Guarde as provas.</strong> Contracheques, extratos, mensagens, e-mails e comunicados da empresa, além da carteira de trabalho, física ou digital.</li>
+<li><strong>Procure o sindicato da categoria.</strong> Ele pode cobrar a empresa e orientar sobre o que a convenção coletiva prevê, inclusive multa por atraso, quando houver.</li>
+<li><strong>Denuncie ao Ministério do Trabalho e ao Ministério Público do Trabalho.</strong> O nome de quem denuncia ao Ministério do Trabalho e Emprego fica em sigilo. A empresa que atrasa o 13º pode receber multa administrativa de R$ 176,03 por trabalhador, dobrada na reincidência. A multa vai para a União e não quita o que a empresa deve a você.</li>
+<li><strong>Cobre na Justiça do Trabalho.</strong> Se a empresa continuar sem pagar, é possível ir à Justiça. O prazo é de dois anos depois da saída da empresa, e se podem cobrar os últimos cinco anos.</li>
+</ol>
+<h2>Onde denunciar</h2>
+<ul>
+<li><a href="https://www.gov.br/pt-br/servicos/realizar-denuncia-trabalhista" rel="noopener">Ministério do Trabalho e Emprego: denúncia trabalhista no gov.br</a>. O serviço leva ao sistema da Inspeção do Trabalho, e é preciso entrar com a conta gov.br.</li>
+<li><a href="https://mpt.mp.br/pgt/servicos/servico-denuncie" rel="noopener">Ministério Público do Trabalho: serviço Denuncie</a>. A denúncia pode ser sigilosa, e também há o aplicativo MPT Pardal.</li>
+</ul>
+<h2>O atraso do 13º permite rescisão indireta?</h2>
+<p>O atraso do 13º, sozinho, nem sempre justifica a rescisão indireta, que é a saída do emprego por falta grave da empresa (CLT, art. 483, d). O pedido ganha força quando também há salário ou FGTS atrasados, ou quando o atraso se repete. Cada caso precisa ser analisado com os documentos em mãos.</p>
+<h2>Perguntas frequentes</h2>
+<p><strong>Fui demitido antes de dezembro. Tenho direito ao 13º?</strong> Sim, proporcional aos meses trabalhados no ano, salvo na dispensa por justa causa.</p>
+<p><strong>Empregado doméstico tem direito ao 13º?</strong> Sim, com os mesmos prazos.</p>
+<p><strong>Posso ser demitido por cobrar o 13º?</strong> Cobrar um direito previsto em lei não é motivo para demissão. Se houver retaliação, guarde as provas.</p>
+<p>Se a empresa não pagou o seu 13º, <a href="https://wa.me/5571983387354" rel="noopener">fale com o escritório pelo WhatsApp</a>.</p>`,
+    fontes: "Lei 4.749/1965, arts. 1º e 2º; Lei 4.090/1962; Decreto 57.155/1965; Constituição, art. 7º, VIII, XXIX e parágrafo único; Lei Complementar 150/2015; CLT, art. 483, d; Lei 7.855/1989, art. 3º, e Portaria MTE 1.131/2025 (multa de R$ 176,03 por trabalhador).",
+  },
+  {
     arquivo: "artigo-assedio-moral-no-trabalho.html", tipo: "Artigo", data: "2026-12-02", area: ["trabalhista.html", "Trabalhista"],
     titulo: "Sem tarefa, sem sistema, sem grupo: quando o trabalho vira assédio",
     resumo: "Os tipos de abuso que a Justiça do Trabalho reconhece, o que a lei garante a quem sofre e como reunir a prova sem se expor.",
