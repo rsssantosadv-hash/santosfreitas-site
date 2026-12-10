@@ -3,6 +3,71 @@
 // tipo: "Notícia" (fato com data) ou "Artigo" (orientação). Só entra texto com fonte conferida.
 const textos = [
   {
+    arquivo: "artigo-violencia-contra-a-mulher.html", tipo: "Artigo", data: "2026-12-10", area: ["violencia-domestica.html", "Violência doméstica"],
+    titulo: "Reconhecer para romper o silêncio: o que toda mulher precisa saber sobre violência",
+    resumo: "Os sinais que aparecem antes da agressão, a história de Maria da Penha, as novidades de 2026, a decisão do STF que ampliou as medidas protetivas e os direitos de quem denuncia.",
+    corpo: `
+<p>Este texto nasceu da palestra “Reconhecer para romper o silêncio”, que apresento hoje. Reúne o que considero essencial para qualquer mulher, e para quem convive com ela: reconhecer os sinais, saber que existem direitos e saber para onde ir.</p>
+<h2>Os números</h2>
+<p>Em 2025, o Brasil registrou 1.571 feminicídios, 4% a mais que em 2024, e 4.189 tentativas. Para cada mulher morta, quase três sobreviveram a uma tentativa. É o quarto recorde seguido, segundo o Anuário Brasileiro de Segurança Pública de 2026.</p>
+<p>Desde 2024, o feminicídio é crime próprio no Código Penal, com pena de 20 a 40 anos de reclusão. A lei passou a dizer com todas as letras que essa morte tem uma causa: a vítima ser mulher.</p>
+<h2>Quase nunca começa com um tapa</h2>
+<p>A violência costuma começar com sinais que parecem pequenos:</p>
+<ul>
+<li><strong>Ciúme que se disfarça de cuidado:</strong> ele quer saber onde ela está, com quem, e confere o celular.</li>
+<li><strong>Controle do dinheiro:</strong> ela precisa pedir e prestar contas de cada centavo.</li>
+<li><strong>Humilhação:</strong> em casa ou na frente dos outros.</li>
+<li><strong>Isolamento:</strong> aos poucos, ela se afasta da família e das amigas.</li>
+<li><strong>Ameaça:</strong> contra ela, contra os filhos, contra os bens.</li>
+</ul>
+<p>E há a pergunta que todo mundo faz: por que ela não vai embora? Não é falta de coragem. É o medo, a dependência financeira, os filhos, a vergonha e a esperança de que ele mude, porque nos dias bons ele parece mudar. Quem está de fora vê uma porta. Quem está dentro vê tudo o que perde se atravessar.</p>
+<h2>A mulher que dá nome à lei</h2>
+<p>Maria da Penha Maia Fernandes nasceu em Fortaleza, em 1945. Farmacêutica e bioquímica, fez mestrado na USP, onde conheceu Marco Antonio Heredia Viveros, colombiano, então estudante de pós-graduação em Economia. Amável e educado no namoro, casou-se com ela em 1976. Depois que ele obteve a cidadania brasileira e se estabilizou na vida, vieram as agressões, contra ela e contra as três filhas.</p>
+<p>Em 1983, enquanto dormia, ela levou um tiro nas costas e ficou paraplégica. Ele disse que tinha sido um assalto, e a perícia desmentiu. Quatro meses depois, de volta do hospital, foi mantida em cárcere privado por quinze dias e sofreu uma tentativa de eletrocussão no banho. Sobreviveu duas vezes.</p>
+<p>O primeiro julgamento só aconteceu oito anos depois, e ele saiu livre por causa dos recursos. Em 1998, o caso chegou à Comissão Interamericana de Direitos Humanos, da OEA, que em 2001 responsabilizou o Brasil por omissão. Em 7 de agosto de 2006 nasceu a Lei 11.340, a Lei Maria da Penha.</p>
+<h2>O ciclo da violência</h2>
+<p>A história dela tem um desenho que se repete na vida de milhares de mulheres. Primeiro vem a tensão: as brigas, o medo, o pisar em ovos. Depois, a agressão. Em seguida, a reconciliação: ele pede perdão, traz flores, promete mudar. E o ciclo recomeça. É por isso que tantas denúncias são retiradas: a mulher acredita no homem que está pedindo perdão.</p>
+<h2>Seis formas de violência</h2>
+<p>A lei não protege só contra a agressão física. Ela reconhece:</p>
+<ul>
+<li><strong>Física:</strong> a que deixa marca no corpo.</li>
+<li><strong>Psicológica:</strong> controle, humilhação, fazer a mulher duvidar da própria cabeça.</li>
+<li><strong>Sexual:</strong> forçar relação, inclusive no casamento, ou impedir o uso de contraceptivo.</li>
+<li><strong>Patrimonial:</strong> quebrar o celular, esconder documento, controlar o salário.</li>
+<li><strong>Moral:</strong> calúnia, difamação e injúria, como espalhar boatos sobre ela.</li>
+<li><strong>Vicária:</strong> usar os filhos ou parentes para fazer a mulher sofrer.</li>
+</ul>
+<h2>As novidades de 2026</h2>
+<p>A violência vicária entrou na lei em abril deste ano, depois de um caso que chocou o país: em fevereiro, em Itumbiara (GO), um pai matou os dois filhos, de 12 e 8 anos, e tirou a própria vida. O alvo era a mãe. A Lei 15.384/2026 incluiu essa forma de violência na Lei Maria da Penha e criou o crime de vicaricídio, com pena de 20 a 40 anos, como crime hediondo.</p>
+<p>A segunda novidade é a tornozeleira. Pela Lei 15.383/2026, havendo risco, o agressor pode ser monitorado eletronicamente de imediato, por decisão do juiz ou, onde não houver sede de comarca, do delegado. O juiz que deixar de aplicar a monitoração precisa explicar o motivo.</p>
+<h2>A medida protetiva não pode esperar</h2>
+<p>A polícia tem 48 horas para enviar o pedido de medida protetiva ao juiz, e o juiz tem 48 horas para decidir. A medida pode afastar o agressor de casa e proibir que ele se aproxime ou faça contato. Ela não depende de boletim de ocorrência, de inquérito ou de processo, e vale enquanto houver risco.</p>
+<p>Nesses crimes, que raramente têm testemunha, a palavra da vítima tem relevante valor como prova, desde que em harmonia com os demais elementos do caso.</p>
+<h2>O STF e a mulher de Formiga</h2>
+<p>Em Formiga (MG), uma mulher passou a ser perseguida por um vizinho que dizia querer um relacionamento com ela. Vieram as ameaças de morte. Ela pediu medida protetiva e ouviu um não: entre os dois não havia casamento, namoro ou família, e por isso, para a Justiça mineira, a Lei Maria da Penha não se aplicava.</p>
+<p>O Ministério Público recorreu, e em 19 de agosto de 2026 o plenário do Supremo Tribunal Federal decidiu, por unanimidade, no Tema 1.412 de repercussão geral (ARE 1.537.713/MG, relator o ministro Edson Fachin), que as medidas protetivas da lei alcançam toda forma de violência contra a mulher baseada no gênero, ainda que fora do contexto doméstico, familiar ou afetivo. A vizinha ameaçada, a mulher perseguida por um desconhecido e a vítima de violência política passam a ter acesso a essa proteção.</p>
+<p>Um cuidado: foram ampliadas as medidas protetivas, não a lei inteira. Nem todo crime contra uma mulher passa automaticamente ao regime da Lei Maria da Penha. A motivação de gênero é analisada caso a caso.</p>
+<h2>Direitos de quem denuncia</h2>
+<ul>
+<li><strong>Trabalho:</strong> a mulher que precisa se afastar por segurança mantém o vínculo de emprego por até seis meses. Pelo Tema 1.370 do STF, a empresa paga os primeiros 15 dias e o INSS o restante; sem vínculo com a Previdência, cabe benefício assistencial.</li>
+<li><strong>Moradia:</strong> o agressor pode ser afastado do lar, e a mulher pode receber auxílio-aluguel por até seis meses.</li>
+<li><strong>Filhos:</strong> prioridade de matrícula ou transferência para escola perto da nova casa e fixação de alimentos provisórios.</li>
+<li><strong>Patrimônio:</strong> proteção dos bens e devolução do que foi tirado dela.</li>
+<li><strong>Saúde:</strong> atendimento no SUS, inclusive cirurgia reparadora, acompanhamento psicológico e contracepção de emergência em caso de violência sexual.</li>
+<li><strong>Justiça:</strong> assistência de advogado ou da Defensoria Pública e, se houver pedido expresso, indenização mínima fixada já na sentença criminal (Tema 983 do STJ).</li>
+</ul>
+<p>A lei também permite que o juiz encaminhe o agressor a programas de recuperação e reeducação. A ideia não é só proteger a mulher, mas mudar o comportamento que está na origem do problema.</p>
+<h2>Onde pedir ajuda</h2>
+<ul>
+<li><strong>Ligue 180:</strong> Central de Atendimento à Mulher, gratuita, 24 horas.</li>
+<li><strong>190:</strong> Polícia Militar, em emergência.</li>
+<li><strong>Delegacia da Mulher</strong> ou qualquer delegacia, para registrar a ocorrência e pedir a medida protetiva.</li>
+<li><strong>Sinal Vermelho:</strong> um X vermelho na palma da mão, mostrado em farmácias e outros estabelecimentos participantes da campanha, é um pedido silencioso de socorro.</li>
+</ul>
+<p>Não há amor onde há medo. Se você vive essa situação, ou conhece alguém que vive, procure ajuda. Para orientação jurídica com sigilo, <a href="https://wa.me/5571983387354" rel="noopener">fale com o escritório pelo WhatsApp</a>.</p>`,
+    fontes: "Lei 11.340/2006 (Lei Maria da Penha), arts. 7º, 9º, 12-C, 18, 19, 22, 23, 24, 27, 28 e 45; Código Penal, arts. 121-A (Lei 14.994/2024) e 121-B (Lei 15.384/2026); Lei 15.383/2026; Lei 14.674/2023; Lei 14.188/2021; STF, Tema 1.412 (ARE 1.537.713/MG, j. 19/8/2026) e Tema 1.370 (RE 1.520.468); STJ, Tema 983; Relatório CIDH/OEA 54/01; Instituto Maria da Penha; Fórum Brasileiro de Segurança Pública, Anuário Brasileiro de Segurança Pública 2026.",
+  },
+  {
     arquivo: "artigo-13-salario-atrasado.html", tipo: "Artigo", data: "2026-12-09", area: ["trabalhista.html", "Trabalhista"],
     titulo: "A empresa não pagou o 13º salário? O que fazer, passo a passo",
     resumo: "Os prazos de 2026, como conferir se houve atraso de verdade, como cobrar a empresa, onde denunciar e quando vale ir à Justiça do Trabalho.",
