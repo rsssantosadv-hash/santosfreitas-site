@@ -1,4 +1,5 @@
 // Áreas adicionais (27/11/2026). Mesmo padrão informativo das demais.
+import { cenaProtecao } from "./3d/protecao-cena.mjs";
 const cab = (trilha, h1, lead) => `
 <section class="cab-pagina"><div class="wrap">
   <p class="trilha"><a href="./">Início</a> / ${trilha}</p>
@@ -8,9 +9,9 @@ const cab = (trilha, h1, lead) => `
 const faq = (itens) => itens.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("\n");
 const faqSchema = (itens) => ({ "@context": "https://schema.org", "@type": "FAQPage",
   mainEntity: itens.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
-const pagina = ({ arquivo, titulo, descricao, trilha, h1, lead, miolo, perguntas, ref }) => ({
-  arquivo, titulo, descricao, schema: perguntas ? faqSchema(perguntas) : null,
-  corpo: () => `${cab(trilha, h1, lead)}
+const pagina = ({ arquivo, titulo, descricao, trilha, h1, lead, miolo, perguntas, ref, cena = "", js }) => ({
+  arquivo, titulo, descricao, js, schema: perguntas ? faqSchema(perguntas) : null,
+  corpo: () => `${cab(trilha, h1, lead)}${cena}
 <section class="corpo"><div class="wrap"><div class="texto">
 ${miolo}
 ${ref ? `<p class="lei">${ref}</p>` : ""}
@@ -69,9 +70,12 @@ export const violencia = pagina({
   descricao: "Pedido de medidas protetivas de urgência e acompanhamento jurídico em casos de violência doméstica e familiar contra a mulher. Atendimento sigiloso.",
   trilha: "Violência doméstica", h1: "Violência doméstica e medidas protetivas",
   lead: "Atendimento reservado e sigiloso. Se você está em perigo agora, ligue 190. A Central de Atendimento à Mulher atende pelo 180, gratuitamente, a qualquer hora.",
+  cena: cenaProtecao, js: ["js/voo-cena.js", "js/sair-rapido.js"],
   miolo: `<h2>O que a lei garante</h2>
-<p>A Lei Maria da Penha (Lei 11.340/06) protege a mulher contra a violência física, psicológica, sexual, patrimonial e moral no ambiente doméstico, familiar ou em relação íntima de afeto.</p>
-<p>As medidas protetivas de urgência podem incluir o afastamento do agressor do lar, a proibição de aproximação e de contato e a fixação de alimentos provisórios (arts. 22 e 23). Elas podem ser concedidas independentemente de existir inquérito policial ou processo criminal (art. 19, § 5º).</p>
+<p>A Lei Maria da Penha (Lei 11.340/06) protege a mulher contra seis formas de violência: física, psicológica, sexual, patrimonial, moral e, desde 2026, a vicária, quando o agressor usa os filhos ou parentes para fazê-la sofrer (art. 7º, VI, incluído pela Lei 15.384/2026).</p>
+<p>As medidas protetivas de urgência podem incluir o afastamento do agressor do lar, a proibição de aproximação e de contato e a fixação de alimentos provisórios (arts. 22 e 23). Elas podem ser concedidas independentemente de existir inquérito policial ou processo criminal (art. 19, § 5º). Havendo risco, o agressor pode ser monitorado por tornozeleira (Lei 15.383/2026).</p>
+<p>Em agosto de 2026, o Supremo Tribunal Federal decidiu que as medidas protetivas valem para toda violência contra a mulher baseada no gênero, mesmo sem relação doméstica, familiar ou afetiva com o agressor: a vizinha ameaçada e a mulher perseguida por um desconhecido também podem pedir (Tema 1.412, ARE 1.537.713/MG).</p>
+<p>A história de Maria da Penha, o ciclo da violência e os direitos de quem denuncia estão no artigo <a href="artigo-violencia-contra-a-mulher.html">Reconhecer para romper o silêncio</a>.</p>
 <h2>Como o advogado ajuda</h2>
 <ul>
 <li>Organizar as provas: mensagens, áudios, fotos, testemunhas e atendimentos médicos.</li>

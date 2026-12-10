@@ -14,7 +14,8 @@ if (sec && !parado) {
   const portas = svg.querySelector("#portas");
   const cenas = [...sec.querySelectorAll(".fotos .q")];
   const paradas = [...sec.querySelectorAll(".parada")];
-  const horas = ["0h", "1h", "2h", "4h", "depois"];
+  // rótulos das paradas: data-horas="a|b|c" na seção (a página de violência doméstica usa o seu)
+  const horas = sec.dataset.horas ? sec.dataset.horas.split("|") : ["0h", "1h", "2h", "4h", "depois"];
   const n = cenas.length;
 
   if (rota && aviao && n > 1 && paradas.length === n) {

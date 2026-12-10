@@ -450,6 +450,19 @@ details.menu-cel{border:0;padding:0}
   .parada{min-height:0;opacity:1;padding:1rem 0}
 }
 
+/* Página de violência doméstica: cartões de texto no lugar das fotos (10/12/2026) */
+.palco .fotos .cartao{display:flex;flex-direction:column;justify-content:center;gap:.8rem;padding:1.6rem 1.8rem;background:linear-gradient(160deg,#1E2D4F,#0C1424);object-fit:unset}
+.palco .cartao b{font:700 clamp(3.2rem,7vw,5.4rem)/1 var(--sans);color:var(--acento);letter-spacing:-.01em}
+.palco .cartao span{color:#E6EAF2;font-size:1.05rem;max-width:26ch;line-height:1.45}
+.protecao-cena #aviao circle{fill:var(--acento)}
+@media (max-width:860px){.palco .fotos .cartao{padding:1rem 1.2rem}.palco .cartao b{font-size:2.8rem}.palco .cartao span{font-size:.95rem}}
+
+/* Sair rápido: fixo no alto à direita, abaixo do cabeçalho (o canto de baixo é do Voltar e do WhatsApp) */
+.sair-rapido{position:fixed;right:16px;top:92px;z-index:60;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:.55rem .95rem;border:0;border-radius:8px;background:#7A1F1F;color:#fff;font:600 .95rem/1.2 var(--sans);cursor:pointer;box-shadow:0 10px 24px -12px rgba(0,0,0,.6)}
+.sair-rapido small{font-weight:400;font-size:.72rem;opacity:.85}
+.sair-rapido:hover,.sair-rapido:focus-visible{background:#5E1515;outline:2px solid #fff;outline-offset:2px}
+@media print{.sair-rapido{display:none}}
+
 /* ===== acabamento (30/11/2026) =====
    Ideia única: as duas folhas sobrepostas da marca, azul e creme. Elas abrem a página
    inicial, sustentam a foto, organizam as áreas e assinam as páginas internas.
