@@ -70,7 +70,7 @@ export const violencia = pagina({
   descricao: "Pedido de medidas protetivas de urgência e acompanhamento jurídico em casos de violência doméstica e familiar contra a mulher. Atendimento sigiloso.",
   trilha: "Violência doméstica", h1: "Violência doméstica e medidas protetivas",
   lead: "Atendimento reservado e sigiloso. Se você está em perigo agora, ligue 190. A Central de Atendimento à Mulher atende pelo 180, gratuitamente, a qualquer hora.",
-  cena: cenaProtecao, js: ["js/voo-cena.js", "js/sair-rapido.js"],
+  cena: cenaProtecao, js: ["js/conversa-cena.js", "js/sair-rapido.js"],
   miolo: `<h2>O que a lei garante</h2>
 <p>A Lei Maria da Penha (Lei 11.340/06) protege a mulher contra seis formas de violência: física, psicológica, sexual, patrimonial, moral e, desde 2026, a vicária, quando o agressor usa os filhos ou parentes para fazê-la sofrer (art. 7º, VI, incluído pela Lei 15.384/2026).</p>
 <p>As medidas protetivas de urgência podem incluir o afastamento do agressor do lar, a proibição de aproximação e de contato e a fixação de alimentos provisórios (arts. 22 e 23). Elas podem ser concedidas independentemente de existir inquérito policial ou processo criminal (art. 19, § 5º). Havendo risco, o agressor pode ser monitorado por tornozeleira (Lei 15.383/2026).</p>
