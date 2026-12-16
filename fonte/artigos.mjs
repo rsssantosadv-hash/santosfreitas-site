@@ -3,6 +3,36 @@
 // tipo: "Notícia" (fato com data) ou "Artigo" (orientação). Só entra texto com fonte conferida.
 const textos = [
   {
+    arquivo: "artigo-pensao-intimacao-por-whatsapp.html", tipo: "Artigo", data: "2026-12-16", area: ["pensao-alimenticia.html", "Pensão alimentícia"],
+    titulo: "Pensão atrasada: intimação só por WhatsApp não autoriza a prisão, decide o STJ",
+    resumo: "O que a Quarta Turma do STJ decidiu, o que continua valendo sobre a dívida e o que fazer, para quem paga e para quem recebe a pensão.",
+    corpo: `
+<p>A prisão é a medida mais dura que a lei prevê para cobrar pensão alimentícia. Por isso, o caminho até ela tem regras próprias. Uma delas voltou a ser afirmada pela Quarta Turma do Superior Tribunal de Justiça (STJ): a intimação enviada apenas por WhatsApp não serve para, depois, mandar prender o devedor.</p>
+<h2>O que foi decidido</h2>
+<p>Em julgamento de 17 de novembro de 2026, divulgado em dezembro, a Quarta Turma, por unanimidade, revogou uma ordem de prisão expedida pela Justiça da Paraíba. O relator foi o ministro Raul Araújo. O processo corre em segredo de justiça, por isso o número não é divulgado.</p>
+<p>O artigo 528 do Código de Processo Civil manda intimar o devedor pessoalmente para, em três dias, pagar, provar que já pagou ou justificar por que não pode pagar. Para a Turma, as resoluções do Conselho Nacional de Justiça sobre comunicação eletrônica (354/2020 e 455/2022) não dispensam essa intimação pessoal quando está em jogo a prisão.</p>
+<p>No mesmo julgamento, considerou-se ilegal a prisão fixada em 90 dias sem explicação para passar do mínimo. O prazo vai de um a três meses, e o que passa do mínimo precisa de fundamento.</p>
+<p>A posição não é nova: em janeiro de 2026, o STJ já havia noticiado decisão no mesmo sentido, em caso do Rio Grande do Sul.</p>
+<h2>O que a decisão não faz</h2>
+<p>Ela não apaga a dívida e não reduz a pensão. A cobrança continua, a intimação pode ser feita do modo correto e, mantida a falta de pagamento sem justificativa aceita, a prisão pode ser decretada.</p>
+<p>Também não significa que toda falta de intimação pessoal derrube a prisão. Em agosto de 2026, a mesma Turma manteve a medida num caso em que ficou evidente que o devedor sabia da cobrança e não houve prejuízo demonstrado para a defesa (Informativo de Jurisprudência 904). Cada processo tem de ser examinado pelos seus próprios fatos.</p>
+<h2>Se você deve pensão e recebeu a cobrança</h2>
+<ul>
+<li><strong>Não ignore a mensagem.</strong> Guarde o que recebeu e procure orientação logo.</li>
+<li><strong>Verifique como e quando foi intimado.</strong> Isso está registrado no processo.</li>
+<li><strong>Se não consegue pagar, justifique e prove.</strong> A lei só aceita impossibilidade comprovada e absoluta de pagar; desemprego, sozinho, em regra não basta.</li>
+<li><strong>Para reduzir o valor, é preciso ação própria.</strong> Até uma nova decisão, vale o valor fixado.</li>
+</ul>
+<h2>Se você recebe a pensão</h2>
+<ul>
+<li><strong>Confira no processo se a intimação foi pessoal.</strong> Se não foi, peça que seja feita por oficial de justiça, para que o pedido de prisão não seja anulado depois.</li>
+<li><strong>Mantenha o endereço do devedor atualizado</strong> e informe locais onde ele possa ser encontrado.</li>
+<li><strong>Organize os meses em aberto.</strong> A prisão alcança as três parcelas anteriores ao pedido e as que vencerem durante o processo (Súmula 309 do STJ). As mais antigas são cobradas por outros meios, como a penhora.</li>
+</ul>
+<p>Este conteúdo é informativo e não substitui a análise do caso. Em caso de dúvida, <a href="https://wa.me/5571983387354" rel="noopener">fale com o escritório pelo WhatsApp</a>.</p>`,
+    fontes: "Código de Processo Civil, art. 528; STJ, Quarta Turma, recurso em habeas corpus em segredo de justiça, rel. Min. Raul Araújo, j. 17/11/2026 (notícia oficial de 14/12/2026); STJ, notícia de 28/1/2026; STJ, Informativo de Jurisprudência 904; Súmula 309 do STJ; Resoluções CNJ 354/2020 e 455/2022.",
+  },
+  {
     arquivo: "artigo-violencia-contra-a-mulher.html", tipo: "Artigo", data: "2026-12-10", area: ["violencia-domestica.html", "Violência doméstica"],
     titulo: "Reconhecer para romper o silêncio: o que toda mulher precisa saber sobre violência",
     resumo: "Os sinais que aparecem antes da agressão, a história de Maria da Penha, as novidades de 2026, a decisão do STF que ampliou as medidas protetivas e os direitos de quem denuncia.",
