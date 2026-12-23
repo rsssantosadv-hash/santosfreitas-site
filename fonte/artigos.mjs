@@ -24,7 +24,7 @@ const textos = [
 <h2>Por que registrar a reclamação desde já</h2>
 <p>Mesmo sem decisão final, o registro já ajuda o consumidor em dois pontos.</p>
 <p>O primeiro é a devolução em dobro. No <a href="artigo-devolucao-em-dobro-tema-929.html">Tema 929</a>, o STJ entendeu que a omissão ou a recusa da empresa diante da reclamação é indício suficiente para o pedido em dobro da cobrança indevida.</p>
-<p>O segundo é o prazo para reclamar de defeito, que é de 30 dias para produtos e serviços não duráveis e de 90 dias para os duráveis. A reclamação comprovada feita ao fornecedor impede que esse prazo corra até a resposta negativa e inequívoca da empresa (Código de Defesa do Consumidor, art. 26, § 2º, I).</p>
+<p>O segundo é o prazo para reclamar de defeito aparente, que é de 30 dias para produtos e serviços não duráveis e de 90 dias para os duráveis. A reclamação comprovada feita ao fornecedor impede que esse prazo corra até a resposta negativa e inequívoca da empresa (Código de Defesa do Consumidor, art. 26, § 2º, I).</p>
 <h2>Como fazer uma reclamação que serve de prova</h2>
 <ul>
 <li><strong>Escreva.</strong> Prefira o chat, o e-mail ou o formulário. Se for por telefone, anote o protocolo, a data e a hora.</li>
