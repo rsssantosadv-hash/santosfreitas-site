@@ -1187,3 +1187,6 @@ main:focus{outline:none}
 .quem-atende dt{color:var(--tinta-2);font-size:.92rem}
 .quem-atende dd{margin:0;font-weight:600}
 @media (max-width:560px){.quem-atende{grid-template-columns:1fr}.quem-atende dl{grid-template-columns:1fr;gap:.1rem}.quem-atende dd{margin-bottom:.5rem}}
+
+.checklist .btn-claro{color:var(--marinho);box-shadow:inset 0 0 0 1px var(--marinho)}
+.checklist .btn-claro:hover{background:rgba(20,32,58,.07);box-shadow:inset 0 0 0 1px var(--marinho)}

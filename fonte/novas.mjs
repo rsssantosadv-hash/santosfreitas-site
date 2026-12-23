@@ -32,6 +32,8 @@ export const bancario = pagina({
 <p>Muitos aposentados e servidores acreditaram contratar um empréstimo comum e receberam um cartão com desconto mínimo mensal, que faz a dívida durar anos. A contratação pode ser questionada quando não houve informação clara.</p>
 <h3>Golpes, Pix e transações não reconhecidas</h3>
 <p>As instituições financeiras respondem pelos danos causados por fraudes praticadas por terceiros dentro das suas operações (Súmula 479 do STJ). Registre o boletim de ocorrência e a contestação no banco o quanto antes.</p>
+<h3 id="busca-e-apreensao">Busca e apreensão de veículo financiado</h3>
+<p>Com a parcela atrasada, o banco pode pedir a apreensão do veículo. Depois de cumprida a ordem judicial, são cinco dias para pagar a dívida e quinze para a defesa. <a href="busca-e-apreensao-de-veiculo.html">Veja a página só sobre busca e apreensão de veículo</a>.</p>
 <h3>Juros e tarifas fora do contrato</h3>
 <p>Revisão de cláusulas abusivas, tarifas não previstas e seguros embutidos sem pedido do cliente.</p>`,
   ref: "Referências: Código de Defesa do Consumidor, aplicável às instituições financeiras (Súmula 297 do STJ); Súmula 479 do STJ.",

@@ -9,6 +9,7 @@ import { paginas as base } from "./paginas.mjs";
 import { privacidade } from "./privacidade.mjs";
 import { voo } from "./voo.mjs";
 import { pensao } from "./pensao.mjs";
+import { apreensao } from "./apreensao.mjs";
 import { destaca } from "./destaques.mjs";
 import { artigos } from "./artigos.mjs";
 
@@ -59,6 +60,7 @@ const todasAreas = [
   ["consumidor.html", "Consumidor"],
   ["voo-cancelado.html", "Voo cancelado ou atrasado"],
   ["bancario.html", "Bancos e consignados"],
+  ["busca-e-apreensao-de-veiculo.html", "Busca e apreensão de veículo"],
   ["plano-de-saude.html", "Plano de saúde"],
   ["familia.html", "Família"],
   ["pensao-alimenticia.html", "Pensão alimentícia"],
@@ -71,7 +73,7 @@ const todasAreas = [
   ["empresas.html", "Empresas"],
 ];
 
-const _pags = [...base.slice(0, -1), voo, pensao, ...artigos, privacidade(EMAIL)];
+const _pags = [...base.slice(0, -1), voo, pensao, apreensao, ...artigos, privacidade(EMAIL)];
 const mapa = {
   arquivo: "mapa-do-site.html",
   titulo: "Mapa do site | Santos Freitas",
