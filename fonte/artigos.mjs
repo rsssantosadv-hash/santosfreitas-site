@@ -3,6 +3,40 @@
 // tipo: "Notícia" (fato com data) ou "Artigo" (orientação). Só entra texto com fonte conferida.
 const textos = [
   {
+    arquivo: "artigo-reclamar-antes-de-processar-tema-1396.html", tipo: "Artigo", data: "2026-12-23", area: ["consumidor.html", "Consumidor"],
+    titulo: "Preciso reclamar com a empresa antes de entrar na Justiça? O STJ começou a decidir",
+    resumo: "O relator do Tema 1.396 votou por exigir, como regra, a tentativa de solução com o fornecedor. O julgamento parou com um pedido de vista. Veja o que vale hoje e o que guardar desde já.",
+    corpo: `
+<p>O produto chegou com defeito, a cobrança veio errada, o banco descontou o que não devia. Dá para ir direto à Justiça ou é preciso reclamar com a empresa primeiro? O Superior Tribunal de Justiça (STJ) começou a responder a essa pergunta em 16 de dezembro de 2026, no Tema Repetitivo 1.396. A resposta final valerá para os tribunais de todo o país.</p>
+<h2>Em que pé está o julgamento</h2>
+<p>O relator, ministro Ricardo Villas Bôas Cueva, votou para que o consumidor tenha, como regra, de comprovar que tentou resolver o problema com o fornecedor antes de processar, inclusive nos juizados especiais. O ministro Humberto Martins acompanhou o voto. Em seguida, a ministra Nancy Andrighi pediu vista, e o julgamento foi suspenso, sem data para voltar.</p>
+<p>Há dois votos, portanto, e nenhuma tese fixada. Os demais ministros da Corte Especial ainda vão votar, e o resultado pode ser diferente do que o relator propôs.</p>
+<h2>O que o relator propôs</h2>
+<ul>
+<li><strong>Prazo de resposta:</strong> a tentativa é considerada frustrada se a empresa negar o pedido, oferecer solução insatisfatória ou não responder em dez dias corridos, contados do recebimento da reclamação.</li>
+<li><strong>Prova simples:</strong> servem protocolo, e-mail, mensagem, captura de tela do atendimento, reclamação no Procon e gravação feita pelo consumidor. Ata notarial e notificação por cartório ficam dispensadas.</li>
+<li><strong>Só a palavra não basta:</strong> dizer que ligou ou que foi à loja, sem nenhum registro, seria insuficiente.</li>
+<li><strong>O processo não acaba na hora:</strong> se faltar a prova, o juiz suspende a ação por 15 dias úteis para que o consumidor procure a empresa. A extinção viria apenas se ele, intimado, ficasse parado ou se recusasse sem justificativa.</li>
+</ul>
+<p>O voto também prevê casos em que a prova pode ser dispensada: pedido urgente, risco de perder o prazo para reclamar o direito, falta de canal de atendimento acessível onde o consumidor mora e situação de especial vulnerabilidade, a ser reconhecida pelo juiz.</p>
+<h2>E quem já tem processo?</h2>
+<p>A suspensão determinada pelo STJ alcança os recursos especiais e os agravos em recurso especial sobre esse assunto. Ela não paralisa todas as ações de consumo do país. Quem tem processo em andamento deve perguntar ao advogado se a reclamação feita à empresa está documentada nos autos.</p>
+<h2>Por que registrar a reclamação desde já</h2>
+<p>Mesmo sem decisão final, o registro já ajuda o consumidor em dois pontos.</p>
+<p>O primeiro é a devolução em dobro. No <a href="artigo-devolucao-em-dobro-tema-929.html">Tema 929</a>, o STJ entendeu que a omissão ou a recusa da empresa diante da reclamação é indício suficiente para o pedido em dobro da cobrança indevida.</p>
+<p>O segundo é o prazo para reclamar de defeito, que é de 30 dias para produtos e serviços não duráveis e de 90 dias para os duráveis. A reclamação comprovada feita ao fornecedor impede que esse prazo corra até a resposta negativa e inequívoca da empresa (Código de Defesa do Consumidor, art. 26, § 2º, I).</p>
+<h2>Como fazer uma reclamação que serve de prova</h2>
+<ul>
+<li><strong>Escreva.</strong> Prefira o chat, o e-mail ou o formulário. Se for por telefone, anote o protocolo, a data e a hora.</li>
+<li><strong>Conte o fato e diga o que quer.</strong> Por exemplo: “Comprei em 10 de dezembro, chegou quebrado, peço a troca”.</li>
+<li><strong>Salve a tela</strong> com a data visível e guarde a resposta, ou a falta dela.</li>
+<li><strong>Se a empresa não resolver,</strong> registre também no consumidor.gov.br ou no Procon.</li>
+<li><strong>Não espere se houver urgência.</strong> Corte de serviço essencial, tratamento de saúde negado ou prazo perto do fim pedem orientação imediata.</li>
+</ul>
+<p>Este conteúdo é informativo e não substitui a análise do caso. Em caso de dúvida, <a href="https://wa.me/5571983387354" rel="noopener">fale com o escritório pelo WhatsApp</a>.</p>`,
+    fontes: "STJ, Tema Repetitivo 1.396 (REsp 2.209.304/MG), rel. Min. Ricardo Villas Bôas Cueva, Corte Especial, julgamento iniciado em 16/12/2026 (notícia oficial da mesma data e página de Precedentes Qualificados); STJ, Tema Repetitivo 929; Código de Defesa do Consumidor, art. 26.",
+  },
+  {
     arquivo: "artigo-pensao-intimacao-por-whatsapp.html", tipo: "Artigo", data: "2026-12-16", area: ["pensao-alimenticia.html", "Pensão alimentícia"],
     titulo: "Pensão atrasada: intimação só por WhatsApp não autoriza a prisão, decide o STJ",
     resumo: "O que a Quarta Turma do STJ decidiu, o que continua valendo sobre a dívida e o que fazer, para quem paga e para quem recebe a pensão.",
