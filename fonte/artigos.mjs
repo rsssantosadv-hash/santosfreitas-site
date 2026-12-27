@@ -3,6 +3,44 @@
 // tipo: "Notícia" (fato com data) ou "Artigo" (orientação). Só entra texto com fonte conferida.
 const textos = [
   {
+    arquivo: "artigo-animal-silvestre-lei-15587.html", tipo: "Artigo", data: "2026-12-27", area: ["index.html", "Direito Penal"],
+    titulo: "Tem animal silvestre em casa? A pena ficou mais dura",
+    resumo: "A Lei 15.587/2026 elevou para 2 a 5 anos a pena de quem guarda animal silvestre sem autorização. Veja quais bichos entram, o que fazer e o que evitar.",
+    corpo: `
+<p>Criar papagaio, jabuti ou passarinho da natureza sem autorização já era crime. Desde 16 de dezembro de 2026, a punição ficou bem mais pesada. É o que fez a Lei 15.587/2026, que alterou a Lei dos Crimes Ambientais.</p>
+<h2>O que mudou</h2>
+<p>Antes, quem guardava animal silvestre sem autorização podia receber de 6 meses a 1 ano de detenção, e multa. Agora a pena é de 2 a 5 anos de reclusão, e multa. A regra está no novo art. 29-A e vale mesmo que o animal tenha sido dado de graça.</p>
+<p>Também acabou a possibilidade de o juiz deixar de aplicar a pena na guarda doméstica de espécie não ameaçada de extinção. Matar, caçar ou apanhar animal silvestre passou a ter a mesma faixa de 2 a 5 anos.</p>
+<h2>Quais animais</h2>
+<p>A lei alcança animais silvestres e também exóticos, ou seja, trazidos de fora, quando não há autorização. Animais considerados domésticos, como cachorro, gato, galinha, calopsita, periquito-australiano e canário-do-reino, ficam fora. Na dúvida sobre o seu animal, consulte o órgão ambiental.</p>
+<h2>Quando a pena vai de 3 a 8 anos</h2>
+<ul>
+<li>Animal raro, ameaçado de extinção ou retirado de unidade de conservação.</li>
+<li>Venda ou outra forma de ganhar dinheiro.</li>
+<li>Gaiola, caixa ou saco que faça o animal sofrer.</li>
+<li>Animal pintado, depenado, mutilado ou que morre.</li>
+<li>Transporte de um estado para outro ou para fora do país.</li>
+<li>Violência, arma de fogo ou abuso de função.</li>
+</ul>
+<h2>O que acontece no processo</h2>
+<p>O caso sai do Juizado Especial Criminal. Não há mais transação penal nem suspensão condicional do processo. O acordo de não persecução penal pode ser possível, se os requisitos estiverem presentes. Em caso de flagrante, só o juiz pode fixar fiança.</p>
+<h2>Tenho o animal há muitos anos. A lei nova vale para mim?</h2>
+<p>Lei penal mais dura não volta no tempo. Mas guardar um animal é uma conduta que continua enquanto ele está com você. Por isso, se ele ainda está em casa, a lei nova pode ser aplicada (Súmula 711 do Supremo Tribunal Federal).</p>
+<h2>O que fazer e o que não fazer</h2>
+<ul>
+<li><strong>Não solte</strong> o animal por conta própria.</li>
+<li><strong>Não venda, não compre e não repasse</strong> para outra pessoa.</li>
+<li><strong>Procure orientação</strong> de um advogado ou da Defensoria Pública.</li>
+<li><strong>Fale com o Cetas</strong>, o centro do Ibama que recebe animais silvestres, ou com o órgão ambiental do seu estado, inclusive sobre como transportar.</li>
+<li><strong>Entregou?</strong> Peça o termo de recebimento.</li>
+<li><strong>Tem autorização?</strong> Guarde a nota fiscal, os documentos e os dados da anilha ou do microchip.</li>
+</ul>
+<h2>Entregar o animal livra de tudo?</h2>
+<p>Quem entrega espontaneamente o animal silvestre fica livre das sanções administrativas, como a multa do órgão ambiental (Decreto 6.514/2008, art. 24, § 5º). Isso não garante que não haverá processo criminal. Essa parte depende da análise do caso.</p>
+<p>Este conteúdo é informativo e não substitui a análise do caso. Em caso de dúvida, <a href="https://wa.me/5571983387354" rel="noopener">fale com o escritório pelo WhatsApp</a>.</p>`,
+    fontes: "Lei 15.587/2026; Lei 9.605/1998; Decreto 6.514/2008, art. 24; Lei 9.099/1995, arts. 61 e 89; Código de Processo Penal, arts. 28-A e 322; Súmula 711 do STF; Portaria Ibama 93/1998 e 2.489/2019.",
+  },
+  {
     arquivo: "artigo-reclamar-antes-de-processar-tema-1396.html", tipo: "Artigo", data: "2026-12-23", area: ["consumidor.html", "Consumidor"],
     titulo: "Preciso reclamar com a empresa antes de entrar na Justiça? O STJ começou a decidir",
     resumo: "O relator do Tema 1.396 votou por exigir, como regra, a tentativa de solução com o fornecedor. O julgamento parou com um pedido de vista. Veja o que vale hoje e o que guardar desde já.",
